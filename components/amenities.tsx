@@ -1,0 +1,98 @@
+import Image from "next/image"
+import Link from "next/link"
+import { SectionHeading } from "./section-heading"
+import { CTAButton } from "@/components/ui/cta-button"
+import { Download } from "lucide-react"
+
+type Amenity = {
+  title: string
+  img: string
+  alt: string
+}
+
+const amenities: Amenity[] = [
+  {
+    title: "Wellness Club",
+    img: "/placeholder.svg?height=900&width=1200",
+    alt: "Wellness club with Technogym equipment",
+  },
+  {
+    title: "Spa Suites",
+    img: "/placeholder.svg?height=900&width=1200",
+    alt: "Marble spa suite with steam",
+  },
+  {
+    title: "Sky Garden",
+    img: "/placeholder.svg?height=900&width=1200",
+    alt: "Sky garden terrace",
+  },
+  {
+    title: "Private Valet",
+    img: "/placeholder.svg?height=900&width=1200",
+    alt: "Private valet arrival",
+  },
+  {
+    title: "Residents’ Lounge",
+    img: "/placeholder.svg?height=900&width=1200",
+    alt: "Residents’ lounge",
+  },
+  {
+    title: "Smart Living",
+    img: "/placeholder.svg?height=900&width=1200",
+    alt: "Smart home controls",
+  },
+]
+
+export function Amenities() {
+  return (
+    <section id="amenities" aria-label="Amenities" className="py-20 md:py-28 bg-[#f7fbff]">
+      <div className="mx-auto max-w-7xl px-4 md:px-6">
+        <SectionHeading
+          title="Amenities"
+          subtitle="Curated spaces that balance tranquility and vitality, crafted for modern living."
+        />
+        {/* CTA: Download Amenities Brochure */}
+        <div className="mt-4 flex justify-center md:justify-end">
+          <Link
+            href="https://www.w3.org/WAI/ER/tests/xhtml/testfiles/resources/pdf/dummy.pdf?download=amenities"
+            target="_blank"
+            aria-label="Download amenities brochure"
+          >
+            <CTAButton>
+              <Download className="h-4 w-4 mr-2 text-[#9fd2f9]" />
+              <span className="bg-gradient-to-r from-white via-[#e6f3ff] to-[#9fd2f9] bg-clip-text text-transparent font-semibold">Download Amenities</span>
+            </CTAButton>
+          </Link>
+        </div>
+
+        {/* Horizontal scroller with 4x3 image cards and left-bottom subtitle overlay */}
+        <div className="mt-8 relative">
+          <div className="pointer-events-none absolute inset-y-0 left-0 w-8 bg-gradient-to-r from-[#f7fbff] to-transparent rounded-l-md" />
+          <div className="pointer-events-none absolute inset-y-0 right-0 w-8 bg-gradient-to-l from-[#f7fbff] to-transparent rounded-r-md" />
+
+          <div
+            className="flex gap-4 md:gap-5 overflow-x-auto snap-x snap-mandatory [-ms-overflow-style:none] [scrollbar-width:none] pb-2"
+            aria-label="Amenities carousel"
+          >
+            {amenities.map((a) => (
+              <div
+                key={a.title}
+                className="snap-start relative min-w-[260px] sm:min-w-[320px] aspect-[4/3] overflow-hidden rounded-md border border-[#cfe4f5] bg-white"
+              >
+                <Image src={a.img || "/placeholder.svg"} alt={a.alt} fill className="object-cover" />
+                {/* Bottom gradient for legibility */}
+                <div className="absolute inset-x-0 bottom-0 h-20 bg-gradient-to-t from-black/40 via-black/10 to-transparent" />
+                {/* Left-bottom subtitle overlay */}
+                <div className="absolute left-3 bottom-3">
+                  <span className="inline-flex items-center rounded-md bg-white/85 backdrop-blur-sm px-2.5 py-1 text-xs font-medium text-neutral-900 ring-1 ring-[#cfe4f5]">
+                    {a.title}
+                  </span>
+                </div>
+              </div>
+            ))}
+          </div>
+        </div>
+      </div>
+    </section>
+  )
+}

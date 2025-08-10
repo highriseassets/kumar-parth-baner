@@ -1,0 +1,152 @@
+// components/price.tsx
+import React from 'react';
+import Badge from './Badge';
+import { MapPin } from 'react-feather';
+
+const Price = () => {
+  return (
+    <div className="max-w-2xl mx-auto text-center">
+      <Badge variant="secondary" className="mx-auto bg-[#eaf4fb] text-neutral-800 border-[#cfe4f5]">
+        Pricing Overview
+      </Badge>
+      <h2 className="mt-3 text-3xl sm:text-4xl md:text-5xl font-semibold text-neutral-900">
+        Residence Options
+      </h2>
+      <p className="mt-4 text-neutral-700 md:text-lg">
+        Scroll to explore configurations and indicative pricing.
+      </p>
+    </div>
+  );
+};
+
+export default Price;
+
+// components/site-plan.tsx
+import React from 'react';
+import { MapPin } from 'react-feather';
+
+const SitePlan = () => {
+  return (
+    <div className="max-w-2xl mx-auto text-center">
+      <p className="text-xs tracking-[0.3em] text-neutral-700">SITE PLAN</p>
+      <h2 className="mt-2 text-3xl sm:text-4xl md:text-5xl font-semibold">Elegantly Composed</h2>
+      <p className="mt-4 text-neutral-700 md:text-lg">
+        Thoughtful circulation, layered landscaping, and discreet service access ensure serenity at every turn.
+      </p>
+    </div>
+  );
+};
+
+export default SitePlan;
+
+// components/amenities.tsx
+import React from 'react';
+
+const Amenities = () => {
+  return (
+    <div>
+      <h2 className="text-center text-3xl sm:text-4xl md:text-5xl font-semibold">Amenities</h2>
+      <p className="mt-4 text-neutral-700 md:text-lg max-w-2xl mx-auto text-center">
+        Curated spaces that balance tranquility and vitality, crafted for modern living.
+      </p>
+    </div>
+  );
+};
+
+export default Amenities;
+
+// components/gallery.tsx
+import React from 'react';
+
+const Gallery = () => {
+  return (
+    <div>
+      <h2 className="text-center text-3xl sm:text-4xl md:text-5xl font-semibold">Gallery</h2>
+      <p className="mt-4 text-neutral-700 md:text-lg max-w-2xl mx-auto text-center">
+        A glimpse into serene, light-filled spaces crafted in white and ice blue.
+      </p>
+    </div>
+  );
+};
+
+export default Gallery;
+
+// components/location-section.tsx
+import React from 'react';
+import { MapPin } from 'react-feather';
+
+const LocationSection = () => {
+  return (
+    <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
+      <div className="md:col-span-2 text-center">
+        <h2 className="text-3xl sm:text-4xl md:text-5xl font-semibold">Location</h2>
+        <p className="mt-4 text-neutral-700 md:text-lg">
+          Minutes from the marina, couture boutiques, and fine dining. A sanctuary with seamless connectivity.
+        </p>
+        <a
+          href="#"
+          className="inline-flex items-center gap-2 mt-6 text-[#3a8ac2] hover:text-[#2e76a8]"
+          aria-label="Get directions"
+        >
+          <MapPin className="h-4 w-4" />
+          Get Directions
+        </a>
+      </div>
+      <div className="md:col-span-1">
+        {/* Map or location details here */}
+      </div>
+    </div>
+  );
+};
+
+export default LocationSection;
+
+// components/virtual-visit.tsx
+import React from 'react';
+
+const VirtualVisit = () => {
+  return (
+    <div className="max-w-2xl mx-auto text-center">
+      <p className="text-xs tracking-[0.3em] text-neutral-700">VIRTUAL SITE VISIT</p>
+      <h2 className="mt-2 text-3xl sm:text-4xl md:text-5xl font-semibold">Immerse Yourself</h2>
+      <p className="mt-4 text-neutral-700 md:text-lg">
+        Explore every space with a cinematic walkthrough and 360° perspectives.
+      </p>
+    </div>
+  );
+};
+
+export default VirtualVisit;
+
+// components/testimonials.tsx
+import React from 'react';
+
+const Testimonials = () => {
+  return (
+    <div>
+      <h2 className="text-center text-3xl sm:text-4xl md:text-5xl font-semibold">What Our Clients Say</h2>
+      <p className="mt-4 text-neutral-700 md:text-lg max-w-2xl mx-auto text-center">
+        Endorsements from discerning residents who value privacy and design excellence.
+      </p>
+    </div>
+  );
+};
+
+export default Testimonials;
+
+// components/contact-form.tsx
+import React from 'react';
+
+const ContactForm = () => {
+  return (
+    <div className="max-w-2xl mx-auto text-center">
+      <p className="text-xs tracking-[0.3em] text-neutral-700">CONTACT</p>
+      <h2 className="mt-2 text-3xl sm:text-4xl md:text-5xl font-semibold">Arrange a Private Viewing</h2>
+      <p className="mt-4 text-neutral-700 md:text-lg">
+        Share your details and a dedicated advisor will tailor your visit.
+      </p>
+    </div>
+  );
+};
+
+export default ContactForm;
