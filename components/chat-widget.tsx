@@ -31,6 +31,27 @@ export default function ChatWidget() {
     setInterest("")
   }
 
+  // Broadcast chat open/close and listen for lead popup state to enforce mutual exclusivity
+  useEffect(() => {
+    const handler = (ev: Event) => {
+      const detail = (ev as CustomEvent).detail || {}
+      if (detail.lead_open === true) {
+        setOpen(false)
+      }
+    }
+    window.addEventListener("anp-ui", handler as EventListener)
+    return () => window.removeEventListener("anp-ui", handler as EventListener)
+  }, [])
+
+  // Reflect open state to storage + custom event
+  useEffect(() => {
+    try {
+      localStorage.setItem("chat_open", open ? "1" : "0")
+    } catch {}
+    // inform other components in same window
+    window.dispatchEvent(new CustomEvent("anp-ui", { detail: { chat_open: open } }))
+  }, [open])
+
   function handleSubmit(e: React.FormEvent) {
     e.preventDefault()
     // Build WhatsApp message to capture user data quickly
@@ -62,19 +83,21 @@ export default function ChatWidget() {
     } catch {}
   }, [])
 
-  // Auto-open and re-open until user submits data
+  // Auto-open and re-open until user submits data. Do not open if lead popup is open.
   useEffect(() => {
     let initial: number | undefined
     let interval: number | undefined
     try {
       const submitted = localStorage.getItem("chat_submitted") === "1"
       if (!submitted) {
-        initial = window.setTimeout(() => setOpen(true), 3000)
+        initial = window.setTimeout(() => {
+          const lead = localStorage.getItem("lead_open") === "1"
+          if (!lead) setOpen(true)
+        }, 3000)
         interval = window.setInterval(() => {
           const done = localStorage.getItem("chat_submitted") === "1"
-          if (!done) {
-            setOpen((v) => (v ? v : true))
-          }
+          const lead = localStorage.getItem("lead_open") === "1"
+          if (!done && !lead) setOpen((v) => (v ? v : true))
         }, 8000)
       }
     } catch {}
@@ -86,7 +109,7 @@ export default function ChatWidget() {
 
   const currentName = agent === "vinod" ? "Vinod" : "Chaitali"
   const displayName = agent === "vinod" ? "Mr. Vinod" : "Ms. Chaitali"
-  const currentAvatar = agent === "vinod" ? "/avatars/vinod.jpg" : "/avatars/chaitali.jpg"
+  const currentAvatar = agent === "vinod" ? "/avatars/vinod-avatar.png" : "/avatars/chaitali-avatar.png"
   const currentImgErr = agent === "vinod" ? vinodImgErr : chaitaliImgErr
   const setCurrentImgErr = agent === "vinod" ? setVinodImgErr : setChaitaliImgErr
 
@@ -95,11 +118,19 @@ export default function ChatWidget() {
       {/* Floating chat button */}
       <button
         type="button"
-        onClick={() => setOpen((v) => !v)}
+        onClick={() => {
+          const next = !open
+          // if trying to open chat, ask lead to close
+          if (next) {
+            try { localStorage.setItem("lead_open", "0") } catch {}
+            window.dispatchEvent(new CustomEvent("anp-ui", { detail: { lead_open: false, chat_open: true } }))
+          }
+          setOpen(next)
+        }}
         aria-label="Open live chat"
         className={cn(
           "fixed z-50 bottom-20 right-4 md:right-6 inline-flex h-12 w-12 items-center justify-center rounded-full",
-          "bg-gradient-to-tr from-[#9fd2f9] to-black text-white shadow-lg shadow-black/10 ring-2 ring-white/20",
+          "bg-gradient-to-tr from-[#8fd3ff] to-[#67b8ff] text-black shadow-lg shadow-black/20 ring-2 ring-white/10",
           "hover:brightness-110 transition"
         )}
       >
@@ -115,12 +146,12 @@ export default function ChatWidget() {
 
       {/* Compact modal/panel */}
       {open && (
-        <div className="fixed z-50 bottom-36 right-4 md:right-6 w-[88vw] max-w-[380px] bg-white/90 backdrop-blur-xl border border-[#e6edf4] rounded-2xl shadow-[0_10px_30px_-10px_rgba(0,0,0,0.35)] overflow-hidden">
-          <div className="flex items-center justify-between px-3 py-2.5 border-b border-[#eef4f9] bg-gradient-to-r from-white/80 to-white/60">
+        <div className="fixed z-50 bottom-36 right-4 md:right-6 w-[88vw] max-w-[380px] rounded-2xl overflow-hidden border border-white/10 bg-gradient-to-br from-black via-[#0b0b0b] to-black text-white shadow-[0_25px_60px_-12px_rgba(0,0,0,0.6)]">
+          <div className="flex items-center justify-between px-3 py-2.5 border-b border-white/10 bg-gradient-to-r from-white/0 via-white/5 to-white/0">
             <div className="flex items-center gap-2">
               {/* single agent avatar */}
               <div className="relative">
-                <div className="h-7 w-7 rounded-full ring-2 ring-white overflow-hidden bg-neutral-200 flex items-center justify-center text-[10px] text-neutral-600">
+                <div className="h-7 w-7 rounded-full ring-2 ring-[#cfe9ff]/40 overflow-hidden bg-white/10 flex items-center justify-center text-[10px] text-neutral-100">
                   {!currentImgErr ? (
                     // eslint-disable-next-line @next/next/no-img-element
                     <img src={currentAvatar} alt={currentName} className="h-full w-full object-cover" onError={() => setCurrentImgErr(true)} />
@@ -128,20 +159,20 @@ export default function ChatWidget() {
                     <span>{currentName.charAt(0)}</span>
                   )}
                 </div>
-                <span className="absolute -right-1 -bottom-1 inline-flex h-2.5 w-2.5 rounded-full bg-emerald-500 ring-2 ring-white" />
+                <span className="absolute -right-1 -bottom-1 inline-flex h-2.5 w-2.5 rounded-full bg-emerald-500 ring-2 ring-white/30" />
               </div>
               <div className="leading-tight">
-                <div className="text-[12px] font-medium text-neutral-800">{displayName}</div>
-                <div className="text-[11px] text-emerald-600">Online now</div>
+                <div className="text-[12px] font-semibold text-white">{displayName}</div>
+                <div className="text-[11px] text-emerald-400">Online now</div>
               </div>
             </div>
             <button
               type="button"
               onClick={() => setOpen(false)}
-              className="inline-flex h-8 w-8 items-center justify-center rounded-md hover:bg-neutral-100"
+              className="inline-flex h-8 w-8 items-center justify-center rounded-md hover:bg-white/10"
               aria-label="Close"
             >
-              <X className="h-4 w-4 text-neutral-500" />
+              <X className="h-4 w-4 text-neutral-300" />
             </button>
           </div>
 
@@ -149,7 +180,7 @@ export default function ChatWidget() {
             <div className="p-3">
               {/* agent bubble */}
               <div className="flex items-start gap-2 mb-3">
-                <div className="h-6 w-6 rounded-full overflow-hidden bg-neutral-200 flex items-center justify-center text-[10px] text-neutral-600">
+                <div className="h-6 w-6 rounded-full overflow-hidden bg-white/10 ring-1 ring-white/20 flex items-center justify-center text-[10px] text-neutral-100">
                   {!currentImgErr ? (
                     // eslint-disable-next-line @next/next/no-img-element
                     <img src={currentAvatar} alt={currentName} className="h-full w-full object-cover" />
@@ -157,13 +188,13 @@ export default function ChatWidget() {
                     <span>{currentName.charAt(0)}</span>
                   )}
                 </div>
-                <div className="max-w-[85%] rounded-2xl rounded-tl-sm bg-neutral-100 px-3 py-2.5 text-[13px] text-neutral-800 shadow-sm">
+                <div className="max-w-[85%] rounded-2xl rounded-tl-sm bg-white/10 border border-white/10 px-3 py-2.5 text-[13px] text-white shadow-sm">
                   Hi! This is {displayName} from ANP Baner Hills. What would you like to explore?
-                  <div className="mt-1 flex items-center gap-1 text-[10px] text-neutral-500">
+                  <div className="mt-1 flex items-center gap-1 text-[10px] text-[#cfe9ff]">
                     <span className="inline-flex gap-0.5">
-                      <span className="inline-block h-1 w-1 rounded-full bg-neutral-400 animate-bounce [animation-delay:-200ms]"></span>
-                      <span className="inline-block h-1 w-1 rounded-full bg-neutral-400 animate-bounce"></span>
-                      <span className="inline-block h-1 w-1 rounded-full bg-neutral-400 animate-bounce [animation-delay:200ms]"></span>
+                      <span className="inline-block h-1 w-1 rounded-full bg-white/60 animate-bounce [animation-delay:-200ms]"></span>
+                      <span className="inline-block h-1 w-1 rounded-full bg-white/60 animate-bounce"></span>
+                      <span className="inline-block h-1 w-1 rounded-full bg-white/60 animate-bounce [animation-delay:200ms]"></span>
                     </span>
                     Typically replies in 2 mins
                   </div>
@@ -181,78 +212,76 @@ export default function ChatWidget() {
                       className={cn(
                         "flex items-center justify-between rounded-lg px-3 h-10 text-sm",
                         isCall
-                          ? "bg-black hover:bg-neutral-900 text-white border border-[#cfe4f5]"
-                          : "border border-[#eef4f9] bg-white/80 text-neutral-800 hover:bg-white"
+                          ? "bg-gradient-to-r from-[#8fd3ff] to-[#67b8ff] hover:from-[#9ad8ff] hover:to-[#74bfff] text-black border border-white/10"
+                          : "border border-white/10 bg-white/5 text-white hover:bg-white/10"
                       )}
                     >
                       <span className="flex items-center gap-2">
                         {opt.icon && (
-                          <opt.icon className={cn("h-4 w-4", isCall ? "text-[#9fd2f9]" : "text-neutral-500")} />
+                          <opt.icon className={cn("h-4 w-4", isCall ? "text-black" : "text-[#cfe9ff]")} />
                         )}
                         {opt.label}
                       </span>
-                      <ChevronRight className={cn("h-4 w-4", isCall ? "text-white/80" : "text-neutral-400")} />
+                      <ChevronRight className={cn("h-4 w-4", isCall ? "text-white/80" : "text-neutral-300")} />
                     </button>
                   )
                 })}
               </div>
-              <div className="mt-3 text-[12px] text-neutral-500">
+              <div className="mt-3 text-[12px] text-[#cfe9ff]">
                 Select an option to continue
               </div>
             </div>
           ) : (
             <form onSubmit={handleSubmit} className="p-3">
-              <div className="text-[12px] text-neutral-600 mb-2">
+              <div className="text-[12px] text-[#cfe9ff] mb-2">
                 {quickOptions.find((o) => o.key === selected)?.label}
               </div>
               <div className="space-y-2">
                 <div>
-                  <label className="block text-[11px] text-neutral-600 mb-1">Full Name</label>
+                  <label className="block text-[11px] text-neutral-300 mb-1">Full Name</label>
                   <input
                     value={name}
                     onChange={(e) => setName(e.target.value)}
                     required
                     placeholder="Enter your name"
-                    className="w-full rounded-lg border border-[#e6edf4] bg-white/80 px-3 py-2.5 text-sm outline-none focus:ring-2 focus:ring-neutral-900/10"
+                    className="w-full rounded-lg border border-white/10 bg-white/5 px-3 py-2.5 text-sm text-white placeholder:text-neutral-400 outline-none focus:ring-2 focus:ring-[#cfe9ff]/30 focus:border-[#cfe9ff]/40"
                   />
                 </div>
                 <div>
-                  <label className="block text-[11px] text-neutral-600 mb-1">Phone</label>
+                  <label className="block text-[11px] text-neutral-300 mb-1">Phone</label>
                   <input
                     value={phone}
                     onChange={(e) => setPhone(e.target.value)}
                     required
                     placeholder="Enter your phone"
                     inputMode="tel"
-                    className="w-full rounded-lg border border-[#e6edf4] bg-white/80 px-3 py-2.5 text-sm outline-none focus:ring-2 focus:ring-neutral-900/10"
+                    className="w-full rounded-lg border border-white/10 bg-white/5 px-3 py-2.5 text-sm text-white placeholder:text-neutral-400 outline-none focus:ring-2 focus:ring-[#cfe9ff]/30 focus:border-[#cfe9ff]/40"
                   />
                 </div>
                 <div>
-                  <label className="block text-[11px] text-neutral-600 mb-1">Interested In</label>
+                  <label className="block text-[11px] text-neutral-300 mb-1">Interested In</label>
                   <select
                     value={interest}
                     onChange={(e) => setInterest(e.target.value)}
                     required
-                    className="w-full rounded-lg border border-[#e6edf4] bg-white/80 px-3 py-2.5 text-sm outline-none focus:ring-2 focus:ring-neutral-900/10"
+                    className="w-full rounded-lg border border-white/10 bg-white/5 px-3 py-2.5 text-sm text-white outline-none focus:ring-2 focus:ring-[#cfe9ff]/30 focus:border-[#cfe9ff]/40"
                   >
-                    <option value="" disabled>
-                      Select configuration
-                    </option>
-                    <option value="3 BHK · 1250–1350 Sq.Ft. · ₹ 2.7 Cr*">3 BHK — 1250–1350 Sq.Ft. — ₹ 2.7 Cr*</option>
-                    <option value="3 BHK Large · 1400–1450 Sq.Ft. · ₹ 3 Cr*">3 BHK Large — 1400–1450 Sq.Ft. — ₹ 3 Cr*</option>
-                    <option value="4 BHK · 1800–1850 Sq.Ft. · ₹ 4 Cr*">4 BHK — 1800–1850 Sq.Ft. — ₹ 4 Cr*</option>
-                    <option value="4 BHK Large · 2250–2350 Sq.Ft. · ₹ 5 Cr*">4 BHK Large — 2250–2350 Sq.Ft. — ₹ 5 Cr*</option>
+                    <option value="" disabled className="bg-black text-neutral-400">Select configuration</option>
+                    <option value="3 BHK · ₹ 2.7 Cr*" className="bg-black text-neutral-200">3 BHK — ₹ 2.7 Cr*</option>
+                    <option value="3 BHK Large · ₹ 3 Cr*" className="bg-black text-neutral-200">3 BHK Large — ₹ 3 Cr*</option>
+                    <option value="4 BHK · ₹ 4 Cr*" className="bg-black text-neutral-200">4 BHK — ₹ 4 Cr*</option>
+                    <option value="4 BHK Large · ₹ 5 Cr*" className="bg-black text-neutral-200">4 BHK Large — ₹ 5 Cr*</option>
                   </select>
                 </div>
-                <div className="rounded-lg bg-gradient-to-r from-white via-[#f7fbff] to-white border border-[#e6edf4] px-3 py-2.5 text-[11px] text-neutral-600">
+                <div className="rounded-lg bg-white/5 border border-white/10 px-3 py-2.5 text-[11px] text-[#cfe9ff]">
                   Crafted for discerning buyers. Residences start in the premium segment with limited inventory.
                 </div>
-                <label className="inline-flex items-center gap-2 text-[12px] text-neutral-700">
+                <label className="inline-flex items-center gap-2 text-[12px] text-neutral-300">
                   <input
                     type="checkbox"
                     checked={waOptIn}
                     onChange={(e) => setWaOptIn(e.target.checked)}
-                    className="h-4 w-4 rounded border-neutral-300"
+                    className="h-4 w-4 rounded border-white/20 bg-white/5 text-[#8fd3ff] focus:ring-[#8fd3ff]/40"
                   />
                   I agree to be contacted on WhatsApp
                 </label>
@@ -260,7 +289,7 @@ export default function ChatWidget() {
                   <button
                     type="button"
                     onClick={() => setSelected(null)}
-                    className="rounded-lg border border-[#e6edf4] bg-white/80 px-3 py-2.5 text-sm text-neutral-800 hover:bg-white"
+                    className="rounded-lg border border-white/15 bg-transparent px-3 py-2.5 text-sm text-neutral-200 hover:bg-white/5"
                   >
                     Back
                   </button>
@@ -268,8 +297,8 @@ export default function ChatWidget() {
                     type="submit"
                     disabled={!canSubmit}
                     className={cn(
-                      "rounded-lg px-3 py-2.5 text-sm text-white",
-                      canSubmit ? "bg-neutral-900 hover:bg-black" : "bg-neutral-300 cursor-not-allowed"
+                      "rounded-lg px-3 py-2.5 text-sm text-black bg-gradient-to-r from-[#8fd3ff] to-[#67b8ff] hover:from-[#9ad8ff] hover:to-[#74bfff]",
+                      !canSubmit && "from-neutral-600 to-neutral-600 cursor-not-allowed opacity-60"
                     )}
                   >
                     Continue on WhatsApp

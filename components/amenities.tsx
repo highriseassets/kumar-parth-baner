@@ -13,32 +13,32 @@ type Amenity = {
 const amenities: Amenity[] = [
   {
     title: "Wellness Club",
-    img: "/placeholder.svg?height=900&width=1200",
+    img: "https://images.unsplash.com/photo-1554344728-77cf90d9ed26?auto=format&fit=crop&w=1600&q=80",
     alt: "Wellness club with Technogym equipment",
   },
   {
     title: "Spa Suites",
-    img: "/placeholder.svg?height=900&width=1200",
+    img: "https://images.unsplash.com/photo-1544161515-4ab6ce6db874?auto=format&fit=crop&w=1600&q=80",
     alt: "Marble spa suite with steam",
   },
   {
     title: "Sky Garden",
-    img: "/placeholder.svg?height=900&width=1200",
+    img: "https://images.unsplash.com/photo-1508609349937-5ec4ae374ebf?auto=format&fit=crop&w=1600&q=80",
     alt: "Sky garden terrace",
   },
   {
     title: "Private Valet",
-    img: "/placeholder.svg?height=900&width=1200",
+    img: "https://images.unsplash.com/photo-1511919884226-fd3cad34687c?auto=format&fit=crop&w=1600&q=80",
     alt: "Private valet arrival",
   },
   {
     title: "Residents’ Lounge",
-    img: "/placeholder.svg?height=900&width=1200",
+    img: "https://images.unsplash.com/photo-1505692794403-34d4982f88aa?auto=format&fit=crop&w=1600&q=80",
     alt: "Residents’ lounge",
   },
   {
     title: "Smart Living",
-    img: "/placeholder.svg?height=900&width=1200",
+    img: "https://images.unsplash.com/photo-1518779578993-ec3579fee39f?auto=format&fit=crop&w=1600&q=80",
     alt: "Smart home controls",
   },
 ]

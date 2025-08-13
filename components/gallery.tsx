@@ -10,12 +10,12 @@ import Link from "next/link"
 import { ChevronLeft, ChevronRight, Download } from "lucide-react"
 
 const images = [
-  { src: "/placeholder.svg?height=1100&width=1600", alt: "Living room with glass walls and ocean hue" },
-  { src: "/placeholder.svg?height=1100&width=1600", alt: "Minimal kitchen with ice blue accents" },
-  { src: "/placeholder.svg?height=1100&width=1600", alt: "Spa bathroom in white marble" },
-  { src: "/placeholder.svg?height=1100&width=1600", alt: "Sky terrace with ice blue horizon" },
-  { src: "/placeholder.svg?height=1100&width=1600", alt: "Bedroom in soft blue tones" },
-  { src: "/placeholder.svg?height=1100&width=1600", alt: "Residents lounge minimal design" },
+  { src: "/gallery/Ref 1.jpeg", alt: "Façade detail and tower elevation" },
+  { src: "/gallery/Ref 2.png", alt: "Lobby and arrival experience" },
+  { src: "/gallery/Ref 3.jpg", alt: "Amenity deck and landscape" },
+  { src: "/gallery/Ref 4.jpg", alt: "Tower perspective with skyline" },
+  { src: "/gallery/Ref 5.jpg", alt: "Residence interior visual" },
+  { src: "/gallery/Ref 6.jpg", alt: "Community and outdoor spaces" },
 ]
 
 export function Gallery() {

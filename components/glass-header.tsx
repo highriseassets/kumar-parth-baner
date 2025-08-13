@@ -1,6 +1,7 @@
 "use client"
 
 import Link from "next/link"
+import Image from "next/image"
 import { Button } from "@/components/ui/button"
 import { CTAButton } from "@/components/ui/cta-button"
 import { cn } from "@/lib/utils"
@@ -64,7 +65,14 @@ export function GlassHeader() {
       <div className="mx-auto max-w-7xl px-4 md:px-6">
         <div className="h-16 flex items-center justify-between">
           <Link href="#" className="flex items-center gap-3" aria-label="ANP Baner Hills - Home">
-            <div className="h-8 w-8 rounded-full bg-gradient-to-br from-[#e6f3ff] to-[#9fd2f9] ring-1 ring-[#cfe4f5] shadow-sm" />
+            <Image
+              src="/logo-anp-header.png"
+              alt="ANP Baner Hills logo"
+              width={120}
+              height={32}
+              priority
+              className="h-8 w-auto"
+            />
             <span className="text-sm uppercase tracking-[0.25em] text-neutral-700">ANP Baner Hills</span>
           </Link>
 

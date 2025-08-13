@@ -1,9 +1,26 @@
+"use client"
 import Image from "next/image"
 import Link from "next/link"
 import { CTAButton } from "@/components/ui/cta-button"
 import { Home, Banknote, MapPin, Percent, Calendar, Image as ImageIcon } from 'lucide-react'
+import React, { useEffect, useState } from "react"
 
 export function Hero() {
+  const gallery = [
+    "/gallery/Ref 1.jpeg",
+    "/gallery/Ref 2.png",
+    "/gallery/Ref 3.jpg",
+    "/gallery/Ref 4.jpg",
+    "/gallery/Ref 5.jpg",
+
+  ]
+  const [idx, setIdx] = useState(0)
+  useEffect(() => {
+    const id = window.setInterval(() => {
+      setIdx((i) => (i + 1) % gallery.length)
+    }, 4000)
+    return () => window.clearInterval(id)
+  }, [gallery.length])
   const features = [
     { label: "Premium 3,4 & 5 BHK", icon: Home },
     { label: "Starting At ₹2.70 Cr*", icon: Banknote },
@@ -14,15 +31,26 @@ export function Hero() {
   return (
     <section aria-label="ANP Baner Hills Hero" className="relative">
       <div className="relative h-[82vh] min-h-[580px] w-full overflow-hidden">
-        {/* Background image (HD luxury apartment from the web) */}
-        <Image
-          unoptimized
-          src="https://images.unsplash.com/photo-1522708323590-d24dbb6b0267?q=80&w=2400&auto=format&fit=crop"
-          alt="Luxury apartment interior with modern minimal design and floor-to-ceiling windows"
-          fill
-          priority
-          className="object-cover"
-        />
+        {/* Background slideshow */}
+        <div className="absolute inset-0">
+          {gallery.map((src, i) => (
+            <div
+              key={src}
+              className="absolute inset-0 transition-opacity duration-700 ease-in-out"
+              style={{ opacity: i === idx ? 1 : 0 }}
+              aria-hidden={i !== idx}
+            >
+              <Image
+                src={src}
+                alt="ANP Baner Hills visual"
+                fill
+                sizes="100vw"
+                priority={i === 0}
+                className="object-cover"
+              />
+            </div>
+          ))}
+        </div>
 
         {/* Blending overlays for legibility and balance */}
         <div className="absolute inset-0 pointer-events-none">

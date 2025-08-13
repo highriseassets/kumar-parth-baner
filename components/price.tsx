@@ -52,7 +52,7 @@ const units: UnitOption[] = [
 
 function PlanCard({ u, className = "" }: { u: UnitOption; className?: string }) {
   return (
-    <Card className={`group relative overflow-hidden border-[#cfe4f5] ${className}`}>
+    <Card className={`group relative overflow-hidden border-[#cfe4f5] p-0 gap-0 ${className}`}>
       <div className="relative aspect-[4/3] w-full">
         <Image unoptimized src={u.src} alt={u.alt} fill className="object-cover transition-transform duration-300 group-hover:scale-[1.03]" />
         {/* Icon-only download top-right */}

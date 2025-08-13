@@ -1,5 +1,6 @@
 import { GlassHeader } from "@/components/glass-header"
 import { Hero } from "@/components/hero"
+import { FeatureShowcase } from "@/components/feature-showcase"
 import { Price } from "@/components/price"
 import { SitePlan } from "@/components/site-plan"
 import { Amenities } from "@/components/amenities"
@@ -25,6 +26,7 @@ export default function Page() {
         <Gallery />
         <LocationSection />
         <ContactForm />
+        <FeatureShowcase />
       </main>
       <Footer />
       <BackToTop />

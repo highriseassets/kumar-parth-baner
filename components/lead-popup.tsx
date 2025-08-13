@@ -1,7 +1,7 @@
 "use client"
 
-import React, { useEffect, useState } from "react"
-import { X, IndianRupee, PhoneCall } from "lucide-react"
+import React, { useEffect, useState, useRef } from "react"
+import { X, IndianRupee, PhoneCall, CheckCircle, MapPin } from "lucide-react"
 import { cn } from "@/lib/utils"
 
 export default function LeadPopup() {
@@ -10,20 +10,92 @@ export default function LeadPopup() {
   const [phone, setPhone] = useState("")
   const [interest, setInterest] = useState("")
   const [waOptIn, setWaOptIn] = useState(true)
+  const [requested, setRequested] = useState("")
+  const lastClosedRef = useRef<number | null>(null)
 
-  // Auto-open after 4 seconds, only if not previously dismissed or submitted
+  // Listen for chat opening to enforce mutual exclusivity
   useEffect(() => {
-    let t: number | undefined
-    try {
-      const submitted = localStorage.getItem("lead_submitted") === "1"
-      const dismissed = localStorage.getItem("lead_dismissed") === "1"
-      if (!submitted && !dismissed) {
-        t = window.setTimeout(() => setOpen(true), 4000)
+    const handler = (ev: Event) => {
+      const detail = (ev as CustomEvent).detail || {}
+      if (detail.chat_open === true) {
+        setOpen(false)
+        lastClosedRef.current = Date.now()
       }
-    } catch {}
-    return () => {
-      if (t) window.clearTimeout(t)
     }
+    window.addEventListener("anp-ui", handler as EventListener)
+    return () => window.removeEventListener("anp-ui", handler as EventListener)
+  }, [])
+
+  // Reflect open state to storage + notify others
+  useEffect(() => {
+    try {
+      localStorage.setItem("lead_open", open ? "1" : "0")
+    } catch {}
+    window.dispatchEvent(new CustomEvent("anp-ui", { detail: { lead_open: open } }))
+  }, [open])
+
+  // Helper to programmatically open the popup with a prefilled interest/context (e.g., a download request)
+  function openWithInterest(prefill?: string) {
+    if (prefill) setRequested(prefill)
+    // close chat if opening lead
+    try { localStorage.setItem("chat_open", "0") } catch {}
+    window.dispatchEvent(new CustomEvent("anp-ui", { detail: { chat_open: false, lead_open: true } }))
+    setOpen(true)
+  }
+
+  // Expose a tiny helper on window and listen to global download requests
+  useEffect(() => {
+    // window helper
+    ;(window as any).anpLead = {
+      open: (ctx?: string) => openWithInterest(ctx || "")
+    }
+
+    // listen for CustomEvent: anp-download { detail: { label: string } }
+    const onDownload = (ev: Event) => {
+      const detail = (ev as CustomEvent).detail || {}
+      const label = String(detail.label || "")
+      const low = label.toLowerCase()
+      const allowed = low.includes("brochure") || low.includes("amenities") || low.includes("gallery")
+      if (!allowed) return
+      openWithInterest(label)
+    }
+    window.addEventListener("anp-download", onDownload as EventListener)
+
+    // Delegate clicks for common download triggers
+    const onDocClick = (e: Event) => {
+      const target = e.target as HTMLElement | null
+      if (!target) return
+      const el = (target.closest('[data-anp-download]')
+        || target.closest('a[download]')
+        || target.closest('a[href$=".pdf"]')
+        || target.closest('[data-download]')) as HTMLElement | null
+      if (!el) return
+      const label = el.getAttribute('data-anp-download')
+        || el.getAttribute('data-download')
+        || el.getAttribute('aria-label')
+        || (el as HTMLAnchorElement).href
+        || el.textContent
+        || 'Download'
+      const low = label.toLowerCase()
+      const allowed = low.includes('brochure') || low.includes('amenities') || low.includes('gallery')
+      if (!allowed) return
+      // stop the original navigation/download and show the lead form instead
+      try { (e as MouseEvent).preventDefault() } catch {}
+      try { (e as MouseEvent).stopPropagation() } catch {}
+      openWithInterest(label.trim())
+    }
+    document.addEventListener('click', onDocClick, true)
+
+    return () => {
+      document.removeEventListener('click', onDocClick, true)
+      window.removeEventListener("anp-download", onDownload as EventListener)
+    }
+  }, [])
+
+  // Disable auto-open. Popup should open ONLY on specific intents (brochure/amenities/gallery).
+  useEffect(() => {
+    // no-op: intentional
+    return () => {}
   }, [])
 
   const canSubmit = name.trim().length > 1 && phone.trim().length >= 10 && interest
@@ -31,6 +103,9 @@ export default function LeadPopup() {
   function handleClose() {
     setOpen(false)
     try {
+      localStorage.setItem("lead_open", "0")
+      window.dispatchEvent(new CustomEvent("anp-ui", { detail: { lead_open: false } }))
+      lastClosedRef.current = Date.now()
       localStorage.setItem("lead_dismissed", "1")
     } catch {}
   }
@@ -38,12 +113,15 @@ export default function LeadPopup() {
   function handleSubmit(e: React.FormEvent) {
     e.preventDefault()
     const msg = encodeURIComponent(
-      `ANP Baner Hills – Lead Capture\nName: ${name}\nPhone: ${phone}\nInterested In: ${interest}\nWhatsApp Opt-in: ${waOptIn ? "Yes" : "No"}`
+      `ANP Baner Hills – Lead Capture\nName: ${name}\nPhone: ${phone}\nInterested In: ${interest || "—"}\nRequested: ${requested || "—"}\nWhatsApp Opt-in: ${waOptIn ? "Yes" : "No"}`
     )
     const wa = `https://wa.me/?text=${msg}`
     window.open(wa, "_blank")
     setOpen(false)
+    lastClosedRef.current = Date.now()
     try {
+      localStorage.setItem("lead_open", "0")
+      window.dispatchEvent(new CustomEvent("anp-ui", { detail: { lead_open: false } }))
       localStorage.setItem("lead_submitted", "1")
     } catch {}
   }
@@ -52,70 +130,89 @@ export default function LeadPopup() {
 
   return (
     <div className="fixed inset-0 z-[60] flex items-end md:items-center justify-center p-3">
-      <div className="absolute inset-0 bg-black/30 backdrop-blur-[2px]" onClick={handleClose} />
-      <div className="relative w-full max-w-md rounded-2xl overflow-hidden border border-[#e6edf4] bg-white/95 backdrop-blur-xl shadow-[0_25px_60px_-12px_rgba(0,0,0,0.45)]">
-        <div className="flex items-center justify-between px-4 py-3 border-b border-[#eef4f9] bg-gradient-to-r from-white/80 to-white/60">
+      <div className="absolute inset-0 bg-black/50 backdrop-blur-[2px]" onClick={handleClose} />
+      <div className="relative w-full max-w-md rounded-2xl overflow-hidden border border-white/10 bg-gradient-to-br from-black via-[#0b0b0b] to-black text-white shadow-[0_35px_80px_-15px_rgba(0,0,0,0.7)]">
+        <div className="flex items-center justify-between px-4 py-3 border-b border-white/10 bg-gradient-to-r from-white/0 via-white/5 to-white/0">
           <div className="flex items-center gap-2">
-            <div className="h-6 w-6 rounded-full bg-neutral-900 text-white inline-flex items-center justify-center text-[11px] font-semibold">ANP</div>
+            <div className="h-6 w-6 rounded-full bg-white/10 ring-1 ring-[#cfe9ff]/40 text-white inline-flex items-center justify-center text-[11px] font-semibold">ANP</div>
             <div className="leading-tight">
-              <div className="text-[12px] font-medium text-neutral-800">Private Preview</div>
-              <div className="text-[11px] text-neutral-500">Limited inventory • Premium residences</div>
+              <div className="text-[12px] font-semibold text-white">Private Preview</div>
+              <div className="text-[11px] text-neutral-300">Limited inventory • Premium residences</div>
             </div>
           </div>
-          <button onClick={handleClose} aria-label="Close" className="h-8 w-8 inline-flex items-center justify-center rounded-md hover:bg-neutral-100">
-            <X className="h-4 w-4 text-neutral-500" />
+          <button onClick={handleClose} aria-label="Close" className="h-8 w-8 inline-flex items-center justify-center rounded-md hover:bg-white/10">
+            <X className="h-4 w-4 text-neutral-300" />
           </button>
         </div>
 
         <form onSubmit={handleSubmit} className="p-4">
-          <div className="space-y-2">
-            <div className="rounded-lg bg-gradient-to-r from-white via-[#f7fbff] to-white border border-[#e6edf4] px-3 py-2 text-[11px] text-neutral-600">
-              Be among the first to experience our high-ticket residences. Share details to receive a private briefing.
+          <div className="space-y-3">
+            <div className="rounded-lg bg-gradient-to-r from-[#cfe9ff]/10 via-[#cfe9ff]/5 to-transparent border border-white/10 px-3 py-2 text-[11px] text-[#cfe9ff]">
+              Be among the first to experience our luxury residences. Share details to receive a private briefing.
             </div>
+
+            {requested && (
+              <div className="flex items-center gap-2">
+                <span className="text-[11px] text-neutral-300">Requested:</span>
+                <span className="inline-flex items-center gap-1 rounded-full border border-white/10 bg-white/5 px-2 py-1 text-[11px] text-[#cfe9ff]">
+                  {requested}
+                </span>
+              </div>
+            )}
+
+            <div className="rounded-xl border border-white/10 bg-white/[0.02] p-3">
+              <div className="text-[12px] font-semibold text-white mb-1">We promise</div>
+              <div className="flex items-center justify-between gap-3 text-[12px] text-[#cfe9ff]">
+                <span className="inline-flex items-center gap-2"><PhoneCall className="h-4 w-4 text-[#cfe9ff]" /> Instant call back</span>
+                <span className="inline-flex items-center gap-2"><MapPin className="h-4 w-4 text-[#cfe9ff]" /> Free site visit</span>
+                <span className="inline-flex items-center gap-2"><IndianRupee className="h-4 w-4 text-[#cfe9ff]" /> Unmatched price</span>
+              </div>
+            </div>
+
             <div>
-              <label className="block text-[11px] text-neutral-600 mb-1">Full Name</label>
+              <label className="block text-[11px] text-neutral-300 mb-1">Full Name</label>
               <input
                 value={name}
                 onChange={(e) => setName(e.target.value)}
                 required
                 placeholder="Enter your name"
-                className="w-full rounded-lg border border-[#e6edf4] bg-white/80 px-3 py-2.5 text-sm outline-none focus:ring-2 focus:ring-neutral-900/10"
+                className="w-full rounded-lg border border-white/10 bg-white/5 px-3 py-2.5 text-sm text-white placeholder:text-neutral-400 outline-none focus:ring-2 focus:ring-[#cfe9ff]/30 focus:border-[#cfe9ff]/40"
               />
             </div>
             <div>
-              <label className="block text-[11px] text-neutral-600 mb-1">Phone</label>
+              <label className="block text-[11px] text-neutral-300 mb-1">Phone</label>
               <input
                 value={phone}
                 onChange={(e) => setPhone(e.target.value)}
                 required
                 placeholder="Enter your phone"
                 inputMode="tel"
-                className="w-full rounded-lg border border-[#e6edf4] bg-white/80 px-3 py-2.5 text-sm outline-none focus:ring-2 focus:ring-neutral-900/10"
+                className="w-full rounded-lg border border-white/10 bg-white/5 px-3 py-2.5 text-sm text-white placeholder:text-neutral-400 outline-none focus:ring-2 focus:ring-[#cfe9ff]/30 focus:border-[#cfe9ff]/40"
               />
             </div>
             <div>
-              <label className="block text-[11px] text-neutral-600 mb-1">Interested In</label>
+              <label className="block text-[11px] text-neutral-300 mb-1">Interested In</label>
               <select
                 value={interest}
                 onChange={(e) => setInterest(e.target.value)}
                 required
-                className="w-full rounded-lg border border-[#e6edf4] bg-white/80 px-3 py-2.5 text-sm outline-none focus:ring-2 focus:ring-neutral-900/10"
+                className="w-full rounded-lg border border-white/10 bg-white/5 px-3 py-2.5 text-sm text-white outline-none focus:ring-2 focus:ring-[#cfe9ff]/30 focus:border-[#cfe9ff]/40"
               >
-                <option value="" disabled>
+                <option value="" disabled className="bg-black text-neutral-400">
                   Select configuration
                 </option>
-                <option value="3 BHK · 1250–1350 Sq.Ft. · ₹ 2.7 Cr*">3 BHK — 1250–1350 Sq.Ft. — ₹ 2.7 Cr*</option>
-                <option value="3 BHK Large · 1400–1450 Sq.Ft. · ₹ 3 Cr*">3 BHK Large — 1400–1450 Sq.Ft. — ₹ 3 Cr*</option>
-                <option value="4 BHK · 1800–1850 Sq.Ft. · ₹ 4 Cr*">4 BHK — 1800–1850 Sq.Ft. — ₹ 4 Cr*</option>
-                <option value="4 BHK Large · 2250–2350 Sq.Ft. · ₹ 5 Cr*">4 BHK Large — 2250–2350 Sq.Ft. — ₹ 5 Cr*</option>
+                <option value="3 BHK · ₹ 2.7 Cr*" className="bg-black text-neutral-200">3 BHK — ₹ 2.7 Cr*</option>
+                <option value="3 BHK Large · ₹ 3 Cr*" className="bg-black text-neutral-200">3 BHK Large — ₹ 3 Cr*</option>
+                <option value="4 BHK · ₹ 4 Cr*" className="bg-black text-neutral-200">4 BHK — ₹ 4 Cr*</option>
+                <option value="4 BHK Large · ₹ 5 Cr*" className="bg-black text-neutral-200">4 BHK Large — ₹ 5 Cr*</option>
               </select>
             </div>
-            <label className="inline-flex items-center gap-2 text-[12px] text-neutral-700">
+            <label className="inline-flex items-center gap-2 text-[12px] text-neutral-300">
               <input
                 type="checkbox"
                 checked={waOptIn}
                 onChange={(e) => setWaOptIn(e.target.checked)}
-                className="h-4 w-4 rounded border-neutral-300"
+                className="h-4 w-4 rounded border-white/20 bg-white/5 text-[#8fd3ff] focus:ring-[#8fd3ff]/40"
               />
               I agree to be contacted on WhatsApp
             </label>
@@ -123,7 +220,7 @@ export default function LeadPopup() {
               <button
                 type="button"
                 onClick={handleClose}
-                className="rounded-lg border border-[#e6edf4] bg-white/80 px-3 py-2.5 text-sm text-neutral-800 hover:bg-white"
+                className="rounded-lg border border-white/15 bg-transparent px-3 py-2.5 text-sm text-neutral-200 hover:bg-white/5"
               >
                 Not now
               </button>
@@ -131,16 +228,16 @@ export default function LeadPopup() {
                 type="submit"
                 disabled={!canSubmit}
                 className={cn(
-                  "rounded-lg px-3 py-2.5 text-sm text-white",
-                  canSubmit ? "bg-neutral-900 hover:bg-black" : "bg-neutral-300 cursor-not-allowed"
+                  "rounded-lg px-3 py-2.5 text-sm text-white bg-gradient-to-r from-[#8fd3ff] to-[#67b8ff] hover:from-[#9ad8ff] hover:to-[#74bfff]",
+                  !canSubmit && "from-neutral-600 to-neutral-600 cursor-not-allowed opacity-60"
                 )}
               >
                 Enquire via WhatsApp
               </button>
             </div>
-            <div className="flex items-center justify-between text-[11px] text-neutral-500 mt-1">
-              <span className="inline-flex items-center gap-1"><IndianRupee className="h-3 w-3" /> Premium Segment</span>
-              <span className="inline-flex items-center gap-1"><PhoneCall className="h-3 w-3" /> Concierge Support</span>
+            <div className="flex items-center justify-between text-[11px] text-neutral-400 mt-1">
+              <span className="inline-flex items-center gap-1"><IndianRupee className="h-3 w-3 text-neutral-400" /> Premium Segment</span>
+              <span className="inline-flex items-center gap-1"><PhoneCall className="h-3 w-3 text-neutral-400" /> Concierge Support</span>
             </div>
           </div>
         </form>
