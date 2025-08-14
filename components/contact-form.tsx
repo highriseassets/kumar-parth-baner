@@ -66,22 +66,6 @@ export function ContactForm() {
         />
 
         <div className="mt-8 grid grid-cols-1 md:grid-cols-5 md:gap-8">
-          {/* Info panel */}
-          <div className="md:col-span-2 order-2 md:order-none mt-6 md:mt-0">
-            <div className="rounded-2xl border border-[#cfe4f5] bg-white/70 backdrop-blur-sm p-4 md:p-5">
-              <div className="space-y-3 text-sm text-neutral-800">
-                <p className="flex items-center gap-2"><Phone className="h-4 w-4 text-[#6aaed6]" /> +91-90XX-XXX-XXX</p>
-                <p className="flex items-center gap-2"><Mail className="h-4 w-4 text-[#6aaed6]" /> sales@anpbanerhills.com</p>
-                <p className="flex items-center gap-2"><Calendar className="h-4 w-4 text-[#6aaed6]" /> Mon–Sun, 10 AM – 7 PM</p>
-              </div>
-              <div className="mt-4 grid grid-cols-2 gap-2 text-xs text-neutral-700">
-                <div className="rounded-md border border-[#cfe4f5] bg-white px-3 py-2">RERA Approved</div>
-                <div className="rounded-md border border-[#cfe4f5] bg-white px-3 py-2">Hassle-free Visits</div>
-                <div className="rounded-md border border-[#cfe4f5] bg-white px-3 py-2">Dedicated Concierge</div>
-                <div className="rounded-md border border-[#cfe4f5] bg-white px-3 py-2">Prime Location</div>
-              </div>
-            </div>
-          </div>
 
           {/* Form */}
           <div className="md:col-span-3">

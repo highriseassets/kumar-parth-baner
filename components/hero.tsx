@@ -74,7 +74,13 @@ export function Hero() {
                 {/* CTAs side-by-side, centered (standardized button style) */}
                 <div className="mt-6 flex flex-row flex-wrap items-center justify-center gap-3">
                   <CTAButton asChild>
-                    <Link href="#contact">
+                    <Link
+                      href="#contact"
+                      onClick={(e) => {
+                        try { e.preventDefault() } catch {}
+                        try { (window as any).anpLead?.open('Private Tour') } catch {}
+                      }}
+                    >
                       <Calendar className="h-4 w-4 mr-2 text-[#9fd2f9]" />
                       <span className="bg-gradient-to-r from-white via-[#e6f3ff] to-[#9fd2f9] bg-clip-text text-transparent font-semibold">
                         Private Tour
@@ -82,7 +88,13 @@ export function Hero() {
                     </Link>
                   </CTAButton>
                   <CTAButton asChild>
-                    <Link href="#gallery">
+                    <Link
+                      href="#gallery"
+                      onClick={(e) => {
+                        try { e.preventDefault() } catch {}
+                        try { (window as any).anpLead?.open('Gallery') } catch {}
+                      }}
+                    >
                       <ImageIcon className="h-4 w-4 mr-2 text-[#9fd2f9]" />
                       <span className="bg-gradient-to-r from-white via-[#e6f3ff] to-[#9fd2f9] bg-clip-text text-transparent font-semibold">
                         View Gallery

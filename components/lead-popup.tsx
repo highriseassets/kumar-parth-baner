@@ -11,6 +11,7 @@ export default function LeadPopup() {
   const [interest, setInterest] = useState("")
   const [waOptIn, setWaOptIn] = useState(true)
   const [requested, setRequested] = useState("")
+  const [submitting, setSubmitting] = useState(false)
   const lastClosedRef = useRef<number | null>(null)
 
   // Listen for chat opening to enforce mutual exclusivity
@@ -110,8 +111,49 @@ export default function LeadPopup() {
     } catch {}
   }
 
-  function handleSubmit(e: React.FormEvent) {
+  async function handleSubmit(e: React.FormEvent) {
     e.preventDefault()
+    setSubmitting(true)
+    const targetSheet = /brochure|gallery|amenities/i.test(requested) ? 'Sheet2' : 'Sheet1'
+    const payload = {
+      // Primary fields used by current script
+      timestamp: new Date().toISOString(),
+      name,
+      phone,
+      interest,
+      requested: requested || "",
+      waOptIn: String(waOptIn),
+      page: typeof window !== 'undefined' ? window.location.href : '',
+      source: 'lead-popup',
+      targetSheet,
+      // Legacy-compatible aliases used by your previous script
+      fullName: name,
+      phoneNumber: phone,
+      interestedIn: interest,
+      specialRequests: requested || "",
+      whatsappOptIn: String(waOptIn)
+    }
+
+    try {
+      const url = process.env.NEXT_PUBLIC_APPS_SCRIPT_URL
+      if (url) {
+        const body = new URLSearchParams(payload as Record<string, string>)
+        await fetch(url, {
+          method: 'POST',
+          // Simple request (no preflight), Apps Script reads via e.parameter
+          mode: 'no-cors',
+          headers: {
+            'Content-Type': 'application/x-www-form-urlencoded;charset=UTF-8'
+          },
+          body
+        })
+      } else {
+        console.warn('NEXT_PUBLIC_APPS_SCRIPT_URL is not set; skipping Apps Script submission')
+      }
+    } catch (err) {
+      console.warn('Failed to submit to Apps Script', err)
+    }
+
     const msg = encodeURIComponent(
       `ANP Baner Hills – Lead Capture\nName: ${name}\nPhone: ${phone}\nInterested In: ${interest || "—"}\nRequested: ${requested || "—"}\nWhatsApp Opt-in: ${waOptIn ? "Yes" : "No"}`
     )
@@ -124,6 +166,7 @@ export default function LeadPopup() {
       window.dispatchEvent(new CustomEvent("anp-ui", { detail: { lead_open: false } }))
       localStorage.setItem("lead_submitted", "1")
     } catch {}
+    setSubmitting(false)
   }
 
   if (!open) return null
@@ -217,22 +260,17 @@ export default function LeadPopup() {
               I agree to be contacted on WhatsApp
             </label>
             <div className="grid grid-cols-2 gap-2 pt-1">
-              <button
-                type="button"
-                onClick={handleClose}
-                className="rounded-lg border border-white/15 bg-transparent px-3 py-2.5 text-sm text-neutral-200 hover:bg-white/5"
-              >
-                Not now
-              </button>
+            
               <button
                 type="submit"
-                disabled={!canSubmit}
+                disabled={!canSubmit || submitting}
                 className={cn(
                   "rounded-lg px-3 py-2.5 text-sm text-white bg-gradient-to-r from-[#8fd3ff] to-[#67b8ff] hover:from-[#9ad8ff] hover:to-[#74bfff]",
-                  !canSubmit && "from-neutral-600 to-neutral-600 cursor-not-allowed opacity-60"
+                  (!canSubmit || submitting) && "from-neutral-600 to-neutral-600 cursor-not-allowed opacity-60",
+                  submitting && "cursor-wait"
                 )}
               >
-                Enquire via WhatsApp
+                {submitting ? 'Submitting…' : 'Get Quote'}
               </button>
             </div>
             <div className="flex items-center justify-between text-[11px] text-neutral-400 mt-1">

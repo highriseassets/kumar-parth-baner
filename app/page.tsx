@@ -26,7 +26,7 @@ export default function Page() {
         <Gallery />
         <LocationSection />
         <ContactForm />
-        <FeatureShowcase />
+        {/* <FeatureShowcase /> */}
       </main>
       <Footer />
       <BackToTop />
