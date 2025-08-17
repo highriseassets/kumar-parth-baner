@@ -117,6 +117,7 @@ export function ContactForm() {
                     <Input
                       id="phone"
                       type="tel"
+                      inputMode="tel"
                       placeholder="+91 XXXXX XXXXX"
                       value={form.phone}
                       onChange={(e) => setForm((f) => ({ ...f, phone: e.target.value }))}
@@ -125,14 +126,14 @@ export function ContactForm() {
                   </div>
                 </div>
                 <div className="md:col-span-2 flex flex-col gap-3">
-                  <div className="flex justify-center">
+                  <div className="flex flex-col md:flex-row items-center md:justify-center gap-2 md:gap-3">
                     <CTAButton type="submit" disabled={pending} className="w-full md:w-auto">
                       <Send className="h-4 w-4 mr-2 text-[#9fd2f9]" />
                       <span className="bg-gradient-to-r from-white via-[#e6f3ff] to-[#9fd2f9] bg-clip-text text-transparent font-semibold">
                         {pending ? "Sending..." : "Send Inquiry"}
                       </span>
                     </CTAButton>
-                    <p className="mt-3 text-xs text-neutral-500">Your information is kept confidential and will never be shared.</p>
+                    <p className="text-xs text-neutral-500 text-center md:text-left">Your information is kept confidential and will never be shared.</p>
                   </div>
                 </div>
               </form>
