@@ -57,6 +57,7 @@ export function Amenities() {
             href="https://www.w3.org/WAI/ER/tests/xhtml/testfiles/resources/pdf/dummy.pdf?download=amenities"
             target="_blank"
             aria-label="Download amenities brochure"
+            data-anp-download="Download Amenities"
           >
             <CTAButton>
               <Download className="h-4 w-4 mr-2 text-[#9fd2f9]" />

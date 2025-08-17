@@ -20,7 +20,7 @@ const units: UnitOption[] = [
     title: "3 BHK",
     carpetArea: "1250 – 1350 Sq.Ft.",
     price: "₹ 2.7 Cr*",
-    src: "https://picsum.photos/seed/3bhk/1600/1000",
+    src: "/layout/layout.png",
     alt: "3 BHK plan",
     downloadHref: "https://www.w3.org/WAI/ER/tests/xhtml/testfiles/resources/pdf/dummy.pdf?plan=3bhk",
   },
@@ -28,7 +28,7 @@ const units: UnitOption[] = [
     title: "3 BHK Large",
     carpetArea: "1400 – 1450 Sq.Ft.",
     price: "₹ 3 Cr*",
-    src: "https://picsum.photos/seed/3bhk-large/1600/1000",
+    src: "/layout/layout.png",
     alt: "3 BHK Large plan",
     downloadHref: "https://www.w3.org/WAI/ER/tests/xhtml/testfiles/resources/pdf/dummy.pdf?plan=3bhk-large",
   },
@@ -36,7 +36,7 @@ const units: UnitOption[] = [
     title: "4 BHK",
     carpetArea: "1800 – 1850 Sq.Ft.",
     price: "₹ 4 Cr*",
-    src: "https://picsum.photos/seed/4bhk/1600/1000",
+    src: "/layout/layout.png",
     alt: "4 BHK plan",
     downloadHref: "https://www.w3.org/WAI/ER/tests/xhtml/testfiles/resources/pdf/dummy.pdf?plan=4bhk",
   },
@@ -44,7 +44,7 @@ const units: UnitOption[] = [
     title: "4 BHK Large",
     carpetArea: "2250 – 2350 Sq.Ft.",
     price: "₹ 5 Cr*",
-    src: "https://picsum.photos/seed/4bhk-large/1600/1000",
+    src: "/layout/layout.png",
     alt: "4 BHK Large plan",
     downloadHref: "https://www.w3.org/WAI/ER/tests/xhtml/testfiles/resources/pdf/dummy.pdf?plan=4bhk-large",
   },
@@ -58,7 +58,13 @@ function PlanCard({ u, className = "" }: { u: UnitOption; className?: string }) 
         {/* Icon-only download top-right */}
         {u.downloadHref && (
           <div className="absolute top-3 right-3 z-10">
-            <Link href={u.downloadHref} target="_blank" aria-label={`Download ${u.title} plan`} className="inline-flex items-center justify-center rounded-md bg-white/90 border border-[#cfe4f5] p-2 text-neutral-800 hover:bg-white">
+            <Link
+              href={u.downloadHref}
+              target="_blank"
+              aria-label={`Download ${u.title} plan`}
+              data-anp-download={`Download ${u.title} plan`}
+              className="inline-flex items-center justify-center rounded-md bg-white/90 border border-[#cfe4f5] p-2 text-neutral-800 hover:bg-white"
+            >
               <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor" className="size-5">
                 <path d="M12 3a1 1 0 0 1 1 1v8.586l2.293-2.293a1 1 0 1 1 1.414 1.414l-4 4a1 1 0 0 1-1.414 0l-4-4a1 1 0 1 1 1.414-1.414L11 12.586V4a1 1 0 0 1 1-1Z"/>
                 <path d="M5 20a2 2 0 0 1-2-2v-2a1 1 0 1 1 2 0v2h14v-2a1 1 0 1 1 2 0v2a2 2 0 0 1-2 2H5Z"/>
@@ -106,23 +112,8 @@ export function Price() {
           subtitle="Choose from our 3 and 4 BHK residences. Download detailed plans for each option."
         />
 
-        {/* Mobile scroller / Desktop grid for pricing cards */}
-        <div className="mt-8">
-          <div className="flex gap-4 overflow-x-auto snap-x snap-mandatory sm:hidden [-ms-overflow-style:none] [scrollbar-width:none]" aria-label="Pricing options" tabIndex={0}>
-            {units.map((u) => (
-              <PlanCard key={`pm-${u.title}`} u={u} className="snap-start min-w-[82%]" />
-            ))}
-          </div>
-
-          <div className="hidden sm:grid grid-cols-2 lg:grid-cols-4 gap-4 md:gap-5">
-            {units.map((u) => (
-              <PlanCard key={`pd-${u.title}`} u={u} />
-            ))}
-          </div>
-        </div>
-
         {/* Compact comparison */}
-        <div className="mt-10">
+        <div className="mt-8">
           <div className="overflow-x-auto border border-[#cfe4f5] rounded-lg bg-white">
             <table className="w-full text-left text-sm">
               <thead className="bg-[#f3f8fc] text-neutral-700">
@@ -141,7 +132,13 @@ export function Price() {
                     <td className="px-4 md:px-5 py-2.5">{u.price}</td>
                     <td className="px-4 md:px-5 py-2.5">
                       {u.downloadHref ? (
-                        <Link href={u.downloadHref} target="_blank" aria-label={`Download ${u.title} plan`} className="inline-flex items-center justify-center text-primary hover:text-primary/90">
+                        <Link
+                          href={u.downloadHref}
+                          target="_blank"
+                          aria-label={`Download ${u.title} plan`}
+                          data-anp-download={`Download ${u.title} plan`}
+                          className="inline-flex items-center justify-center text-primary hover:text-primary/90"
+                        >
                           <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor" className="size-5">
                             <path d="M12 3a1 1 0 0 1 1 1v8.586l2.293-2.293a1 1 0 1 1 1.414 1.414l-4 4a1 1 0 0 1-1.414 0l-4-4a1 1 0 1 1 1.414-1.414L11 12.586V4a1 1 0 0 1 1-1Z"/>
                             <path d="M5 20a2 2 0 0 1-2-2v-2a1 1 0 1 1 2 0v2h14v-2a1 1 0 1 1 2 0v2a2 2 0 0 1-2 2H5Z"/>
@@ -155,6 +152,21 @@ export function Price() {
                 ))}
               </tbody>
             </table>
+          </div>
+        </div>
+
+        {/* Mobile scroller / Desktop grid for pricing cards */}
+        <div className="mt-10">
+          <div className="flex gap-4 overflow-x-auto snap-x snap-mandatory sm:hidden [-ms-overflow-style:none] [scrollbar-width:none]" aria-label="Pricing options" tabIndex={0}>
+            {units.map((u) => (
+              <PlanCard key={`pm-${u.title}`} u={u} className="snap-start min-w-[82%]" />
+            ))}
+          </div>
+
+          <div className="hidden sm:grid grid-cols-2 lg:grid-cols-4 gap-4 md:gap-5">
+            {units.map((u) => (
+              <PlanCard key={`pd-${u.title}`} u={u} />
+            ))}
           </div>
         </div>
       </div>

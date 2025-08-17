@@ -1,7 +1,7 @@
 "use client"
 
 import React, { useEffect, useState } from "react"
-import { MessageCircle, X, ChevronRight, FileText, Ruler, IndianRupee, CheckCircle2, PhoneCall } from "lucide-react"
+import { MessageCircle, X, ChevronRight, FileText, Ruler, IndianRupee, CheckCircle2, PhoneCall, Loader2 } from "lucide-react"
 import { cn } from "@/lib/utils"
 
 const quickOptions = [
@@ -17,18 +17,17 @@ export default function ChatWidget() {
   const [selected, setSelected] = useState<string | null>(null)
   const [name, setName] = useState("")
   const [phone, setPhone] = useState("")
-  const [waOptIn, setWaOptIn] = useState(true)
-  const [interest, setInterest] = useState<string>("")
+  // removed waOptIn and interest per requirement
   const [vinodImgErr, setVinodImgErr] = useState(false)
   const [chaitaliImgErr, setChaitaliImgErr] = useState(false)
   const [agent, setAgent] = useState<"vinod" | "chaitali">("vinod")
+  const [submitting, setSubmitting] = useState(false)
 
   function reset() {
     setSelected(null)
     setName("")
     setPhone("")
-    setWaOptIn(true)
-    setInterest("")
+    // cleared removed fields
   }
 
   // Broadcast chat open/close and listen for lead popup state to enforce mutual exclusivity
@@ -52,22 +51,60 @@ export default function ChatWidget() {
     window.dispatchEvent(new CustomEvent("anp-ui", { detail: { chat_open: open } }))
   }, [open])
 
-  function handleSubmit(e: React.FormEvent) {
+  async function handleSubmit(e: React.FormEvent) {
     e.preventDefault()
-    // Build WhatsApp message to capture user data quickly
-    const topic = quickOptions.find((o) => o.key === selected)?.label || "General"
-    const msg = encodeURIComponent(
-      `ANP Baner Hills – ${topic} enquiry\nName: ${name}\nPhone: ${phone}\nInterested In: ${interest || "—"}\nWhatsApp Opt-in: ${waOptIn ? "Yes" : "No"}`
-    )
-    const wa = `https://wa.me/?text=${msg}`
-    window.open(wa, "_blank")
-    setOpen(false)
-    setTimeout(() => {
-      reset()
-    }, 400)
+    setSubmitting(true)
+
     try {
-      localStorage.setItem("chat_submitted", "1")
-    } catch {}
+      // Determine topic label from quick option selection
+      const topic = quickOptions.find((o) => o.key === selected)?.label || "General"
+
+      // Send lead to Google Apps Script (same as LeadPopup) before closing chat
+      try {
+        const url = process.env.NEXT_PUBLIC_APPS_SCRIPT_URL
+        if (url) {
+          const payload = {
+            // Only the columns required in your sheet
+            timestamp: new Date().toISOString(),
+            name,
+            phone,
+            requested: (topic || ""),
+            source: 'chat',
+          } as Record<string, string>
+
+          const body = new URLSearchParams(payload)
+          await fetch(url, {
+            method: 'POST',
+            mode: 'no-cors',
+            headers: {
+              'Content-Type': 'application/x-www-form-urlencoded;charset=UTF-8'
+            },
+            body
+          })
+        } else {
+          console.warn('NEXT_PUBLIC_APPS_SCRIPT_URL is not set; skipping Apps Script submission')
+        }
+      } catch (err) {
+        console.warn('Failed to submit chat to Apps Script', err)
+      }
+
+      // Close chat and reset after posting to Sheets
+      setOpen(false)
+      setTimeout(() => {
+        reset()
+      }, 400)
+      try {
+        localStorage.setItem("chat_submitted", "1")
+      } catch {}
+    } finally {
+      setSubmitting(false)
+      try {
+        // Redirect to thank you page shortly after state settles
+        setTimeout(() => {
+          window.location.href = "/thank-you"
+        }, 100)
+      } catch {}
+    }
   }
 
   const canSubmit = name.trim().length > 1 && phone.trim().length >= 10 && !!selected
@@ -258,50 +295,28 @@ export default function ChatWidget() {
                     className="w-full rounded-lg border border-white/10 bg-white/5 px-3 py-2.5 text-sm text-white placeholder:text-neutral-400 outline-none focus:ring-2 focus:ring-[#cfe9ff]/30 focus:border-[#cfe9ff]/40"
                   />
                 </div>
-                <div>
-                  <label className="block text-[11px] text-neutral-300 mb-1">Interested In</label>
-                  <select
-                    value={interest}
-                    onChange={(e) => setInterest(e.target.value)}
-                    required
-                    className="w-full rounded-lg border border-white/10 bg-white/5 px-3 py-2.5 text-sm text-white outline-none focus:ring-2 focus:ring-[#cfe9ff]/30 focus:border-[#cfe9ff]/40"
-                  >
-                    <option value="" disabled className="bg-black text-neutral-400">Select configuration</option>
-                    <option value="3 BHK · ₹ 2.7 Cr*" className="bg-black text-neutral-200">3 BHK — ₹ 2.7 Cr*</option>
-                    <option value="3 BHK Large · ₹ 3 Cr*" className="bg-black text-neutral-200">3 BHK Large — ₹ 3 Cr*</option>
-                    <option value="4 BHK · ₹ 4 Cr*" className="bg-black text-neutral-200">4 BHK — ₹ 4 Cr*</option>
-                    <option value="4 BHK Large · ₹ 5 Cr*" className="bg-black text-neutral-200">4 BHK Large — ₹ 5 Cr*</option>
-                  </select>
-                </div>
+                {/* Removed Interest selection per requirement */}
                 <div className="rounded-lg bg-white/5 border border-white/10 px-3 py-2.5 text-[11px] text-[#cfe9ff]">
                   Crafted for discerning buyers. Residences start in the premium segment with limited inventory.
                 </div>
-                <label className="inline-flex items-center gap-2 text-[12px] text-neutral-300">
-                  <input
-                    type="checkbox"
-                    checked={waOptIn}
-                    onChange={(e) => setWaOptIn(e.target.checked)}
-                    className="h-4 w-4 rounded border-white/20 bg-white/5 text-[#8fd3ff] focus:ring-[#8fd3ff]/40"
-                  />
-                  I agree to be contacted on WhatsApp
-                </label>
-                <div className="grid grid-cols-2 gap-2 pt-1">
-                  <button
-                    type="button"
-                    onClick={() => setSelected(null)}
-                    className="rounded-lg border border-white/15 bg-transparent px-3 py-2.5 text-sm text-neutral-200 hover:bg-white/5"
-                  >
-                    Back
-                  </button>
+                <div className="grid grid-cols-1 gap-2 pt-1">
                   <button
                     type="submit"
-                    disabled={!canSubmit}
+                    disabled={!canSubmit || submitting}
+                    aria-busy={submitting}
                     className={cn(
-                      "rounded-lg px-3 py-2.5 text-sm text-black bg-gradient-to-r from-[#8fd3ff] to-[#67b8ff] hover:from-[#9ad8ff] hover:to-[#74bfff]",
-                      !canSubmit && "from-neutral-600 to-neutral-600 cursor-not-allowed opacity-60"
+                      "rounded-lg px-3 py-2.5 text-sm text-black bg-gradient-to-r from-[#8fd3ff] to-[#67b8ff] hover:from-[#9ad8ff] hover:to-[#74bfff] inline-flex items-center justify-center",
+                      (!canSubmit || submitting) && "from-neutral-600 to-neutral-600 cursor-not-allowed opacity-60"
                     )}
                   >
-                    Continue on WhatsApp
+                    {submitting ? (
+                      <span className="inline-flex items-center">
+                        <Loader2 className="h-4 w-4 mr-2 animate-spin" />
+                        Submitting...
+                      </span>
+                    ) : (
+                      "Inquire"
+                    )}
                   </button>
                 </div>
               </div>

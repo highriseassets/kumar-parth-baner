@@ -120,23 +120,16 @@ export function GlassHeader() {
                 <div className="px-3 pb-4">
                   <div className="grid grid-cols-1 gap-2">
                     <SheetClose asChild>
-                      <a
-                        href="#contact"
+                      <button
+                        type="button"
+                        onClick={() => {
+                          try { (window as any).anpLead?.open('Enquiry'); } catch {}
+                        }}
                         className="inline-flex items-center justify-center gap-3 rounded-md bg-neutral-900 text-white px-4 py-2.5 text-sm hover:bg-black"
                       >
-                        <Phone className="h-4 w-4" />
-                        Enquire Now
-                      </a>
+                        Enquire
+                      </button>
                     </SheetClose>
-                    <a
-                      href="https://wa.me/"
-                      target="_blank"
-                      className="inline-flex items-center justify-center gap-3 rounded-md border border-[#e6edf4] bg-white/70 px-4 py-2.5 text-sm text-neutral-900 hover:bg-white"
-                      rel="noreferrer"
-                    >
-                      <MessageCircle className="h-4 w-4 text-[#1fa855]" />
-                      WhatsApp
-                    </a>
                   </div>
                 </div>
               </SheetContent>

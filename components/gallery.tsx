@@ -48,6 +48,7 @@ export function Gallery() {
             href="https://www.w3.org/WAI/ER/tests/xhtml/testfiles/resources/pdf/dummy.pdf?download=gallery"
             target="_blank"
             aria-label="Download gallery brochure"
+            data-anp-download="Download Gallery"
           >
             <CTAButton>
               <Download className="h-4 w-4 mr-2 text-[#9fd2f9]" />

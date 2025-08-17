@@ -8,8 +8,7 @@ export default function LeadPopup() {
   const [open, setOpen] = useState(false)
   const [name, setName] = useState("")
   const [phone, setPhone] = useState("")
-  const [interest, setInterest] = useState("")
-  const [waOptIn, setWaOptIn] = useState(true)
+  // removed interest and waOptIn per requirement
   const [requested, setRequested] = useState("")
   const [submitting, setSubmitting] = useState(false)
   const lastClosedRef = useRef<number | null>(null)
@@ -56,7 +55,11 @@ export default function LeadPopup() {
       const detail = (ev as CustomEvent).detail || {}
       const label = String(detail.label || "")
       const low = label.toLowerCase()
-      const allowed = low.includes("brochure") || low.includes("amenities") || low.includes("gallery")
+      const allowed =
+        low.includes("brochure") ||
+        low.includes("amenities") ||
+        low.includes("gallery") ||
+        low.includes("plan")
       if (!allowed) return
       openWithInterest(label)
     }
@@ -78,7 +81,11 @@ export default function LeadPopup() {
         || el.textContent
         || 'Download'
       const low = label.toLowerCase()
-      const allowed = low.includes('brochure') || low.includes('amenities') || low.includes('gallery')
+      const allowed =
+        low.includes('brochure') ||
+        low.includes('amenities') ||
+        low.includes('gallery') ||
+        low.includes('plan')
       if (!allowed) return
       // stop the original navigation/download and show the lead form instead
       try { (e as MouseEvent).preventDefault() } catch {}
@@ -99,7 +106,7 @@ export default function LeadPopup() {
     return () => {}
   }, [])
 
-  const canSubmit = name.trim().length > 1 && phone.trim().length >= 10 && interest
+  const canSubmit = name.trim().length > 1 && phone.trim().length >= 10
 
   function handleClose() {
     setOpen(false)
@@ -114,30 +121,19 @@ export default function LeadPopup() {
   async function handleSubmit(e: React.FormEvent) {
     e.preventDefault()
     setSubmitting(true)
-    const targetSheet = /brochure|gallery|amenities/i.test(requested) ? 'Sheet2' : 'Sheet1'
     const payload = {
-      // Primary fields used by current script
+      // Only the columns you requested
       timestamp: new Date().toISOString(),
       name,
       phone,
-      interest,
-      requested: requested || "",
-      waOptIn: String(waOptIn),
-      page: typeof window !== 'undefined' ? window.location.href : '',
-      source: 'lead-popup',
-      targetSheet,
-      // Legacy-compatible aliases used by your previous script
-      fullName: name,
-      phoneNumber: phone,
-      interestedIn: interest,
-      specialRequests: requested || "",
-      whatsappOptIn: String(waOptIn)
-    }
+      requested: (requested || ""),
+      source: 'lead popup',
+    } as Record<string, string>
 
     try {
       const url = process.env.NEXT_PUBLIC_APPS_SCRIPT_URL
       if (url) {
-        const body = new URLSearchParams(payload as Record<string, string>)
+        const body = new URLSearchParams(payload)
         await fetch(url, {
           method: 'POST',
           // Simple request (no preflight), Apps Script reads via e.parameter
@@ -154,11 +150,7 @@ export default function LeadPopup() {
       console.warn('Failed to submit to Apps Script', err)
     }
 
-    const msg = encodeURIComponent(
-      `ANP Baner Hills – Lead Capture\nName: ${name}\nPhone: ${phone}\nInterested In: ${interest || "—"}\nRequested: ${requested || "—"}\nWhatsApp Opt-in: ${waOptIn ? "Yes" : "No"}`
-    )
-    const wa = `https://wa.me/?text=${msg}`
-    window.open(wa, "_blank")
+    // Redirect to thank-you in the same tab after successful submission
     setOpen(false)
     lastClosedRef.current = Date.now()
     try {
@@ -167,6 +159,12 @@ export default function LeadPopup() {
       localStorage.setItem("lead_submitted", "1")
     } catch {}
     setSubmitting(false)
+    try {
+      // Small delay to ensure state is flushed, then redirect
+      setTimeout(() => {
+        window.location.href = "/thank-you"
+      }, 100)
+    } catch {}
   }
 
   if (!open) return null
@@ -233,39 +231,13 @@ export default function LeadPopup() {
                 className="w-full rounded-lg border border-white/10 bg-white/5 px-3 py-2.5 text-sm text-white placeholder:text-neutral-400 outline-none focus:ring-2 focus:ring-[#cfe9ff]/30 focus:border-[#cfe9ff]/40"
               />
             </div>
-            <div>
-              <label className="block text-[11px] text-neutral-300 mb-1">Interested In</label>
-              <select
-                value={interest}
-                onChange={(e) => setInterest(e.target.value)}
-                required
-                className="w-full rounded-lg border border-white/10 bg-white/5 px-3 py-2.5 text-sm text-white outline-none focus:ring-2 focus:ring-[#cfe9ff]/30 focus:border-[#cfe9ff]/40"
-              >
-                <option value="" disabled className="bg-black text-neutral-400">
-                  Select configuration
-                </option>
-                <option value="3 BHK · ₹ 2.7 Cr*" className="bg-black text-neutral-200">3 BHK — ₹ 2.7 Cr*</option>
-                <option value="3 BHK Large · ₹ 3 Cr*" className="bg-black text-neutral-200">3 BHK Large — ₹ 3 Cr*</option>
-                <option value="4 BHK · ₹ 4 Cr*" className="bg-black text-neutral-200">4 BHK — ₹ 4 Cr*</option>
-                <option value="4 BHK Large · ₹ 5 Cr*" className="bg-black text-neutral-200">4 BHK Large — ₹ 5 Cr*</option>
-              </select>
-            </div>
-            <label className="inline-flex items-center gap-2 text-[12px] text-neutral-300">
-              <input
-                type="checkbox"
-                checked={waOptIn}
-                onChange={(e) => setWaOptIn(e.target.checked)}
-                className="h-4 w-4 rounded border-white/20 bg-white/5 text-[#8fd3ff] focus:ring-[#8fd3ff]/40"
-              />
-              I agree to be contacted on WhatsApp
-            </label>
-            <div className="grid grid-cols-2 gap-2 pt-1">
-            
+            {/* Removed Interest selection per requirement */}
+            <div className="pt-1">
               <button
                 type="submit"
                 disabled={!canSubmit || submitting}
                 className={cn(
-                  "rounded-lg px-3 py-2.5 text-sm text-white bg-gradient-to-r from-[#8fd3ff] to-[#67b8ff] hover:from-[#9ad8ff] hover:to-[#74bfff]",
+                  "w-full rounded-lg px-3 py-2.5 text-sm text-white bg-gradient-to-r from-[#8fd3ff] to-[#67b8ff] hover:from-[#9ad8ff] hover:to-[#74bfff]",
                   (!canSubmit || submitting) && "from-neutral-600 to-neutral-600 cursor-not-allowed opacity-60",
                   submitting && "cursor-wait"
                 )}
