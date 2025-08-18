@@ -28,18 +28,43 @@ const amenities: Amenity[] = [
   },
   {
     title: "Private Valet",
-    img: "https://images.unsplash.com/photo-1511919884226-fd3cad34687c?auto=format&fit=crop&w=1600&q=80",
+    img: "https://images.unsplash.com/photo-1493238792000-8113da705763?auto=format&fit=crop&w=1600&q=80",
     alt: "Private valet arrival",
   },
   {
     title: "Residents’ Lounge",
-    img: "https://images.unsplash.com/photo-1505692794403-34d4982f88aa?auto=format&fit=crop&w=1600&q=80",
+    img: "https://images.unsplash.com/photo-1493666438817-866a91353ca9?auto=format&fit=crop&w=1600&q=80",
     alt: "Residents’ lounge",
   },
   {
     title: "Smart Living",
-    img: "https://images.unsplash.com/photo-1518779578993-ec3579fee39f?auto=format&fit=crop&w=1600&q=80",
+    img: "https://images.unsplash.com/photo-1558002038-1055907df827?auto=format&fit=crop&w=1600&q=80",
     alt: "Smart home controls",
+  },
+  {
+    title: "Temperature Controlled Swimming Pool",
+    img: "https://images.unsplash.com/photo-1506126613408-eca07ce68773?auto=format&fit=crop&w=1600&q=80",
+    alt: "Indoor temperature controlled swimming pool",
+  },
+  {
+    title: "Lazy River",
+    img: "https://images.unsplash.com/photo-1501876725168-00c445821c9e?auto=format&fit=crop&w=1600&q=80",
+    alt: "Winding lazy river pool",
+  },
+  {
+    title: "Garden",
+    img: "https://images.unsplash.com/photo-1501004318641-b39e6451bec6?auto=format&fit=crop&w=1600&q=80",
+    alt: "Manicured garden with pathways",
+  },
+  {
+    title: "Skywalk",
+    img: "https://images.unsplash.com/photo-1486304873000-235643847519?auto=format&fit=crop&w=1600&q=80",
+    alt: "Skywalk with city views",
+  },
+  {
+    title: "Golf Cart",
+    img: "https://images.unsplash.com/photo-1502877338535-766e1452684a?auto=format&fit=crop&w=1600&q=80",
+    alt: "Golf cart for community transit",
   },
 ]
 

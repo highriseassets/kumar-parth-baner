@@ -48,6 +48,14 @@ const units: UnitOption[] = [
     alt: "4 BHK Large plan",
     downloadHref: "https://www.w3.org/WAI/ER/tests/xhtml/testfiles/resources/pdf/dummy.pdf?plan=4bhk-large",
   },
+  {
+    title: "5 BHK",
+    carpetArea: "4600 – 4900 Sq.Ft.",
+    price: "₹ 13.50 Cr onwards",
+    src: "/layout/layout.png",
+    alt: "5 BHK plan",
+    downloadHref: "https://www.w3.org/WAI/ER/tests/xhtml/testfiles/resources/pdf/dummy.pdf?plan=5bhk",
+  },
 ]
 
 function PlanCard({ u, className = "" }: { u: UnitOption; className?: string }) {
