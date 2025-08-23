@@ -22,18 +22,13 @@ const amenities: Amenity[] = [
     alt: "Marble spa suite with steam",
   },
   {
-    title: "Sky Garden",
-    img: "https://images.unsplash.com/photo-1508609349937-5ec4ae374ebf?auto=format&fit=crop&w=1600&q=80",
-    alt: "Sky garden terrace",
-  },
-  {
     title: "Private Valet",
-    img: "https://images.unsplash.com/photo-1493238792000-8113da705763?auto=format&fit=crop&w=1600&q=80",
+    img: "https://images.pexels.com/photos/33353497/pexels-photo-33353497.jpeg",
     alt: "Private valet arrival",
   },
   {
     title: "Residents’ Lounge",
-    img: "https://images.unsplash.com/photo-1493666438817-866a91353ca9?auto=format&fit=crop&w=1600&q=80",
+    img: "https://images.pexels.com/photos/3124079/pexels-photo-3124079.jpeg",
     alt: "Residents’ lounge",
   },
   {
@@ -43,27 +38,22 @@ const amenities: Amenity[] = [
   },
   {
     title: "Temperature Controlled Swimming Pool",
-    img: "https://images.unsplash.com/photo-1506126613408-eca07ce68773?auto=format&fit=crop&w=1600&q=80",
+    img: "https://images.pexels.com/photos/7041618/pexels-photo-7041618.jpeg",
     alt: "Indoor temperature controlled swimming pool",
   },
   {
     title: "Lazy River",
-    img: "https://images.unsplash.com/photo-1501876725168-00c445821c9e?auto=format&fit=crop&w=1600&q=80",
+    img: "/gallery/Ref%202.png",
     alt: "Winding lazy river pool",
   },
   {
     title: "Garden",
-    img: "https://images.unsplash.com/photo-1501004318641-b39e6451bec6?auto=format&fit=crop&w=1600&q=80",
+    img: "https://images.pexels.com/photos/59321/pexels-photo-59321.jpeg",
     alt: "Manicured garden with pathways",
   },
   {
-    title: "Skywalk",
-    img: "https://images.unsplash.com/photo-1486304873000-235643847519?auto=format&fit=crop&w=1600&q=80",
-    alt: "Skywalk with city views",
-  },
-  {
     title: "Golf Cart",
-    img: "https://images.unsplash.com/photo-1502877338535-766e1452684a?auto=format&fit=crop&w=1600&q=80",
+    img: "https://images.pexels.com/photos/9207192/pexels-photo-9207192.jpeg",
     alt: "Golf cart for community transit",
   },
 ]
@@ -100,7 +90,26 @@ export function Amenities() {
             className="flex gap-4 md:gap-5 overflow-x-auto snap-x snap-mandatory [-ms-overflow-style:none] [scrollbar-width:none] pb-2"
             aria-label="Amenities carousel"
           >
-            {amenities.map((a) => (
+            {(() => {
+              const order = [
+                "Garden",
+                "Golf Cart",
+                "Spa Suites",
+                "Private Valet",
+                "Residents’ Lounge",
+                "Smart Living",
+                "Temperature Controlled Swimming Pool",
+                "Lazy River",
+                "Wellness Club",
+              ]
+              const rank = (title: string) => {
+                const i = order.indexOf(title)
+                return i === -1 ? Number.MAX_SAFE_INTEGER : i
+              }
+              return amenities
+                .slice()
+                .sort((a, b) => rank(a.title) - rank(b.title))
+                .map((a) => (
               <div
                 key={a.title}
                 className="snap-start relative min-w-[260px] sm:min-w-[320px] aspect-[4/3] overflow-hidden rounded-md border border-[#cfe4f5] bg-white"
@@ -115,7 +124,8 @@ export function Amenities() {
                   </span>
                 </div>
               </div>
-            ))}
+            ))
+            })()}
           </div>
         </div>
       </div>
