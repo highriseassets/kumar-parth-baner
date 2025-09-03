@@ -61,6 +61,7 @@ export function Gallery() {
           {images.map((img, i) => (
             <button
               key={i}
+              type="button"
               onClick={() => {
                 setActive(i)
                 setOpen(true)
