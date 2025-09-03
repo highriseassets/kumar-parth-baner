@@ -12,6 +12,8 @@ export default function LeadPopup() {
   const [requested, setRequested] = useState("")
   const [submitting, setSubmitting] = useState(false)
   const lastClosedRef = useRef<number | null>(null)
+  const [nameWarn, setNameWarn] = useState("")
+  const [phoneWarn, setPhoneWarn] = useState("")
 
   // Listen for chat opening to enforce mutual exclusivity
   useEffect(() => {
@@ -214,22 +216,41 @@ export default function LeadPopup() {
               <label className="block text-[11px] text-neutral-300 mb-1">Full Name</label>
               <input
                 value={name}
-                onChange={(e) => setName(e.target.value)}
+                onChange={(e) => {
+                  const raw = e.target.value
+                  const sanitized = raw.replace(/[^A-Za-z\s]/g, "")
+                  setName(sanitized)
+                  setNameWarn(raw !== sanitized ? "Only letters and spaces are allowed" : "")
+                }}
                 required
                 placeholder="Enter your name"
+                pattern="[A-Za-z\s]*"
                 className="w-full rounded-lg border border-white/10 bg-white/5 px-3 py-2.5 text-sm text-white placeholder:text-neutral-400 outline-none focus:ring-2 focus:ring-[#cfe9ff]/30 focus:border-[#cfe9ff]/40"
               />
+              {nameWarn && (
+                <div className="mt-1 text-[11px] text-red-400">{nameWarn}</div>
+              )}
             </div>
             <div>
               <label className="block text-[11px] text-neutral-300 mb-1">Phone</label>
               <input
                 value={phone}
-                onChange={(e) => setPhone(e.target.value)}
+                onChange={(e) => {
+                  const raw = e.target.value
+                  const sanitized = raw.replace(/\D/g, "")
+                  setPhone(sanitized)
+                  setPhoneWarn(raw !== sanitized ? "Digits only" : "")
+                }}
                 required
                 placeholder="Enter your phone"
-                inputMode="tel"
+                inputMode="numeric"
+                pattern="\\d*"
+                maxLength={10}
                 className="w-full rounded-lg border border-white/10 bg-white/5 px-3 py-2.5 text-sm text-white placeholder:text-neutral-400 outline-none focus:ring-2 focus:ring-[#cfe9ff]/30 focus:border-[#cfe9ff]/40"
               />
+              {phoneWarn && (
+                <div className="mt-1 text-[11px] text-red-400">{phoneWarn}</div>
+              )}
             </div>
             {/* Removed Interest selection per requirement */}
             <div className="pt-1">

@@ -13,6 +13,7 @@ import { Footer } from "@/components/footer"
 import { BackToTop } from "@/components/back-to-top"
 import ChatWidget from "@/components/chat-widget"
 import LeadPopup from "@/components/lead-popup"
+import CallButton from "@/components/call-button"
 
 export default function Page() {
   return (
@@ -31,6 +32,7 @@ export default function Page() {
       <Footer />
       <BackToTop />
       <ChatWidget />
+      <CallButton />
       <LeadPopup />
     </div>
   )

@@ -52,10 +52,13 @@ export function ContactForm() {
     name: "",
     phone: "",
   })
+  const [nameWarn, setNameWarn] = useState("")
+  const [phoneWarn, setPhoneWarn] = useState("")
 
   const onSubmit = (e: React.FormEvent) => {
     e.preventDefault()
-    const { name, phone } = form
+    const { name } = form
+    const phone = form.phone.replace(/\D/g, "")
     if (!name.trim() || (phone && phone.trim().length < 10)) {
       toast({
         title: "Missing information",
@@ -106,9 +109,18 @@ export function ContactForm() {
                     placeholder="Your name"
                     required
                     value={form.name}
-                    onChange={(e) => setForm((f) => ({ ...f, name: e.target.value }))}
+                    onChange={(e) => {
+                      const raw = e.target.value
+                      const sanitized = raw.replace(/[^A-Za-z\s]/g, "")
+                      setForm((f) => ({ ...f, name: sanitized }))
+                      setNameWarn(raw !== sanitized ? "Only letters and spaces are allowed" : "")
+                    }}
+                    pattern="[A-Za-z\s]*"
                     className="bg-white border-[#cfe4f5] placeholder:text-neutral-400"
                   />
+                  {nameWarn && (
+                    <div className="text-xs text-red-500">{nameWarn}</div>
+                  )}
                 </div>
                 <div className="space-y-2">
                   <label htmlFor="phone" className="text-sm text-neutral-700">Phone</label>
@@ -117,12 +129,22 @@ export function ContactForm() {
                     <Input
                       id="phone"
                       type="tel"
-                      inputMode="tel"
+                      inputMode="numeric"
+                      pattern="\\d*"
+                      maxLength={10}
                       placeholder="+91 XXXXX XXXXX"
                       value={form.phone}
-                      onChange={(e) => setForm((f) => ({ ...f, phone: e.target.value }))}
+                      onChange={(e) => {
+                        const raw = e.target.value
+                        const sanitized = raw.replace(/\D/g, "")
+                        setForm((f) => ({ ...f, phone: sanitized }))
+                        setPhoneWarn(raw !== sanitized ? "Digits only" : "")
+                      }}
                       className="pl-9 bg-white border-[#cfe4f5] placeholder:text-neutral-400"
                     />
+                    {phoneWarn && (
+                      <div className="mt-1 pl-9 text-xs text-red-500">{phoneWarn}</div>
+                    )}
                   </div>
                 </div>
                 <div className="md:col-span-2 flex flex-col gap-3">
