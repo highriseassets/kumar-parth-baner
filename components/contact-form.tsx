@@ -115,7 +115,6 @@ export function ContactForm() {
                       setForm((f) => ({ ...f, name: sanitized }))
                       setNameWarn(raw !== sanitized ? "Only letters and spaces are allowed" : "")
                     }}
-                    pattern="[A-Za-z\s]*"
                     className="bg-white border-[#cfe4f5] placeholder:text-neutral-400"
                   />
                   {nameWarn && (
@@ -130,7 +129,6 @@ export function ContactForm() {
                       id="phone"
                       type="tel"
                       inputMode="numeric"
-                      pattern="\\d*"
                       maxLength={10}
                       placeholder="+91 XXXXX XXXXX"
                       value={form.phone}
