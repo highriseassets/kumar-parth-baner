@@ -2,7 +2,7 @@
 
 import React, { useEffect, useState, useRef } from "react"
 import { X, IndianRupee, PhoneCall, CheckCircle, MapPin } from "lucide-react"
-import { cn } from "@/lib/utils"
+import { cn, getClientIP } from "@/lib/utils"
 
 export default function LeadPopup() {
   const [open, setOpen] = useState(false)
@@ -123,6 +123,10 @@ export default function LeadPopup() {
   async function handleSubmit(e: React.FormEvent) {
     e.preventDefault()
     setSubmitting(true)
+    
+    // Get client IP address
+    const ipAddress = await getClientIP()
+    
     const payload = {
       // Only the columns you requested
       timestamp: new Date().toISOString(),
@@ -130,7 +134,11 @@ export default function LeadPopup() {
       phone,
       requested: (requested || ""),
       source: 'lead popup',
+      ip_address: ipAddress,
     } as Record<string, string>
+
+    console.log('Lead popup - Client IP Address:', ipAddress)
+    console.log('Lead popup - Sending payload to Apps Script:', payload)
 
     try {
       const url = process.env.NEXT_PUBLIC_APPS_SCRIPT_URL

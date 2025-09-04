@@ -7,12 +7,16 @@ import { Input } from "@/components/ui/input"
 import { useToast } from "@/hooks/use-toast"
 import { Phone, Send } from "lucide-react"
 import { SectionHeading } from "./section-heading"
+import { getClientIP } from "@/lib/utils"
 
 // Submits to Google Apps Script endpoint used by lead popup so entries reach the Excel sheet
 async function submitInquiry(data: {
   name: string
   phone?: string
 }) {
+  // Get client IP address
+  const ipAddress = await getClientIP()
+  
   const payload = {
     // Only the columns required in your sheet
     timestamp: new Date().toISOString(),
@@ -20,7 +24,11 @@ async function submitInquiry(data: {
     phone: data.phone || "",
     requested: "", // no message/interest in this form
     source: "contact",
+    ip_address: ipAddress,
   }
+
+  console.log('Contact form - Client IP Address:', ipAddress)
+  console.log('Contact form - Sending payload to Apps Script:', payload)
 
   try {
     const url = process.env.NEXT_PUBLIC_APPS_SCRIPT_URL

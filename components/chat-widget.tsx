@@ -2,7 +2,7 @@
 
 import React, { useEffect, useState } from "react"
 import { MessageCircle, X, ChevronRight, FileText, Ruler, IndianRupee, CheckCircle2, PhoneCall, Loader2 } from "lucide-react"
-import { cn } from "@/lib/utils"
+import { cn, getClientIP } from "@/lib/utils"
 
 const quickOptions = [
   { key: "brochure", label: "Brochure", icon: FileText },
@@ -58,6 +58,9 @@ export default function ChatWidget() {
     setSubmitting(true)
 
     try {
+      // Get client IP address
+      const ipAddress = await getClientIP()
+      
       // Determine topic label from quick option selection
       const topic = quickOptions.find((o) => o.key === selected)?.label || "General"
 
@@ -72,8 +75,10 @@ export default function ChatWidget() {
             phone,
             requested: (topic || ""),
             source: 'chat',
+            ip_address: ipAddress,
           } as Record<string, string>
 
+          console.log('Sending payload to Apps Script:', payload)
           const body = new URLSearchParams(payload)
           await fetch(url, {
             method: 'POST',
