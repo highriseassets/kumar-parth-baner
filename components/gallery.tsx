@@ -10,12 +10,13 @@ import Link from "next/link"
 import { ChevronLeft, ChevronRight, Download } from "lucide-react"
 
 const images = [
-  { src: "/gallery/Ref 1.jpeg", alt: "Façade detail and tower elevation" },
+  // { src: "/gallery/Ref 1.jpeg", alt: "Façade detail and tower elevation" },
   { src: "/gallery/Ref 2.png", alt: "Lobby and arrival experience" },
   { src: "/gallery/Ref 3.jpg", alt: "Amenity deck and landscape" },
   { src: "/gallery/Ref 4.jpg", alt: "Tower perspective with skyline" },
   { src: "/gallery/Ref 5.jpg", alt: "Residence interior visual" },
   { src: "/gallery/Ref 6.jpg", alt: "Community and outdoor spaces" },
+  { src: "/gallery/Ref 7.jpeg", alt: "Façade detail and tower elevation" },
 ]
 
 export function Gallery() {
