@@ -8,10 +8,10 @@ import React, { useEffect, useState } from "react"
 export function Hero() {
   const gallery = [
     "/gallery/Ref 1.jpeg",
-    "/gallery/Ref 2.png",
-    "/gallery/Ref 3.jpg",
-    "/gallery/Ref 4.jpg",
-    "/gallery/Ref 5.jpg",
+    // "/gallery/Ref 2.png",
+    // "/gallery/Ref 3.jpg",
+    // "/gallery/Ref 4.jpg",
+    // "/gallery/Ref 5.jpg",
 
   ]
   const [idx, setIdx] = useState(0)
@@ -67,7 +67,7 @@ export function Hero() {
               <div className="rounded-2xl border border-white/30 bg-white/15 px-5 py-6 md:px-8 md:py-9 shadow-sm">
                 <p className="text-center text-xs tracking-[0.35em] text-neutral-700">ANP Baner Hills</p>
                 <h1 className="mt-3 text-center font-semibold text-neutral-900 text-4xl/tight sm:text-5xl/tight md:text-6xl/tight">
-                  <span className="block">Luxury Beyond Imagination</span>
+                  {/* <span className="block">PRIV YOU SOON</span> */}
               
                 </h1>
 

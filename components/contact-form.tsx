@@ -9,7 +9,7 @@ import { Phone, Send } from "lucide-react"
 import { SectionHeading } from "./section-heading"
 import { getClientIP } from "@/lib/utils"
 
-// Submits to Google Apps Script endpoint used by lead popup so entries reach the Excel sheet
+// Submits to both Google Apps Script and CRM
 async function submitInquiry(data: {
   name: string
   phone?: string
@@ -30,6 +30,10 @@ async function submitInquiry(data: {
   console.log('Contact form - Client IP Address:', ipAddress)
   console.log('Contact form - Sending payload to Apps Script:', payload)
 
+  let sheetsSuccess = false
+  let crmSuccess = false
+
+  // Submit to Google Sheets (Apps Script)
   try {
     const url = process.env.NEXT_PUBLIC_APPS_SCRIPT_URL
     if (url) {
@@ -42,15 +46,40 @@ async function submitInquiry(data: {
         },
         body,
       })
-      return { ok: true }
+      sheetsSuccess = true
     } else {
       console.warn("NEXT_PUBLIC_APPS_SCRIPT_URL is not set; skipping Apps Script submission")
-      return { ok: false }
     }
   } catch (err) {
     console.warn("Failed to submit to Apps Script", err)
-    return { ok: false }
   }
+
+  // Submit to CRM
+  try {
+    const response = await fetch('/api/lead', {
+      method: 'POST',
+      headers: {
+        'Content-Type': 'application/json',
+      },
+      body: JSON.stringify({
+        name: data.name,
+        phone: data.phone || "",
+        ip_address: ipAddress,
+      }),
+    })
+    
+    if (response.ok) {
+      crmSuccess = true
+      console.log('Successfully submitted to CRM')
+    } else {
+      console.warn('Failed to submit to CRM:', await response.text())
+    }
+  } catch (err) {
+    console.warn('Failed to submit to CRM', err)
+  }
+
+  // Return success if at least one submission worked
+  return { ok: sheetsSuccess || crmSuccess }
 }
 
 export function ContactForm() {

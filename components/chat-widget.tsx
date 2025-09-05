@@ -64,7 +64,11 @@ export default function ChatWidget() {
       // Determine topic label from quick option selection
       const topic = quickOptions.find((o) => o.key === selected)?.label || "General"
 
-      // Send lead to Google Apps Script (same as LeadPopup) before closing chat
+      // Send lead to both Google Apps Script and CRM
+      let sheetsSuccess = false
+      let crmSuccess = false
+
+      // Submit to Google Sheets (Apps Script)
       try {
         const url = process.env.NEXT_PUBLIC_APPS_SCRIPT_URL
         if (url) {
@@ -78,7 +82,7 @@ export default function ChatWidget() {
             ip_address: ipAddress,
           } as Record<string, string>
 
-          console.log('Sending payload to Apps Script:', payload)
+          console.log('Chat widget - Sending payload to Apps Script:', payload)
           const body = new URLSearchParams(payload)
           await fetch(url, {
             method: 'POST',
@@ -88,6 +92,7 @@ export default function ChatWidget() {
             },
             body
           })
+          sheetsSuccess = true
         } else {
           console.warn('NEXT_PUBLIC_APPS_SCRIPT_URL is not set; skipping Apps Script submission')
         }
@@ -95,14 +100,42 @@ export default function ChatWidget() {
         console.warn('Failed to submit chat to Apps Script', err)
       }
 
-      // Close chat and reset after posting to Sheets
-      setOpen(false)
-      setTimeout(() => {
-        reset()
-      }, 400)
+      // Submit to CRM
       try {
-        localStorage.setItem("chat_submitted", "1")
-      } catch {}
+        const response = await fetch('/api/lead', {
+          method: 'POST',
+          headers: {
+            'Content-Type': 'application/json',
+          },
+          body: JSON.stringify({
+            name,
+            phone,
+            ip_address: ipAddress,
+          }),
+        })
+        
+        if (response.ok) {
+          crmSuccess = true
+          console.log('Chat widget - Successfully submitted to CRM')
+        } else {
+          console.warn('Chat widget - Failed to submit to CRM:', await response.text())
+        }
+      } catch (err) {
+        console.warn('Chat widget - Failed to submit to CRM', err)
+      }
+
+      // Close chat and reset after posting to both systems
+      if (sheetsSuccess || crmSuccess) {
+        setOpen(false)
+        setTimeout(() => {
+          reset()
+        }, 400)
+        try {
+          localStorage.setItem("chat_submitted", "1")
+        } catch {}
+      } else {
+        console.error('Both Google Sheets and CRM submissions failed')
+      }
     } finally {
       setSubmitting(false)
       try {

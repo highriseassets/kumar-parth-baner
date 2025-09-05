@@ -140,6 +140,10 @@ export default function LeadPopup() {
     console.log('Lead popup - Client IP Address:', ipAddress)
     console.log('Lead popup - Sending payload to Apps Script:', payload)
 
+    let sheetsSuccess = false
+    let crmSuccess = false
+
+    // Submit to Google Sheets (Apps Script)
     try {
       const url = process.env.NEXT_PUBLIC_APPS_SCRIPT_URL
       if (url) {
@@ -153,6 +157,7 @@ export default function LeadPopup() {
           },
           body
         })
+        sheetsSuccess = true
       } else {
         console.warn('NEXT_PUBLIC_APPS_SCRIPT_URL is not set; skipping Apps Script submission')
       }
@@ -160,21 +165,50 @@ export default function LeadPopup() {
       console.warn('Failed to submit to Apps Script', err)
     }
 
+    // Submit to CRM
+    try {
+      const response = await fetch('/api/lead', {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json',
+        },
+        body: JSON.stringify({
+          name,
+          phone,
+          ip_address: ipAddress,
+        }),
+      })
+      
+      if (response.ok) {
+        crmSuccess = true
+        console.log('Lead popup - Successfully submitted to CRM')
+      } else {
+        console.warn('Lead popup - Failed to submit to CRM:', await response.text())
+      }
+    } catch (err) {
+      console.warn('Lead popup - Failed to submit to CRM', err)
+    }
+
     // Redirect to thank-you in the same tab after successful submission
-    setOpen(false)
-    lastClosedRef.current = Date.now()
-    try {
-      localStorage.setItem("lead_open", "0")
-      window.dispatchEvent(new CustomEvent("anp-ui", { detail: { lead_open: false } }))
-      localStorage.setItem("lead_submitted", "1")
-    } catch {}
-    setSubmitting(false)
-    try {
-      // Small delay to ensure state is flushed, then redirect
-      setTimeout(() => {
-        window.location.href = "/thank-you"
-      }, 100)
-    } catch {}
+    if (sheetsSuccess || crmSuccess) {
+      setOpen(false)
+      lastClosedRef.current = Date.now()
+      try {
+        localStorage.setItem("lead_open", "0")
+        window.dispatchEvent(new CustomEvent("anp-ui", { detail: { lead_open: false } }))
+        localStorage.setItem("lead_submitted", "1")
+      } catch {}
+      setSubmitting(false)
+      try {
+        // Small delay to ensure state is flushed, then redirect
+        setTimeout(() => {
+          window.location.href = "/thank-you"
+        }, 100)
+      } catch {}
+    } else {
+      console.error('Both Google Sheets and CRM submissions failed')
+      setSubmitting(false)
+    }
   }
 
   if (!open) return null
