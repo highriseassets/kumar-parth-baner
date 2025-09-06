@@ -5,7 +5,10 @@ export async function POST(request: NextRequest) {
     const body = await request.json();
     const { name, phone, email, ip_address } = body;
 
+    console.log('CRM API - Received data:', { name, phone, email, ip_address });
+
     if (!name || !phone) {
+      console.log('CRM API - Missing required fields:', { name: !!name, phone: !!phone });
       return NextResponse.json(
         { error: 'Name and phone are required' },
         { status: 400 }
@@ -22,26 +25,40 @@ export async function POST(request: NextRequest) {
       );
     }
 
+    console.log('CRM API - API key found, length:', apiKey.length);
+
+    // Prepare payload for Sell.do CRM
+    const payload = {
+      'sell_do[form][lead][name]': name,
+      'sell_do[form][lead][phone]': phone,
+      ...(email && { 'sell_do[form][lead][email]': email }),
+      api_key: apiKey,
+    };
+
+    console.log('CRM API - Sending payload to Sell.do:', {
+      ...payload,
+      api_key: '[REDACTED]' // Don't log the actual API key
+    });
+
     // Create lead in Sell.do CRM
     const sellDoResponse = await fetch('https://app.sell.do/api/leads/create', {
       method: 'POST',
       headers: {
         'Content-Type': 'application/x-www-form-urlencoded',
       },
-      body: new URLSearchParams({
-        'sell_do[form][lead][name]': name,
-        'sell_do[form][lead][phone]': phone,
-        ...(email && { 'sell_do[form][lead][email]': email }),
-        api_key: apiKey,
-      }),
+      body: new URLSearchParams(payload),
     });
 
+    console.log('CRM API - Response status:', sellDoResponse.status);
+    console.log('CRM API - Response headers:', Object.fromEntries(sellDoResponse.headers.entries()));
+
     const responseText = await sellDoResponse.text();
+    console.log('CRM API - Response body:', responseText);
 
     if (!sellDoResponse.ok) {
-      console.error('Sell.do API error:', sellDoResponse.status, responseText);
+      console.error('CRM API - Sell.do API error. Status:', sellDoResponse.status, 'Response:', responseText);
       return NextResponse.json(
-        { error: 'Failed to create lead in CRM', details: responseText },
+        { error: 'Failed to create lead in CRM', details: responseText, status: sellDoResponse.status },
         { status: 500 }
       );
     }
@@ -50,8 +67,11 @@ export async function POST(request: NextRequest) {
     try {
       sellDoData = JSON.parse(responseText);
     } catch (parseError) {
+      console.log('CRM API - Response is not JSON, treating as success. Response:', responseText);
       sellDoData = { message: responseText };
     }
+
+    console.log('CRM API - Lead created successfully:', sellDoData);
 
     return NextResponse.json({
       success: true,
@@ -59,7 +79,7 @@ export async function POST(request: NextRequest) {
       data: sellDoData,
     });
   } catch (error) {
-    console.error('Lead creation error:', error);
+    console.error('CRM API - Lead creation error:', error);
     return NextResponse.json(
       { error: 'Internal server error', details: error instanceof Error ? error.message : String(error) },
       { status: 500 }
