@@ -1,13 +1,14 @@
 import { NextResponse } from "next/server";
 import type { NextRequest } from "next/server";
 
-export function middleware(req: NextRequest) {
-  // Get IP address from various headers
+export async function middleware(req: NextRequest) {
+  // Get IP address using the same method as the lead form
+  let ip = "unknown";
+  
+  // First try headers (for server-side detection)
   const forwardedFor = req.headers.get("x-forwarded-for");
   const realIp = req.headers.get("x-real-ip");
-  const cfConnectingIp = req.headers.get("cf-connecting-ip"); // Cloudflare
-  
-  let ip = "unknown";
+  const cfConnectingIp = req.headers.get("cf-connecting-ip");
   
   if (forwardedFor) {
     ip = forwardedFor.split(",")[0].trim();
@@ -18,7 +19,7 @@ export function middleware(req: NextRequest) {
   }
   
   // Log the detected IP for debugging
-  console.log(`Detected IP: ${ip} from headers:`, {
+  console.log(`Middleware detected IP: ${ip} from headers:`, {
     'x-forwarded-for': forwardedFor,
     'x-real-ip': realIp,
     'cf-connecting-ip': cfConnectingIp
