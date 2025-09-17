@@ -3,19 +3,41 @@ import type { NextRequest } from "next/server";
 
 export function middleware(req: NextRequest) {
   // Get IP address from various headers
-  const ip =
-    req.headers.get("x-forwarded-for")?.split(",")[0].trim() || // Vercel/Cloudflare passes this
-    req.headers.get("x-real-ip") || // Some proxies use this
-    req.nextUrl.searchParams.get("ip") || // Fallback option
-    "unknown";
+  const forwardedFor = req.headers.get("x-forwarded-for");
+  const realIp = req.headers.get("x-real-ip");
+  const cfConnectingIp = req.headers.get("cf-connecting-ip"); // Cloudflare
+  
+  let ip = "unknown";
+  
+  if (forwardedFor) {
+    ip = forwardedFor.split(",")[0].trim();
+  } else if (realIp) {
+    ip = realIp.trim();
+  } else if (cfConnectingIp) {
+    ip = cfConnectingIp.trim();
+  }
+  
+  // Log the detected IP for debugging
+  console.log(`Detected IP: ${ip} from headers:`, {
+    'x-forwarded-for': forwardedFor,
+    'x-real-ip': realIp,
+    'cf-connecting-ip': cfConnectingIp
+  });
 
-  // Your blocked IPs list - add IP addresses you want to block
-  const blockedIps = [
-    
-    
-    "122.170.195.33",
-    // Add more IPs here as needed
-  ];
+  // Load blocked IPs from file
+  let blockedIps: string[] = [];
+  try {
+    const fs = require('fs');
+    const path = require('path');
+    const blockedIpsFile = path.join(process.cwd(), 'lib', 'blocked-ips.json');
+    const fileContent = fs.readFileSync(blockedIpsFile, 'utf-8');
+    const blockedData = JSON.parse(fileContent);
+    blockedIps = blockedData.blocked_ips || [];
+  } catch (error) {
+    // Fallback to hardcoded list if file doesn't exist
+    blockedIps = ["122.170.195.33"];
+    console.log('Could not load blocked IPs file, using fallback list');
+  }
 
   // Check if the current IP is in the blocked list
   if (blockedIps.includes(ip)) {
