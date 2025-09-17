@@ -25,20 +25,11 @@ export async function middleware(req: NextRequest) {
     'cf-connecting-ip': cfConnectingIp
   });
 
-  // Load blocked IPs from file
-  let blockedIps: string[] = [];
-  try {
-    const fs = require('fs');
-    const path = require('path');
-    const blockedIpsFile = path.join(process.cwd(), 'lib', 'blocked-ips.json');
-    const fileContent = fs.readFileSync(blockedIpsFile, 'utf-8');
-    const blockedData = JSON.parse(fileContent);
-    blockedIps = blockedData.blocked_ips || [];
-  } catch (error) {
-    // Fallback to hardcoded list if file doesn't exist
-    blockedIps = ["122.170.195.33"];
-    console.log('Could not load blocked IPs file, using fallback list');
-  }
+  // Hardcoded blocked IPs list (for static export compatibility)
+  const blockedIps = [
+    "122.170.195.33",
+    // Add more IPs here manually as needed
+  ];
 
   // Check if the current IP is in the blocked list
   if (blockedIps.includes(ip)) {

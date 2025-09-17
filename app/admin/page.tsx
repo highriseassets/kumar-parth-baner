@@ -164,13 +164,13 @@ export default function AdminPage() {
         </div>
 
         {/* Instructions */}
-        <div className="mt-8 bg-blue-900/20 border border-blue-700/50 rounded-lg p-4">
-          <h3 className="font-semibold text-blue-300 mb-2">How to use:</h3>
-          <ul className="text-sm text-blue-200 space-y-1">
-            <li>• Add IP addresses manually using the form above</li>
-            <li>• IPs from fake leads can be found in your lead capture logs</li>
-            <li>• Blocked IPs will be denied access with a 403 error</li>
-            <li>• Changes take effect immediately across your site</li>
+        <div className="mt-8 bg-yellow-900/20 border border-yellow-700/50 rounded-lg p-4">
+          <h3 className="font-semibold text-yellow-300 mb-2">Static Export Mode - Manual Management Required:</h3>
+          <ul className="text-sm text-yellow-200 space-y-1">
+            <li>• This site uses static export mode, so dynamic API routes are disabled</li>
+            <li>• To block IPs from fake leads, manually add them to the middleware.ts file</li>
+            <li>• Edit the blockedIps array in middleware.ts and redeploy</li>
+            <li>• Check your lead capture logs to find IPs from fake submissions</li>
           </ul>
         </div>
       </div>
