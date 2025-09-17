@@ -11,8 +11,9 @@ export function middleware(req: NextRequest) {
 
   // Your blocked IPs list - add IP addresses you want to block
   const blockedIps = [
-    "203.0.113.25",
-    "198.51.100.42",
+    
+    
+    "122.170.195.33",
     // Add more IPs here as needed
   ];
 
