@@ -9,8 +9,8 @@ const nextConfig = {
   images: {
     unoptimized: true,
   },
-  // Enable static export so we can deploy the generated `out/` directory to Firebase Hosting
-  output: 'export',
+  // Removed static export to enable API routes for CRM integration
+  // output: 'export',
 }
 
 export default nextConfig
