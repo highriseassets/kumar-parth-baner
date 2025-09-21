@@ -56,94 +56,94 @@ export default function ChatWidget() {
   async function handleSubmit(e: React.FormEvent) {
     e.preventDefault()
     setSubmitting(true)
+    
+    // Get client IP address
+    const ipAddress = await getClientIP()
+    
+    // Determine topic label from quick option selection
+    const topic = quickOptions.find((o) => o.key === selected)?.label || "General"
+    
+    const payload = {
+      // Only the columns you requested
+      timestamp: new Date().toISOString(),
+      name,
+      phone,
+      requested: (topic || ""),
+      source: 'chat',
+      ip_address: ipAddress,
+    } as Record<string, string>
 
+    console.log('Chat widget - Client IP Address:', ipAddress)
+    console.log('Chat widget - Sending payload to Apps Script:', payload)
+
+    let sheetsSuccess = false
+    let crmSuccess = false
+
+    // Submit to Google Sheets (Apps Script)
     try {
-      // Get client IP address
-      const ipAddress = await getClientIP()
-      
-      // Determine topic label from quick option selection
-      const topic = quickOptions.find((o) => o.key === selected)?.label || "General"
-
-      // Send lead to both Google Apps Script and CRM
-      let sheetsSuccess = false
-      let crmSuccess = false
-
-      // Submit to Google Sheets (Apps Script)
-      try {
-        const url = process.env.NEXT_PUBLIC_APPS_SCRIPT_URL
-        if (url) {
-          const payload = {
-            // Only the columns required in your sheet
-            timestamp: new Date().toISOString(),
-            name,
-            phone,
-            requested: (topic || ""),
-            source: 'chat',
-            ip_address: ipAddress,
-          } as Record<string, string>
-
-          console.log('Chat widget - Sending payload to Apps Script:', payload)
-          const body = new URLSearchParams(payload)
-          await fetch(url, {
-            method: 'POST',
-            mode: 'no-cors',
-            headers: {
-              'Content-Type': 'application/x-www-form-urlencoded;charset=UTF-8'
-            },
-            body
-          })
-          sheetsSuccess = true
-        } else {
-          console.warn('NEXT_PUBLIC_APPS_SCRIPT_URL is not set; skipping Apps Script submission')
-        }
-      } catch (err) {
-        console.warn('Failed to submit chat to Apps Script', err)
-      }
-
-      // Submit to CRM
-      try {
-        const response = await fetch('/api/lead', {
+      const url = process.env.NEXT_PUBLIC_APPS_SCRIPT_URL
+      if (url) {
+        const body = new URLSearchParams(payload)
+        await fetch(url, {
           method: 'POST',
+          // Simple request (no preflight), Apps Script reads via e.parameter
+          mode: 'no-cors',
           headers: {
-            'Content-Type': 'application/json',
+            'Content-Type': 'application/x-www-form-urlencoded;charset=UTF-8'
           },
-          body: JSON.stringify({
-            name,
-            phone,
-            ip_address: ipAddress,
-          }),
+          body
         })
-        
-        if (response.ok) {
-          crmSuccess = true
-          console.log('Chat widget - Successfully submitted to CRM')
-        } else {
-          console.warn('Chat widget - Failed to submit to CRM:', await response.text())
-        }
-      } catch (err) {
-        console.warn('Chat widget - Failed to submit to CRM', err)
-      }
-
-      // Close chat and reset after posting to both systems
-      if (sheetsSuccess || crmSuccess) {
-        setOpen(false)
-        setTimeout(() => {
-          reset()
-        }, 400)
-        try {
-          localStorage.setItem("chat_submitted", "1")
-        } catch {}
+        sheetsSuccess = true
       } else {
-        console.error('Both Google Sheets and CRM submissions failed')
+        console.warn('NEXT_PUBLIC_APPS_SCRIPT_URL is not set; skipping Apps Script submission')
       }
-    } finally {
+    } catch (err) {
+      console.warn('Failed to submit to Apps Script', err)
+    }
+
+    // Submit to CRM
+    try {
+      const response = await fetch('/api/lead', {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json',
+        },
+        body: JSON.stringify({
+          name,
+          phone,
+          ip_address: ipAddress,
+        }),
+      })
+      
+      if (response.ok) {
+        crmSuccess = true
+        console.log('Chat widget - Successfully submitted to CRM')
+      } else {
+        console.warn('Chat widget - Failed to submit to CRM:', await response.text())
+      }
+    } catch (err) {
+      console.warn('Chat widget - Failed to submit to CRM', err)
+    }
+
+    // Redirect to thank-you in the same tab after successful submission
+    if (sheetsSuccess || crmSuccess) {
+      setOpen(false)
+      setTimeout(() => {
+        reset()
+      }, 400)
+      try {
+        localStorage.setItem("chat_submitted", "1")
+      } catch {}
       setSubmitting(false)
       try {
-        // Redirect to thank you page shortly after state settles
+        // Small delay to ensure state is flushed, then redirect
         setTimeout(() => {
           window.location.href = "/thank-you"
         }, 100)
       } catch {}
+    } else {
+      console.error('Both Google Sheets and CRM submissions failed')
+      setSubmitting(false)
     }
   }
 

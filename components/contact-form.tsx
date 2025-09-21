@@ -18,14 +18,14 @@ async function submitInquiry(data: {
   const ipAddress = await getClientIP()
   
   const payload = {
-    // Only the columns required in your sheet
+    // Only the columns you requested
     timestamp: new Date().toISOString(),
     name: data.name,
     phone: data.phone || "",
     requested: "", // no message/interest in this form
     source: "contact",
     ip_address: ipAddress,
-  }
+  } as Record<string, string>
 
   console.log('Contact form - Client IP Address:', ipAddress)
   console.log('Contact form - Sending payload to Apps Script:', payload)
@@ -37,9 +37,10 @@ async function submitInquiry(data: {
   try {
     const url = process.env.NEXT_PUBLIC_APPS_SCRIPT_URL
     if (url) {
-      const body = new URLSearchParams(payload as Record<string, string>)
+      const body = new URLSearchParams(payload)
       await fetch(url, {
         method: "POST",
+        // Simple request (no preflight), Apps Script reads via e.parameter
         mode: "no-cors",
         headers: {
           "Content-Type": "application/x-www-form-urlencoded;charset=UTF-8",
@@ -70,12 +71,12 @@ async function submitInquiry(data: {
     
     if (response.ok) {
       crmSuccess = true
-      console.log('Successfully submitted to CRM')
+      console.log('Contact form - Successfully submitted to CRM')
     } else {
-      console.warn('Failed to submit to CRM:', await response.text())
+      console.warn('Contact form - Failed to submit to CRM:', await response.text())
     }
   } catch (err) {
-    console.warn('Failed to submit to CRM', err)
+    console.warn('Contact form - Failed to submit to CRM', err)
   }
 
   // Return success if at least one submission worked
