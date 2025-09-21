@@ -185,7 +185,7 @@ export default function ChatWidget() {
   }, [])
 
   const currentName = agent === "vinod" ? "Vinod" : "Chaitali"
-  const displayName = agent === "vinod" ? "Mr. Vinod" : "Ms. Chaitali"
+  const displayName = agent === "vinod" ? "Mr. Vinod Jadhav" : "Ms. Chaitali Virupakshi"
   const currentAvatar = agent === "vinod" ? "/avatars/vinod-avatar.png" : "/avatars/chaitali-avatar.png"
   const currentImgErr = agent === "vinod" ? vinodImgErr : chaitaliImgErr
   const setCurrentImgErr = agent === "vinod" ? setVinodImgErr : setChaitaliImgErr
