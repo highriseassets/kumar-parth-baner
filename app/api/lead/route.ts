@@ -31,6 +31,11 @@ export async function POST(request: NextRequest) {
     const payload = {
       'sell_do[form][lead][name]': name,
       'sell_do[form][lead][phone]': phone,
+      'sell_do[form][lead][project_id]':'ANP BANER',
+      'sell_do[form][lead][project_name]':'ANP BANER',
+      'sell_do[form][lead][source]':'Website',
+      'sell_do[form][lead][sub_source]':'Google Ads',
+      'sell_do[form][srd]':'68837bbf5d8def58f8021bcd',
       ...(email && { 'sell_do[form][lead][email]': email }),
       api_key: apiKey,
     };
