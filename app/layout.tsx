@@ -4,7 +4,7 @@ import { GeistMono } from 'geist/font/mono'
 import './globals.css'
 
 export const metadata: Metadata = {
-  title: 'ANP Baner Hills',
+  title: 'ANP Privado',
   icons: {
     icon: '/logo-anp-header.png',
   },

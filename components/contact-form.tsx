@@ -126,22 +126,24 @@ export function ContactForm() {
   }
 
   return (
-    <section id="contact" aria-label="Private Inquiry" className="py-16 md:py-24">
+    <section id="contact" aria-label="Private Inquiry" className="py-16 md:py-24 bg-black text-white">
       <div className="mx-auto max-w-7xl px-4 md:px-6">
         <SectionHeading
           eyebrow="Contact"
-          title="Connect with ANP Baner Hills"
+          title="Connect with ANP Privado Hills"
           subtitle="Share your details and our advisor will get in touch shortly."
+          inverted
+          titleGradient
         />
 
         <div className="mt-8 grid grid-cols-1 md:grid-cols-5 md:gap-8">
 
           {/* Form */}
           <div className="md:col-span-3 md:col-start-2">
-            <div className="rounded-2xl border border-[#cfe4f5] bg-white/60 backdrop-blur-sm p-4 md:p-6 max-w-xl mx-auto">
+            <div className="rounded-2xl border border-neutral-800 bg-black/60 backdrop-blur-sm p-4 md:p-6 max-w-xl mx-auto">
               <form onSubmit={onSubmit} className="grid grid-cols-1 md:grid-cols-2 gap-4 md:gap-5">
                 <div className="space-y-2">
-                  <label htmlFor="name" className="text-sm text-neutral-700">Full Name</label>
+                  <label htmlFor="name" className="text-sm text-white">Full Name</label>
                   <Input
                     id="name"
                     placeholder="Your name"
@@ -153,16 +155,16 @@ export function ContactForm() {
                       setForm((f) => ({ ...f, name: sanitized }))
                       setNameWarn(raw !== sanitized ? "Only letters and spaces are allowed" : "")
                     }}
-                    className="bg-white border-[#cfe4f5] placeholder:text-neutral-400"
+                    className="bg-black/60 text-white border-neutral-800 placeholder:text-white/50"
                   />
                   {nameWarn && (
                     <div className="text-xs text-red-500">{nameWarn}</div>
                   )}
                 </div>
                 <div className="space-y-2">
-                  <label htmlFor="phone" className="text-sm text-neutral-700">Phone</label>
+                  <label htmlFor="phone" className="text-sm text-white">Phone</label>
                   <div className="relative">
-                    <Phone className="absolute left-3 top-1/2 -translate-y-1/2 h-4 w-4 text-neutral-500" />
+                    <Phone className="absolute left-3 top-1/2 -translate-y-1/2 h-4 w-4 text-white/70" />
                     <Input
                       id="phone"
                       type="tel"
@@ -176,7 +178,7 @@ export function ContactForm() {
                         setForm((f) => ({ ...f, phone: sanitized }))
                         setPhoneWarn(raw !== sanitized ? "Digits only" : "")
                       }}
-                      className="pl-9 bg-white border-[#cfe4f5] placeholder:text-neutral-400"
+                      className="pl-9 bg-black/60 text-white border-neutral-800 placeholder:text-white/50"
                     />
                     {phoneWarn && (
                       <div className="mt-1 pl-9 text-xs text-red-500">{phoneWarn}</div>
@@ -191,7 +193,7 @@ export function ContactForm() {
                         {pending ? "Sending..." : "Send Inquiry"}
                       </span>
                     </CTAButton>
-                    <p className="text-xs text-neutral-500 text-center md:text-left">Your information is kept confidential and will never be shared.</p>
+                    <p className="text-xs text-white/60 text-center md:text-left">Your information is kept confidential and will never be shared.</p>
                   </div>
                 </div>
               </form>

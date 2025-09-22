@@ -2,8 +2,11 @@
 import Image from "next/image"
 import Link from "next/link"
 import { CTAButton } from "@/components/ui/cta-button"
-import { Home, Banknote, MapPin, Percent, Calendar, Image as ImageIcon } from 'lucide-react'
+import { Home, Banknote, MapPin, Percent, Calendar, Image as ImageIcon, LucideHeading4 } from 'lucide-react'
 import React, { useEffect, useState } from "react"
+import { EB_Garamond } from 'next/font/google'
+
+const ebGaramond = EB_Garamond({ subsets: ['latin'] })
 
 export function Hero() {
   const gallery = [
@@ -42,7 +45,7 @@ export function Hero() {
             >
               <Image
                 src={src}
-                alt="ANP Baner Hills visual"
+                alt="ANP Privado"
                 fill
                 sizes="100vw"
                 priority={i === 0}
@@ -55,22 +58,20 @@ export function Hero() {
         {/* Blending overlays for legibility and balance */}
         <div className="absolute inset-0 pointer-events-none">
           {/* Soft top vignette keeps image visible while lifting text */}
-          <div className="absolute inset-0 bg-gradient-to-t from-white/55 via-white/40 to-transparent" />
+          <div className="absolute inset-0 bg-gradient-to-t from-black/60 via-black/40 to-transparent" />
           {/* Gentle base lift so chips/CTA sit clearly on bright areas */}
-          <div className="absolute inset-x-0 bottom-0 h-44 bg-gradient-to-t from-white/65 via-white/30 to-transparent" />
+          <div className="absolute inset-x-0 bottom-0 h-44 bg-gradient-to-t from-black/70 via-black/40 to-transparent" />
         </div>
 
         {/* Foreground: centered, refined glass so background remains prominent */}
         <div className="absolute inset-x-0 top-1/2 -translate-y-1/2 px-4 md:px-6">
           <div className="mx-auto max-w-7xl">
             <div className="mx-auto max-w-xl md:max-w-3xl">
-              <div className="rounded-2xl border border-white/30 bg-white/15 px-5 py-6 md:px-8 md:py-9 shadow-sm">
-                <p className="text-center text-xs tracking-[0.35em] text-neutral-700">ANP Baner Hills</p>
-                <h1 className="mt-3 text-center font-semibold text-neutral-900 text-4xl/tight sm:text-5xl/tight md:text-6xl/tight">
-                  {/* <span className="block">PRIV YOU SOON</span> */}
-              
-                </h1>
-
+              <div className="rounded-2xl border border-white/10 bg-black/40 px-5 py-6 md:px-8 md:py-9 shadow-sm">
+                <h4 className="mt-3 text-center font-normal text-white text-3xl/tight sm:text-4xl/tight md:text-5xl/tight">
+                  <span className={`${ebGaramond.className} block bg-gradient-to-r from-[#d1a172] via-[#b66152] to-white bg-clip-text text-transparent drop-shadow-[0_0_12px_rgba(255,255,255,0.35)]`}>PRIVACY IN MAKING</span>
+                </h4>
+                <p className={`text-center text-sm sm:text-base md:text-lg tracking-[0.35em] text-white drop-shadow-[0_0_16px_rgba(255,255,255,0.45)] ${ebGaramond.className}`}>STAY CURIOUS</p>
                 {/* CTAs side-by-side, centered (standardized button style) */}
                 <div className="mt-6 flex flex-row flex-wrap items-center justify-center gap-3">
                   <CTAButton asChild>
@@ -105,7 +106,7 @@ export function Hero() {
 
                 {/* Status badge */}
                 <div className="mt-5 text-center">
-                  <span className="inline-flex items-center rounded-full bg-[#eaf4fb] px-3 py-1 text-xs font-medium text-[#2e76a8] ring-1 ring-[#cfe4f5]">
+                  <span className="inline-flex items-center rounded-full bg-white/10 px-3 py-1 text-xs font-medium text-white ring-1 ring-white/20">
                     Pre-Booking EOIs Started
                   </span>
                 </div>
@@ -126,13 +127,13 @@ export function Hero() {
                 {features.map(({ label, icon: Icon }) => (
                   <div
                     key={label}
-                    className="snap-start min-w-[200px] rounded-xl border border-[#cfe4f5] bg-white/70 backdrop-blur-md px-3 py-2 shadow-sm"
+                    className="snap-start min-w-[200px] rounded-xl border border-neutral-800 bg-black/60 backdrop-blur-md px-3 py-2 shadow-sm"
                   >
                     <div className="flex items-center gap-3">
-                      <div className="h-8 w-8 rounded-full bg-[#eaf4fb] text-[#3a8ac2] ring-1 ring-[#cfe4f5] flex items-center justify-center shrink-0">
-                        <Icon className="h-4 w-4" />
+                      <div className="h-8 w-8 rounded-full bg-white/10 text-white ring-1 ring-neutral-800 flex items-center justify-center shrink-0">
+                        <Icon className="h-4 w-4 text-[#932e1c]" />
                       </div>
-                      <p className="text-xs font-medium text-neutral-800">{label}</p>
+                      <p className="text-xs font-medium text-[#d1a172]">{label}</p>
                     </div>
                   </div>
                 ))}
@@ -140,15 +141,15 @@ export function Hero() {
             </div>
 
             {/* Desktop slim bar */}
-            <div className="hidden md:block rounded-full border border-[#cfe4f5] bg-white/60 backdrop-blur-sm">
+            <div className="hidden md:block rounded-full border border-neutral-800 bg-black/60 backdrop-blur-sm">
               <ul className="grid grid-cols-4">
                 {features.map(({ label, icon: Icon }, i) => (
                   <li key={i} className="px-6 py-3">
                     <div className="flex items-center justify-center gap-3">
-                      <div className="h-8 w-8 rounded-full bg-[#eaf4fb] text-[#3a8ac2] ring-1 ring-[#cfe4f5] flex items-center justify-center shrink-0">
-                        <Icon className="h-4 w-4" />
+                      <div className="h-8 w-8 rounded-full bg-white/10 text-white ring-1 ring-neutral-800 flex items-center justify-center shrink-0">
+                        <Icon className="h-4 w-4 text-[#932e1c]" />
                       </div>
-                      <span className="text-xs font-medium text-neutral-800 text-center">{label}</span>
+                      <span className="text-xs font-medium text-[#d1a172] text-center">{label}</span>
                     </div>
                   </li>
                 ))}

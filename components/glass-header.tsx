@@ -55,30 +55,36 @@ export function GlassHeader() {
   return (
     <header
       className={cn(
-        "sticky top-0 z-50 transition-all",
+        "sticky top-0 z-50 transition-all text-white relative",
         scrolled
-          ? "border-b border-[#cfe4f5] bg-white/60 backdrop-blur-xl backdrop-saturate-150 shadow-[0_8px_20px_-12px_rgba(42,86,117,0.18)]"
-          : "border-b-transparent bg-transparent backdrop-blur-0 md:border-b md:border-[#cfe4f5] md:bg-white/60 md:backdrop-blur-xl md:backdrop-saturate-150",
+          ? "bg-black shadow-[0_8px_20px_-12px_rgba(0,0,0,0.45)]"
+          : "bg-black",
       )}
       role="banner"
     >
-      <div className="mx-auto max-w-7xl px-4 md:px-6">
+      {/* Gloss sheen overlay */}
+      <div aria-hidden className="pointer-events-none absolute inset-0 z-0">
+        <div className="absolute inset-0 bg-gradient-to-b from-white/10 via-white/5 to-transparent" />
+        <div className="absolute bottom-0 inset-x-0 h-px bg-white/10" />
+      </div>
+
+      <div className="relative z-10 mx-auto max-w-7xl px-4 md:px-6">
         <div className="h-16 flex items-center justify-between">
           <Link href="#" className="flex items-center gap-3" aria-label="ANP Baner Hills - Home">
             <Image
               src="/logo-anp-header.png"
-              alt="ANP Baner Hills logo"
+              alt="ANP Privado logo"
               width={120}
               height={32}
               priority
               className="h-8 w-auto"
             />
-            <span className="text-sm uppercase tracking-[0.25em] text-neutral-700">ANP Baner Hills</span>
+            <span className="text-sm uppercase tracking-[0.25em] text-white">ANP PRIVADO</span>
           </Link>
 
-          <nav className="hidden md:flex items-center gap-7 text-sm text-neutral-700" aria-label="Primary">
+          <nav className="hidden md:flex items-center gap-7 text-sm text-white/90" aria-label="Primary">
             {navItems.map((item) => (
-              <a key={item.href} href={item.href} className="hover:text-neutral-900 transition-colors">
+              <a key={item.href} href={item.href} className="hover:text-white transition-colors">
                 {item.label}
               </a>
             ))}
@@ -91,10 +97,10 @@ export function GlassHeader() {
 
             <Sheet>
               <SheetTrigger
-                className="md:hidden inline-flex items-center justify-center rounded-md p-2 hover:bg-[#eaf4fb] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#9fd2f9]"
+                className="md:hidden inline-flex items-center justify-center rounded-md p-2 hover:bg-white/10 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white/40"
                 aria-label="Open menu"
               >
-                <Menu className="h-5 w-5 text-neutral-800" />
+                <Menu className="h-5 w-5 text-white" />
               </SheetTrigger>
               <SheetContent side="right" className="w-[60vw] p-0 overflow-hidden bg-white/80 backdrop-blur-xl border-l border-[#e6edf4]">
                 <div className="px-3 py-3">
