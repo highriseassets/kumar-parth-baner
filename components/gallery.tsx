@@ -37,11 +37,13 @@ export function Gallery() {
   }, [open, prev, next])
 
   return (
-    <section id="gallery" aria-label="Gallery" className="py-20 md:py-28">
+    <section id="gallery" aria-label="Gallery" className="py-20 md:py-28 bg-black text-white">
       <div className="mx-auto max-w-7xl px-4 md:px-6">
         <SectionHeading
           title="Gallery"
           subtitle="A glimpse into serene, light-filled spaces crafted in white and ice blue."
+          inverted
+          titleGradient
         />
         {/* CTA: Download Gallery Brochure */}
         <div className="mt-4 flex justify-center md:justify-end">
@@ -67,7 +69,7 @@ export function Gallery() {
                 setActive(i)
                 setOpen(true)
               }}
-              className="group relative aspect-[4/3] overflow-hidden rounded-md border border-[#cfe4f5] focus:outline-none focus-visible:ring-2 focus-visible:ring-[#9fd2f9]"
+              className="group relative aspect-[4/3] overflow-hidden rounded-md border border-neutral-800 focus:outline-none focus-visible:ring-2 focus-visible:ring-white/40"
               aria-label={"Open image " + (i + 1)}
             >
               <Image
@@ -81,7 +83,7 @@ export function Gallery() {
         </div>
 
         <Dialog open={open} onOpenChange={setOpen}>
-          <DialogContent className="max-w-5xl p-0 overflow-hidden bg-white">
+          <DialogContent className="max-w-5xl p-0 overflow-hidden bg-black text-white border border-neutral-800">
             <div className="relative w-full aspect-[16/10]">
               <Image
                 src={images[active].src || "/placeholder.svg"}
@@ -93,7 +95,7 @@ export function Gallery() {
                 <Button
                   size="icon"
                   variant="outline"
-                  className="rounded-full bg-white/80 backdrop-blur-md border-[#cfe4f5]"
+                  className="rounded-full bg-black/60 text-white backdrop-blur-md border-neutral-800 hover:bg-black/80"
                   onClick={prev}
                   aria-label="Previous"
                 >
@@ -104,7 +106,7 @@ export function Gallery() {
                 <Button
                   size="icon"
                   variant="outline"
-                  className="rounded-full bg-white/80 backdrop-blur-md border-[#cfe4f5]"
+                  className="rounded-full bg-black/60 text-white backdrop-blur-md border-neutral-800 hover:bg-black/80"
                   onClick={next}
                   aria-label="Next"
                 >

@@ -266,7 +266,7 @@ export default function ChatWidget() {
                   )}
                 </div>
                 <div className="max-w-[85%] rounded-2xl rounded-tl-sm bg-white/10 border border-white/10 px-3 py-2.5 text-[13px] text-white shadow-sm">
-                  Hi! This is {displayName} from ANP Baner Hills. What would you like to explore?
+                  Hi! This is {displayName} from ANP Privado. What would you like to explore?
                   <div className="mt-1 flex items-center gap-1 text-[10px] text-[#cfe9ff]">
                     <span className="inline-flex gap-0.5">
                       <span className="inline-block h-1 w-1 rounded-full bg-white/60 animate-bounce [animation-delay:-200ms]"></span>

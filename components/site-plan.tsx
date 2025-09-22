@@ -8,19 +8,21 @@ import { CTAButton } from "@/components/ui/cta-button"
 
 export function SitePlan() {
   return (
-    <section id="site-plan" aria-label="Site Plan" className="py-16 md:py-24">
+    <section id="site-plan" aria-label="Site Plan" className="py-16 md:py-24 bg-black text-white">
       <div className="mx-auto max-w-7xl px-4 md:px-6">
         <SectionHeading
           eyebrow="Site Plan"
           title="Master Layout & Key Highlights"
           subtitle="Preview the master site plan with zones, entries, and amenity placement. Download the detailed PDF for closer review."
+          inverted
+          titleGradient
         />
 
         {/* On desktop: image left (span 2), download panel right (span 1). Mobile: stacked. */}
         <div className="mt-8 grid grid-cols-1 lg:grid-cols-3 gap-6 md:gap-8 items-start">
           {/* Image area */}
           <div className="lg:col-span-2 order-1">
-            <div className="relative aspect-[21/9] overflow-hidden rounded-md border border-[#cfe4f5] bg-white">
+            <div className="relative aspect-[21/9] overflow-hidden rounded-md border border-neutral-800 bg-black/60">
               <Image
                 unoptimized
                 src="/gallery/Ref%203.jpg"
@@ -29,7 +31,7 @@ export function SitePlan() {
                 className="object-cover blur-[6px]"
               />
               <div className="absolute inset-x-0 bottom-0 p-3">
-                <div className="rounded-md bg-white/55 backdrop-blur-sm border border-[#cfe4f5] px-3 py-2 text-[13px] text-neutral-700">
+                <div className="rounded-md bg-black/60 backdrop-blur-sm border border-neutral-800 px-3 py-2 text-[13px] text-white/85">
                   Tip: Click the button to download the full-resolution site plan for zoomed details.
                 </div>
               </div>
@@ -54,7 +56,7 @@ export function SitePlan() {
                 </span>
               </CTAButton>
             </Link>
-            <span className="text-sm text-neutral-600">PDF • ~2 MB</span>
+            <span className="text-sm text-white/70">PDF • ~2 MB</span>
           </div>
 
         

@@ -99,7 +99,7 @@ export function FeatureShowcase() {
             <div className="relative h-[300px] w-[300px] sm:h-[360px] sm:w-[360px] md:h-[420px] md:w-[420px] lg:h-[460px] lg:w-[460px] rounded-full overflow-hidden ring-4 ring-white shadow-[0_25px_60px_-20px_rgba(15,76,129,0.35)]">
               <Image
                 src="/gallery/Ref 4.jpg"
-                alt="ANP Baner Hills tower"
+                alt="ANP Privado tower"
                 fill
                 priority
                 className="object-cover"
