@@ -17,7 +17,7 @@ import LeadPopup from "@/components/lead-popup"
 import CallButton from "@/components/call-button"
 
 export const metadata: Metadata = {
-  title: 'Rohan Ekam Baner Hills | Luxury Residences in Pune',
+  title: 'Rohan Ekam Balewadi | Luxury Residences in Pune',
   description:
     'Experience luxury living at Rohan Ekam in Baner Hills near Pancard Club Road. Premium 3,4 & 5 BHK apartments in Pune West.',
   keywords: [
