@@ -22,7 +22,7 @@ export function Footer() {
             <h3 className="text-sm font-semibold text-blue-600">RERA Information</h3>
             <div className="mt-2 space-y-1 text-sm text-neutral-700">
               <p>Rohan Ekam</p>
-              <p>RERA Number : P52100030318</p>
+              <p>RERA Number : P52100052298</p>
               <p>Nvin properties - A52400045912</p>
             </div>
             <p className="mt-4 text-xs leading-relaxed text-neutral-600">
