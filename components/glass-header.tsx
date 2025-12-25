@@ -55,36 +55,36 @@ export function GlassHeader() {
   return (
     <header
       className={cn(
-        "sticky top-0 z-50 transition-all text-white relative",
+        "sticky top-0 z-50 transition-all relative",
         scrolled
-          ? "bg-black shadow-[0_8px_20px_-12px_rgba(0,0,0,0.45)]"
-          : "bg-black",
+          ? "bg-white/95 backdrop-blur-md shadow-[0_8px_20px_-12px_rgba(59,130,246,0.15)] text-neutral-800"
+          : "bg-white/90 backdrop-blur-sm text-neutral-800",
       )}
       role="banner"
     >
       {/* Gloss sheen overlay */}
       <div aria-hidden className="pointer-events-none absolute inset-0 z-0">
-        <div className="absolute inset-0 bg-gradient-to-b from-white/10 via-white/5 to-transparent" />
-        <div className="absolute bottom-0 inset-x-0 h-px bg-white/10" />
+        <div className="absolute inset-0 bg-gradient-to-b from-blue-50/30 via-transparent to-transparent" />
+        <div className="absolute bottom-0 inset-x-0 h-px bg-blue-100/50" />
       </div>
 
       <div className="relative z-10 mx-auto max-w-7xl px-4 md:px-6">
         <div className="h-16 flex items-center justify-between">
-          <Link href="#" className="flex items-center gap-3" aria-label="ANP Baner Hills - Home">
+          <Link href="#" className="flex items-center gap-3" aria-label="Rohan Ekam - Home">
             <Image
-              src="/logo-anp-header.png"
-              alt="ANP Privado logo"
+              src="/ekamlogo.png"
+              alt="Rohan Ekam logo"
               width={120}
               height={32}
               priority
               className="h-8 w-auto"
             />
-            <span className="text-sm uppercase tracking-[0.25em] text-white">ANP PRIVADO</span>
+            <span className="text-sm uppercase tracking-[0.25em] bg-gradient-to-r from-blue-400 to-sky-400 bg-clip-text text-transparent font-semibold">ROHAN EKAM</span>
           </Link>
 
-          <nav className="hidden md:flex items-center gap-7 text-sm text-white/90" aria-label="Primary">
+          <nav className="hidden md:flex items-center gap-7 text-sm text-neutral-600" aria-label="Primary">
             {navItems.map((item) => (
-              <a key={item.href} href={item.href} className="hover:text-white transition-colors">
+              <a key={item.href} href={item.href} className="hover:text-blue-400 transition-colors font-medium">
                 {item.label}
               </a>
             ))}
@@ -97,26 +97,26 @@ export function GlassHeader() {
 
             <Sheet>
               <SheetTrigger
-                className="md:hidden inline-flex items-center justify-center rounded-md p-2 hover:bg-white/10 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white/40"
+                className="md:hidden inline-flex items-center justify-center rounded-md p-2 hover:bg-blue-50/50 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-300/40"
                 aria-label="Open menu"
               >
-                <Menu className="h-5 w-5 text-white" />
+                <Menu className="h-5 w-5 text-neutral-700" />
               </SheetTrigger>
-              <SheetContent side="right" className="w-[60vw] p-0 overflow-hidden bg-white/80 backdrop-blur-xl border-l border-[#e6edf4]">
+              <SheetContent side="right" className="w-[60vw] p-0 overflow-hidden bg-gradient-to-b from-white to-blue-50/30 backdrop-blur-xl border-l border-blue-100">
                 <div className="px-3 py-3">
-                  <div className="px-2 py-1 text-[11px] uppercase tracking-[0.22em] text-neutral-500">Navigation</div>
-                  <nav className="mt-1 divide-y divide-[#eef4f9] rounded-md border border-[#eef4f9] bg-white/70" aria-label="Mobile">
+                  <div className="px-2 py-1 text-[11px] uppercase tracking-[0.22em] text-blue-400/80 font-semibold">Navigation</div>
+                  <nav className="mt-1 divide-y divide-blue-50 rounded-md border border-blue-100 bg-gradient-to-b from-white to-blue-50/20" aria-label="Mobile">
                     {mobileItems.map((item) => (
                       <SheetClose asChild key={item.href}>
                         <a
                           href={item.href}
-                          className="flex items-center justify-between px-4 py-3 text-neutral-800 hover:bg-white transition-colors"
+                          className="flex items-center justify-between px-4 py-3 text-neutral-700 hover:bg-blue-50/50 transition-colors"
                         >
                           <span className="flex items-center gap-3">
-                            <item.icon className="h-4 w-4 text-neutral-500" />
+                            <item.icon className="h-4 w-4 text-blue-400" />
                             <span className="text-[15px]">{item.label}</span>
                           </span>
-                          <ChevronRight className="h-4 w-4 text-neutral-400" />
+                          <ChevronRight className="h-4 w-4 text-blue-200" />
                         </a>
                       </SheetClose>
                     ))}
@@ -131,7 +131,7 @@ export function GlassHeader() {
                         onClick={() => {
                           try { (window as any).anpLead?.open('Enquiry'); } catch {}
                         }}
-                        className="inline-flex items-center justify-center gap-3 rounded-md bg-neutral-900 text-white px-4 py-2.5 text-sm hover:bg-black"
+                        className="inline-flex items-center justify-center gap-3 rounded-md bg-gradient-to-r from-blue-400 to-sky-400 text-white px-4 py-2.5 text-sm hover:from-blue-500 hover:to-sky-500 shadow-md"
                       >
                         Enquire
                       </button>

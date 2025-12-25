@@ -21,8 +21,6 @@ export default function ChatWidget() {
   const [phoneWarn, setPhoneWarn] = useState("")
   // removed waOptIn and interest per requirement
   const [vinodImgErr, setVinodImgErr] = useState(false)
-  const [chaitaliImgErr, setChaitaliImgErr] = useState(false)
-  const [agent, setAgent] = useState<"vinod" | "chaitali">("vinod")
   const [submitting, setSubmitting] = useState(false)
 
   function reset() {
@@ -149,16 +147,7 @@ export default function ChatWidget() {
 
   const canSubmit = name.trim().length > 1 && phone.trim().length >= 10 && !!selected
 
-  // Choose a single visible agent and auto-open behaviour until submission
-  // Alternate agent between sessions
-  useEffect(() => {
-    try {
-      const last = localStorage.getItem("chat_last_agent") as "vinod" | "chaitali" | null
-      const next = last === "vinod" ? "chaitali" : "vinod"
-      setAgent(next || "vinod")
-      localStorage.setItem("chat_last_agent", next || "vinod")
-    } catch {}
-  }, [])
+  // Auto-open behaviour until submission
 
   // Auto-open and re-open until user submits data. Do not open if lead popup is open.
   useEffect(() => {
@@ -184,11 +173,11 @@ export default function ChatWidget() {
     }
   }, [])
 
-  const currentName = agent === "vinod" ? "Vinod" : "Chaitali"
-  const displayName = agent === "vinod" ? "Mr. Vinod Jadhav" : "Ms. Chaitali Virupakshi"
-  const currentAvatar = agent === "vinod" ? "/avatars/vinod-avatar.png" : "/avatars/chaitali-avatar.png"
-  const currentImgErr = agent === "vinod" ? vinodImgErr : chaitaliImgErr
-  const setCurrentImgErr = agent === "vinod" ? setVinodImgErr : setChaitaliImgErr
+  const currentName = "Vinod"
+  const displayName = "Mr. Vinod Jadhav"
+  const currentAvatar = "/avatars/vinod-avatar.png"
+  const currentImgErr = vinodImgErr
+  const setCurrentImgErr = setVinodImgErr
 
   return (
     <>
@@ -266,7 +255,7 @@ export default function ChatWidget() {
                   )}
                 </div>
                 <div className="max-w-[85%] rounded-2xl rounded-tl-sm bg-white/10 border border-white/10 px-3 py-2.5 text-[13px] text-white shadow-sm">
-                  Hi! This is {displayName} from ANP Privado. What would you like to explore?
+                  Hi! This is {displayName} from Rohan Ekam. What would you like to explore?
                   <div className="mt-1 flex items-center gap-1 text-[10px] text-[#cfe9ff]">
                     <span className="inline-flex gap-0.5">
                       <span className="inline-block h-1 w-1 rounded-full bg-white/60 animate-bounce [animation-delay:-200ms]"></span>

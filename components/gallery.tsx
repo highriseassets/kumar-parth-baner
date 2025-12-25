@@ -10,13 +10,13 @@ import Link from "next/link"
 import { ChevronLeft, ChevronRight, Download } from "lucide-react"
 
 const images = [
-  // { src: "/gallery/Ref 1.jpeg", alt: "Façade detail and tower elevation" },
-  { src: "/gallery/Ref 2.png", alt: "Lobby and arrival experience" },
-  { src: "/gallery/Ref 3.jpg", alt: "Amenity deck and landscape" },
-  { src: "/gallery/Ref 4.jpg", alt: "Tower perspective with skyline" },
-  { src: "/gallery/Ref 5.jpg", alt: "Residence interior visual" },
-  { src: "/gallery/Ref 6.jpg", alt: "Community and outdoor spaces" },
-  { src: "/gallery/Ref 7.jpeg", alt: "Façade detail and tower elevation" },
+  { src: "/gallery/Copy of Cam022.jpg", alt: "Rohan Ekam exterior view" },
+  { src: "/gallery/Copy of Cam023.jpg", alt: "Rohan Ekam architecture" },
+  { src: "/gallery/Copy of Family Zone_25m Lap Pool.jpg", alt: "25m lap pool and family zone" },
+  { src: "/gallery/Copy of Family Zone_Cam007.jpg", alt: "Family zone amenities" },
+  { src: "/gallery/Copy of cam_013.jpg", alt: "Premium residence view" },
+  { src: "/gallery/Copy of cam_018.jpg", alt: "Luxury living spaces" },
+  { src: "/gallery/Copy of cam_02.jpg", alt: "Modern architecture detail" },
 ]
 
 export function Gallery() {
@@ -37,12 +37,11 @@ export function Gallery() {
   }, [open, prev, next])
 
   return (
-    <section id="gallery" aria-label="Gallery" className="py-20 md:py-28 bg-black text-white">
+    <section id="gallery" aria-label="Gallery" className="py-20 md:py-28 bg-gradient-to-b from-blue-50/30 via-white to-blue-50/30">
       <div className="mx-auto max-w-7xl px-4 md:px-6">
         <SectionHeading
           title="Gallery"
           subtitle="A glimpse into serene, light-filled spaces crafted in white and ice blue."
-          inverted
           titleGradient
         />
         {/* CTA: Download Gallery Brochure */}
@@ -54,8 +53,8 @@ export function Gallery() {
             data-anp-download="Download Gallery"
           >
             <CTAButton>
-              <Download className="h-4 w-4 mr-2 text-[#9fd2f9]" />
-              <span className="bg-gradient-to-r from-white via-[#e6f3ff] to-[#9fd2f9] bg-clip-text text-transparent font-semibold">Download Gallery</span>
+              <Download className="h-4 w-4 mr-2 text-sky-300" />
+              <span className="bg-gradient-to-r from-blue-400 via-sky-400 to-blue-300 bg-clip-text text-transparent font-semibold">Download Gallery</span>
             </CTAButton>
           </Link>
         </div>
@@ -69,7 +68,7 @@ export function Gallery() {
                 setActive(i)
                 setOpen(true)
               }}
-              className="group relative aspect-[4/3] overflow-hidden rounded-md border border-neutral-800 focus:outline-none focus-visible:ring-2 focus-visible:ring-white/40"
+              className="group relative aspect-[4/3] overflow-hidden rounded-md border border-blue-100 focus:outline-none focus-visible:ring-2 focus-visible:ring-blue-300/40 shadow-md"
               aria-label={"Open image " + (i + 1)}
             >
               <Image
@@ -83,7 +82,7 @@ export function Gallery() {
         </div>
 
         <Dialog open={open} onOpenChange={setOpen}>
-          <DialogContent className="max-w-5xl p-0 overflow-hidden bg-black text-white border border-neutral-800">
+          <DialogContent className="max-w-5xl p-0 overflow-hidden bg-white border border-blue-100">
             <div className="relative w-full aspect-[16/10]">
               <Image
                 src={images[active].src || "/placeholder.svg"}
@@ -95,7 +94,7 @@ export function Gallery() {
                 <Button
                   size="icon"
                   variant="outline"
-                  className="rounded-full bg-black/60 text-white backdrop-blur-md border-neutral-800 hover:bg-black/80"
+                  className="rounded-full bg-white/95 text-blue-600 backdrop-blur-md border-blue-100 hover:bg-white shadow-md"
                   onClick={prev}
                   aria-label="Previous"
                 >
@@ -106,7 +105,7 @@ export function Gallery() {
                 <Button
                   size="icon"
                   variant="outline"
-                  className="rounded-full bg-black/60 text-white backdrop-blur-md border-neutral-800 hover:bg-black/80"
+                  className="rounded-full bg-white/95 text-blue-600 backdrop-blur-md border-blue-100 hover:bg-white shadow-md"
                   onClick={next}
                   aria-label="Next"
                 >

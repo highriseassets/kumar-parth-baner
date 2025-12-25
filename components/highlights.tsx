@@ -14,15 +14,15 @@ export function Highlights() {
   ]
 
   return (
-    <section id="highlights" aria-label="Property Highlights" className="py-20 md:py-28">
+    <section id="highlights" aria-label="Property Highlights" className="py-20 md:py-28 bg-gradient-to-b from-blue-50/30 via-white to-blue-50/30">
       <div className="mx-auto max-w-7xl px-4 md:px-6">
         <div className="md:flex items-end justify-between gap-8">
           <div className="max-w-2xl">
-            <Badge variant="secondary" className="bg-white/10 text-neutral-200 border-white/10">
+            <Badge variant="secondary" className="bg-blue-50 text-blue-600 border-blue-100">
               Crafted Details
             </Badge>
-            <h2 className="mt-3 text-3xl sm:text-4xl md:text-5xl font-semibold">Property Highlights</h2>
-            <p className="mt-4 text-neutral-300 md:text-lg">
+            <h2 className="mt-3 text-3xl sm:text-4xl md:text-5xl font-semibold bg-gradient-to-r from-blue-400 via-sky-400 to-blue-300 bg-clip-text text-transparent">Property Highlights</h2>
+            <p className="mt-4 text-neutral-700 md:text-lg">
               Every element is meticulously considered to create a serene, sophisticated living experience.
             </p>
           </div>
@@ -32,22 +32,22 @@ export function Highlights() {
               alt="Detail of marble and brass finishes"
               width={240}
               height={160}
-              className="rounded-lg border border-white/10"
+              className="rounded-lg border border-blue-100 shadow-md"
             />
           </div>
         </div>
 
         <div className="mt-10 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
           {items.map(({ icon: Icon, label, desc }) => (
-            <Card key={label} className="bg-white/[0.03] border-white/10 hover:bg-white/[0.06] transition-colors">
+            <Card key={label} className="bg-gradient-to-br from-white to-blue-50/30 border-blue-100 hover:shadow-md transition-all">
               <CardContent className="p-6">
                 <div className="flex items-start gap-4">
-                  <div className="h-11 w-11 rounded-full bg-[#d4b46a]/15 text-[#d4b46a] flex items-center justify-center ring-1 ring-[#d4b46a]/30">
+                  <div className="h-11 w-11 rounded-full bg-gradient-to-br from-blue-100 to-sky-100 text-blue-500 flex items-center justify-center ring-1 ring-blue-100">
                     <Icon className="h-5 w-5" />
                   </div>
                   <div>
-                    <h3 className="text-lg font-medium">{label}</h3>
-                    <p className="mt-1 text-sm text-neutral-300">{desc}</p>
+                    <h3 className="text-lg font-medium text-neutral-900">{label}</h3>
+                    <p className="mt-1 text-sm text-neutral-600">{desc}</p>
                   </div>
                 </div>
               </CardContent>

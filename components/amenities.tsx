@@ -60,12 +60,11 @@ const amenities: Amenity[] = [
 
 export function Amenities() {
   return (
-    <section id="amenities" aria-label="Amenities" className="py-20 md:py-28 bg-black text-white">
+    <section id="amenities" aria-label="Amenities" className="py-20 md:py-28 bg-gradient-to-b from-white via-blue-50/30 to-white">
       <div className="mx-auto max-w-7xl px-4 md:px-6">
         <SectionHeading
           title="Amenities"
           subtitle="Curated spaces that balance tranquility and vitality, crafted for modern living."
-          inverted
           titleGradient
         />
         {/* CTA: Download Amenities Brochure */}
@@ -77,16 +76,16 @@ export function Amenities() {
             data-anp-download="Download Amenities"
           >
             <CTAButton>
-              <Download className="h-4 w-4 mr-2 text-[#9fd2f9]" />
-              <span className="bg-gradient-to-r from-white via-[#e6f3ff] to-[#9fd2f9] bg-clip-text text-transparent font-semibold">Download Amenities</span>
+              <Download className="h-4 w-4 mr-2 text-sky-300" />
+              <span className="bg-gradient-to-r from-blue-400 via-sky-400 to-blue-300 bg-clip-text text-transparent font-semibold">Download Amenities</span>
             </CTAButton>
           </Link>
         </div>
 
         {/* Horizontal scroller with 4x3 image cards and left-bottom subtitle overlay */}
         <div className="mt-8 relative">
-          <div className="pointer-events-none absolute inset-y-0 left-0 w-8 bg-gradient-to-r from-black to-transparent rounded-l-md" />
-          <div className="pointer-events-none absolute inset-y-0 right-0 w-8 bg-gradient-to-l from-black to-transparent rounded-r-md" />
+          <div className="pointer-events-none absolute inset-y-0 left-0 w-8 bg-gradient-to-r from-white to-transparent rounded-l-md z-10" />
+          <div className="pointer-events-none absolute inset-y-0 right-0 w-8 bg-gradient-to-l from-white to-transparent rounded-r-md z-10" />
 
           <div
             className="flex gap-4 md:gap-5 overflow-x-auto snap-x snap-mandatory [-ms-overflow-style:none] [scrollbar-width:none] pb-2"
@@ -114,14 +113,14 @@ export function Amenities() {
                 .map((a) => (
               <div
                 key={a.title}
-                className="snap-start relative min-w-[260px] sm:min-w-[320px] aspect-[4/3] overflow-hidden rounded-md border border-neutral-800 bg-black/60"
+                className="snap-start relative min-w-[260px] sm:min-w-[320px] aspect-[4/3] overflow-hidden rounded-md border border-blue-100 bg-white shadow-md"
               >
                 <Image src={a.img || "/placeholder.svg"} alt={a.alt} fill className="object-cover" />
                 {/* Bottom gradient for legibility */}
-                <div className="absolute inset-x-0 bottom-0 h-20 bg-gradient-to-t from-black/40 via-black/10 to-transparent" />
+                <div className="absolute inset-x-0 bottom-0 h-20 bg-gradient-to-t from-white/90 via-white/40 to-transparent" />
                 {/* Left-bottom subtitle overlay */}
                 <div className="absolute left-3 bottom-3">
-                  <span className="inline-flex items-center rounded-md bg-black/70 backdrop-blur-sm px-2.5 py-1 text-xs font-medium text-white ring-1 ring-neutral-800">
+                  <span className="inline-flex items-center rounded-md bg-white/95 backdrop-blur-sm px-2.5 py-1 text-xs font-medium text-blue-600 ring-1 ring-blue-100 shadow-sm">
                     {a.title}
                   </span>
                 </div>

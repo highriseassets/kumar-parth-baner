@@ -10,12 +10,13 @@ const ebGaramond = EB_Garamond({ subsets: ['latin'] })
 
 export function Hero() {
   const gallery = [
-    "/gallery/Ref 1.jpeg",
-    // "/gallery/Ref 2.png",
-    // "/gallery/Ref 3.jpg",
-    // "/gallery/Ref 4.jpg",
-    // "/gallery/Ref 5.jpg",
-
+    "/gallery/Copy of Cam022.jpg",
+    "/gallery/Copy of Cam023.jpg",
+    "/gallery/Copy of Family Zone_25m Lap Pool.jpg",
+    "/gallery/Copy of Family Zone_Cam007.jpg",
+    "/gallery/Copy of cam_013.jpg",
+    "/gallery/Copy of cam_018.jpg",
+    "/gallery/Copy of cam_02.jpg",
   ]
   const [idx, setIdx] = useState(0)
   useEffect(() => {
@@ -32,7 +33,7 @@ export function Hero() {
   ]
 
   return (
-    <section aria-label="ANP Baner Hills Hero" className="relative">
+    <section aria-label="Rohan Ekam Baner Hills Hero" className="relative">
       <div className="relative h-[82vh] min-h-[580px] w-full overflow-hidden">
         {/* Background slideshow */}
         <div className="absolute inset-0">
@@ -45,7 +46,7 @@ export function Hero() {
             >
               <Image
                 src={src}
-                alt="ANP Privado"
+                alt="Rohan Ekam"
                 fill
                 sizes="100vw"
                 priority={i === 0}
@@ -58,20 +59,20 @@ export function Hero() {
         {/* Blending overlays for legibility and balance */}
         <div className="absolute inset-0 pointer-events-none">
           {/* Soft top vignette keeps image visible while lifting text */}
-          <div className="absolute inset-0 bg-gradient-to-t from-black/60 via-black/40 to-transparent" />
+          <div className="absolute inset-0 bg-gradient-to-t from-white/70 via-blue-50/50 to-transparent" />
           {/* Gentle base lift so chips/CTA sit clearly on bright areas */}
-          <div className="absolute inset-x-0 bottom-0 h-44 bg-gradient-to-t from-black/70 via-black/40 to-transparent" />
+          <div className="absolute inset-x-0 bottom-0 h-44 bg-gradient-to-t from-white/80 via-blue-50/60 to-transparent" />
         </div>
 
         {/* Foreground: centered, refined glass so background remains prominent */}
         <div className="absolute inset-x-0 top-1/2 -translate-y-1/2 px-4 md:px-6">
           <div className="mx-auto max-w-7xl">
             <div className="mx-auto max-w-xl md:max-w-3xl">
-              <div className="rounded-2xl border border-white/10 bg-black/40 px-5 py-6 md:px-8 md:py-9 shadow-sm">
-                <h4 className="mt-3 text-center font-normal text-white text-3xl/tight sm:text-4xl/tight md:text-5xl/tight">
-                  <span className={`${ebGaramond.className} block bg-gradient-to-r from-[#d1a172] via-[#b66152] to-white bg-clip-text text-transparent drop-shadow-[0_0_12px_rgba(255,255,255,0.35)]`}>PRIVACY IN MAKING</span>
+              <div className="rounded-2xl border border-blue-100/60 bg-gradient-to-br from-white/20 via-blue-50/20 to-white/20 px-5 py-6 md:px-8 md:py-9 shadow-xl shadow-blue-100/40">
+                <h4 className="mt-3 text-center font-normal text-3xl/tight sm:text-4xl/tight md:text-5xl/tight">
+                  <span className={`${ebGaramond.className} block text-black`}>Excellence Meets Comfort !</span>
                 </h4>
-                <p className={`text-center text-sm sm:text-base md:text-lg tracking-[0.35em] text-white drop-shadow-[0_0_16px_rgba(255,255,255,0.45)] ${ebGaramond.className}`}>STAY CURIOUS</p>
+                <p className={`text-center text-sm sm:text-base md:text-lg tracking-[0.35em] text-black ${ebGaramond.className}`}>ROHAN EKAM</p>
                 {/* CTAs side-by-side, centered (standardized button style) */}
                 <div className="mt-6 flex flex-row flex-wrap items-center justify-center gap-3">
                   <CTAButton asChild>
@@ -82,8 +83,8 @@ export function Hero() {
                         try { (window as any).anpLead?.open('Private Tour') } catch {}
                       }}
                     >
-                      <Calendar className="h-4 w-4 mr-2 text-[#9fd2f9]" />
-                      <span className="bg-gradient-to-r from-white via-[#e6f3ff] to-[#9fd2f9] bg-clip-text text-transparent font-semibold">
+                      <Calendar className="h-4 w-4 mr-2 text-sky-400" />
+                      <span className="bg-gradient-to-r from-blue-400 via-sky-400 to-blue-300 bg-clip-text text-transparent font-semibold">
                         Private Tour
                       </span>
                     </Link>
@@ -96,8 +97,8 @@ export function Hero() {
                         try { (window as any).anpLead?.open('Gallery') } catch {}
                       }}
                     >
-                      <ImageIcon className="h-4 w-4 mr-2 text-[#9fd2f9]" />
-                      <span className="bg-gradient-to-r from-white via-[#e6f3ff] to-[#9fd2f9] bg-clip-text text-transparent font-semibold">
+                      <ImageIcon className="h-4 w-4 mr-2 text-sky-400" />
+                      <span className="bg-gradient-to-r from-blue-400 via-sky-400 to-blue-300 bg-clip-text text-transparent font-semibold">
                         View Gallery
                       </span>
                     </Link>
@@ -106,8 +107,8 @@ export function Hero() {
 
                 {/* Status badge */}
                 <div className="mt-5 text-center">
-                  <span className="inline-flex items-center rounded-full bg-white/10 px-3 py-1 text-xs font-medium text-white ring-1 ring-white/20">
-                    Pre-Booking EOIs Started
+                  <span className="inline-flex items-center rounded-full bg-gradient-to-r from-blue-50 to-sky-50 px-3 py-1 text-xs font-medium text-blue-600 ring-1 ring-blue-100 shadow-sm">
+                    Bookings Open
                   </span>
                 </div>
               </div>
@@ -127,13 +128,13 @@ export function Hero() {
                 {features.map(({ label, icon: Icon }) => (
                   <div
                     key={label}
-                    className="snap-start min-w-[200px] rounded-xl border border-neutral-800 bg-black/60 backdrop-blur-md px-3 py-2 shadow-sm"
+                    className="snap-start min-w-[200px] rounded-xl border border-green-200 bg-gradient-to-br from-green-50 to-emerald-100/50 backdrop-blur-md px-3 py-2 shadow-md"
                   >
                     <div className="flex items-center gap-3">
-                      <div className="h-8 w-8 rounded-full bg-white/10 text-white ring-1 ring-neutral-800 flex items-center justify-center shrink-0">
-                        <Icon className="h-4 w-4 text-[#932e1c]" />
+                      <div className="h-8 w-8 rounded-full bg-gradient-to-br from-green-100 to-emerald-100 ring-1 ring-green-200 flex items-center justify-center shrink-0">
+                        <Icon className="h-4 w-4 text-green-600" />
                       </div>
-                      <p className="text-xs font-medium text-[#d1a172]">{label}</p>
+                      <p className="text-xs font-medium text-green-700">{label}</p>
                     </div>
                   </div>
                 ))}
@@ -141,15 +142,15 @@ export function Hero() {
             </div>
 
             {/* Desktop slim bar */}
-            <div className="hidden md:block rounded-full border border-neutral-800 bg-black/60 backdrop-blur-sm">
+            <div className="hidden md:block rounded-full border border-green-200 bg-gradient-to-r from-green-50 via-emerald-50/30 to-green-50 backdrop-blur-sm shadow-lg">
               <ul className="grid grid-cols-4">
                 {features.map(({ label, icon: Icon }, i) => (
                   <li key={i} className="px-6 py-3">
                     <div className="flex items-center justify-center gap-3">
-                      <div className="h-8 w-8 rounded-full bg-white/10 text-white ring-1 ring-neutral-800 flex items-center justify-center shrink-0">
-                        <Icon className="h-4 w-4 text-[#932e1c]" />
+                      <div className="h-8 w-8 rounded-full bg-gradient-to-br from-green-100 to-emerald-100 ring-1 ring-green-200 flex items-center justify-center shrink-0">
+                        <Icon className="h-4 w-4 text-green-600" />
                       </div>
-                      <span className="text-xs font-medium text-[#d1a172] text-center">{label}</span>
+                      <span className="text-xs font-medium text-green-700 text-center">{label}</span>
                     </div>
                   </li>
                 ))}
