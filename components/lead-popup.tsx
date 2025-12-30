@@ -15,18 +15,7 @@ export default function LeadPopup() {
   const [nameWarn, setNameWarn] = useState("")
   const [phoneWarn, setPhoneWarn] = useState("")
 
-  // Listen for chat opening to enforce mutual exclusivity
-  useEffect(() => {
-    const handler = (ev: Event) => {
-      const detail = (ev as CustomEvent).detail || {}
-      if (detail.chat_open === true) {
-        setOpen(false)
-        lastClosedRef.current = Date.now()
-      }
-    }
-    window.addEventListener("anp-ui", handler as EventListener)
-    return () => window.removeEventListener("anp-ui", handler as EventListener)
-  }, [])
+  // Removed mutual exclusivity - both popup and chat can be open
 
   // Reflect open state to storage + notify others
   useEffect(() => {
@@ -39,9 +28,7 @@ export default function LeadPopup() {
   // Helper to programmatically open the popup with a prefilled interest/context (e.g., a download request)
   function openWithInterest(prefill?: string) {
     if (prefill) setRequested(prefill)
-    // close chat if opening lead
-    try { localStorage.setItem("chat_open", "0") } catch {}
-    window.dispatchEvent(new CustomEvent("anp-ui", { detail: { chat_open: false, lead_open: true } }))
+    window.dispatchEvent(new CustomEvent("anp-ui", { detail: { lead_open: true } }))
     setOpen(true)
   }
 
@@ -102,10 +89,26 @@ export default function LeadPopup() {
     }
   }, [])
 
-  // Disable auto-open. Popup should open ONLY on specific intents (brochure/amenities/gallery).
+  // Auto-open and re-open until user submits data
   useEffect(() => {
-    // no-op: intentional
-    return () => {}
+    let initial: number | undefined
+    let interval: number | undefined
+    try {
+      const submitted = localStorage.getItem("lead_submitted") === "1"
+      if (!submitted) {
+        initial = window.setTimeout(() => {
+          setOpen(true)
+        }, 5000)
+        interval = window.setInterval(() => {
+          const done = localStorage.getItem("lead_submitted") === "1"
+          if (!done) setOpen((v) => (v ? v : true))
+        }, 5000)
+      }
+    } catch {}
+    return () => {
+      if (initial) window.clearTimeout(initial)
+      if (interval) window.clearInterval(interval)
+    }
   }, [])
 
   const canSubmit = name.trim().length > 1 && phone.trim().length >= 10
@@ -216,46 +219,42 @@ export default function LeadPopup() {
   return (
     <div className="fixed inset-0 z-[60] flex items-end md:items-center justify-center p-3">
       <div className="absolute inset-0 bg-black/50 backdrop-blur-[2px]" onClick={handleClose} />
-      <div className="relative w-full max-w-md rounded-2xl overflow-hidden border border-white/10 bg-gradient-to-br from-black via-[#0b0b0b] to-black text-white shadow-[0_35px_80px_-15px_rgba(0,0,0,0.7)]">
-        <div className="flex items-center justify-between px-4 py-3 border-b border-white/10 bg-gradient-to-r from-white/0 via-white/5 to-white/0">
+      <div className="relative w-full max-w-md rounded-2xl overflow-hidden border border-neutral-200 bg-white text-neutral-900 shadow-[0_35px_80px_-15px_rgba(0,0,0,0.3)]">
+        <div className="flex items-center justify-between px-4 py-3 border-b border-neutral-200 bg-gradient-to-r from-blue-50 via-sky-50 to-blue-50">
           <div className="flex items-center gap-2">
-            <div className="h-6 w-6 rounded-full bg-white/10 ring-1 ring-[#cfe9ff]/40 text-white inline-flex items-center justify-center text-[11px] font-semibold">ANP</div>
+            <div className="h-6 w-6 rounded-full bg-blue-100 ring-1 ring-blue-300 text-blue-700 inline-flex items-center justify-center text-[11px] font-semibold">R</div>
             <div className="leading-tight">
-              <div className="text-[12px] font-semibold text-white">Private Preview</div>
-              <div className="text-[11px] text-neutral-300">Limited inventory • Premium residences</div>
+              <div className="text-[12px] font-semibold text-neutral-900">Private Preview</div>
+              <div className="text-[11px] text-neutral-600">Limited inventory • Premium residences</div>
             </div>
           </div>
-          <button onClick={handleClose} aria-label="Close" className="h-8 w-8 inline-flex items-center justify-center rounded-md hover:bg-white/10">
-            <X className="h-4 w-4 text-neutral-300" />
+          <button onClick={handleClose} aria-label="Close" className="h-8 w-8 inline-flex items-center justify-center rounded-md hover:bg-neutral-100">
+            <X className="h-4 w-4 text-neutral-600" />
           </button>
         </div>
 
         <form onSubmit={handleSubmit} className="p-4">
           <div className="space-y-3">
-            <div className="rounded-lg bg-gradient-to-r from-[#cfe9ff]/10 via-[#cfe9ff]/5 to-transparent border border-white/10 px-3 py-2 text-[11px] text-[#cfe9ff]">
-              Be among the first to experience our luxury residences. Share details to receive a private briefing.
-            </div>
-
             {requested && (
               <div className="flex items-center gap-2">
-                <span className="text-[11px] text-neutral-300">Requested:</span>
-                <span className="inline-flex items-center gap-1 rounded-full border border-white/10 bg-white/5 px-2 py-1 text-[11px] text-[#cfe9ff]">
+                <span className="text-[11px] text-neutral-600">Requested:</span>
+                <span className="inline-flex items-center gap-1 rounded-full border border-blue-200 bg-blue-50 px-2 py-1 text-[11px] text-blue-700">
                   {requested}
                 </span>
               </div>
             )}
 
-            <div className="rounded-xl border border-white/10 bg-white/[0.02] p-3">
-              <div className="text-[12px] font-semibold text-white mb-1">We promise</div>
-              <div className="flex items-center justify-between gap-3 text-[12px] text-[#cfe9ff]">
-                <span className="inline-flex items-center gap-2"><PhoneCall className="h-4 w-4 text-[#cfe9ff]" /> Instant call back</span>
-                <span className="inline-flex items-center gap-2"><MapPin className="h-4 w-4 text-[#cfe9ff]" /> Free site visit</span>
-                <span className="inline-flex items-center gap-2"><IndianRupee className="h-4 w-4 text-[#cfe9ff]" /> Unmatched price</span>
+            <div className="rounded-xl border border-neutral-200 bg-neutral-50 p-4">
+              <div className="text-sm font-semibold text-neutral-900 mb-2">We promise</div>
+              <div className="flex items-center justify-between gap-3 text-sm text-blue-700">
+                <span className="inline-flex items-center gap-2"><PhoneCall className="h-8 w-8 text-blue-600" /> Instant call back</span>
+                <span className="inline-flex items-center gap-2"><MapPin className="h-8 w-8 text-blue-600" /> Free site visit</span>
+                <span className="inline-flex items-center gap-2"><IndianRupee className="h-8 w-8 text-blue-600" /> Unmatched price</span>
               </div>
             </div>
 
             <div>
-              <label className="block text-[11px] text-neutral-300 mb-1">Full Name</label>
+              <label className="block text-[11px] text-neutral-700 mb-1">Full Name</label>
               <input
                 value={name}
                 onChange={(e) => {
@@ -266,14 +265,14 @@ export default function LeadPopup() {
                 }}
                 required
                 placeholder="Enter your name"
-                className="w-full rounded-lg border border-white/10 bg-white/5 px-3 py-2.5 text-sm text-white placeholder:text-neutral-400 outline-none focus:ring-2 focus:ring-[#cfe9ff]/30 focus:border-[#cfe9ff]/40"
+                className="w-full rounded-lg border border-neutral-300 bg-white px-3 py-2.5 text-sm text-neutral-900 placeholder:text-neutral-400 outline-none focus:ring-2 focus:ring-blue-500/30 focus:border-blue-500"
               />
               {nameWarn && (
                 <div className="mt-1 text-[11px] text-red-400">{nameWarn}</div>
               )}
             </div>
             <div>
-              <label className="block text-[11px] text-neutral-300 mb-1">Phone</label>
+              <label className="block text-[11px] text-neutral-700 mb-1">Phone</label>
               <input
                 value={phone}
                 onChange={(e) => {
@@ -286,7 +285,7 @@ export default function LeadPopup() {
                 placeholder="Enter your phone"
                 inputMode="numeric"
                 maxLength={10}
-                className="w-full rounded-lg border border-white/10 bg-white/5 px-3 py-2.5 text-sm text-white placeholder:text-neutral-400 outline-none focus:ring-2 focus:ring-[#cfe9ff]/30 focus:border-[#cfe9ff]/40"
+                className="w-full rounded-lg border border-neutral-300 bg-white px-3 py-2.5 text-sm text-neutral-900 placeholder:text-neutral-400 outline-none focus:ring-2 focus:ring-blue-500/30 focus:border-blue-500"
               />
               {phoneWarn && (
                 <div className="mt-1 text-[11px] text-red-400">{phoneWarn}</div>
@@ -298,17 +297,17 @@ export default function LeadPopup() {
                 type="submit"
                 disabled={!canSubmit || submitting}
                 className={cn(
-                  "w-full rounded-lg px-3 py-2.5 text-sm text-white bg-gradient-to-r from-[#8fd3ff] to-[#67b8ff] hover:from-[#9ad8ff] hover:to-[#74bfff]",
-                  (!canSubmit || submitting) && "from-neutral-600 to-neutral-600 cursor-not-allowed opacity-60",
+                  "w-full rounded-lg px-3 py-2.5 text-sm text-white bg-gradient-to-r from-blue-500 via-blue-400 to-sky-400 hover:from-blue-600 hover:via-blue-500 hover:to-sky-500",
+                  (!canSubmit || submitting) && "from-neutral-400 to-neutral-400 cursor-not-allowed opacity-60",
                   submitting && "cursor-wait"
                 )}
               >
                 {submitting ? 'Submitting…' : 'Get Quote'}
               </button>
             </div>
-            <div className="flex items-center justify-between text-[11px] text-neutral-400 mt-1">
-              <span className="inline-flex items-center gap-1"><IndianRupee className="h-3 w-3 text-neutral-400" /> Premium Segment</span>
-              <span className="inline-flex items-center gap-1"><PhoneCall className="h-3 w-3 text-neutral-400" /> Concierge Support</span>
+            <div className="flex items-center justify-between text-[11px] text-neutral-600 mt-1">
+              <span className="inline-flex items-center gap-1"><IndianRupee className="h-3 w-3 text-neutral-600" /> Premium Segment</span>
+              <span className="inline-flex items-center gap-1"><PhoneCall className="h-3 w-3 text-neutral-600" /> Concierge Support</span>
             </div>
           </div>
         </form>

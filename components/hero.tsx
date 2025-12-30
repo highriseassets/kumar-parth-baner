@@ -34,7 +34,139 @@ export function Hero() {
 
   return (
     <section aria-label="Rohan Ekam Baner Hills Hero" className="relative">
-      <div className="relative h-[82vh] min-h-[580px] w-full overflow-hidden">
+      {/* Mobile: Split layout - Image top 50%, Card bottom 50% */}
+      <div className="md:hidden flex flex-col h-screen">
+        {/* Top 50% - Image */}
+        <div className="relative h-1/2 w-full overflow-hidden">
+          {gallery.map((src, i) => (
+            <div
+              key={src}
+              className="absolute inset-0 transition-opacity duration-700 ease-in-out"
+              style={{ opacity: i === idx ? 1 : 0 }}
+              aria-hidden={i !== idx}
+            >
+              <Image
+                src={src}
+                alt="Rohan Ekam"
+                fill
+                sizes="100vw"
+                priority={i === 0}
+                className="object-cover"
+              />
+            </div>
+          ))}
+        </div>
+
+        {/* Bottom 50% - Card (horizontal scrollable) */}
+        <div className="h-1/2 bg-white overflow-x-auto overflow-y-auto">
+          <div className="flex items-center px-3 py-3">
+            <div className="min-w-full">
+              <div className="rounded-2xl bg-white shadow-2xl overflow-hidden border border-neutral-200">
+                {/* Top banner */}
+                <div className="bg-gradient-to-r from-blue-500 via-blue-400 to-sky-400 px-3 py-1.5 text-center">
+                  <p className="text-white text-xs font-semibold">
+                    Booking Open: Limited Time Only
+                  </p>
+                </div>
+
+                {/* Main content */}
+                <div className="px-2.5 py-2">
+                  {/* Project name */}
+                  <h1 className="text-xl font-bold text-center text-neutral-900 mb-0.5">
+                    Rohan Ekam
+                  </h1>
+
+                  {/* Location */}
+                  <p className="text-center text-[10px] text-neutral-700 mb-1.5">
+                    At Baner, Pune By Rohan Builders
+                  </p>
+
+                  {/* Google rating */}
+                  <div className="flex items-center justify-center gap-1 mb-2">
+                    <div className="flex items-center gap-0.5 bg-white px-1.5 py-0.5 rounded-lg shadow-sm border border-neutral-200">
+                      <span className="text-sm">G</span>
+                      <div className="flex gap-0.5">
+                        {[...Array(5)].map((_, i) => (
+                          <span key={i} className="text-amber-400 text-xs">
+                            {i < 4 ? '★' : '☆'}
+                          </span>
+                        ))}
+                      </div>
+                      <span className="text-xs font-bold text-neutral-900 ml-0.5">4.7</span>
+                      <span className="text-[10px] text-neutral-600 ml-0.5">Stars 64 Reviews</span>
+                    </div>
+                  </div>
+
+                  {/* Project details box */}
+                  <div className="bg-neutral-100 rounded-lg px-2 py-1.5 mb-2">
+                    <div className="flex items-center justify-between text-center">
+                      <div className="flex-1">
+                        <p className="text-[10px] text-neutral-600 mb-0.5">Land Parcel</p>
+                        <p className="text-xs font-bold text-neutral-900">2.70 Acres</p>
+                      </div>
+                      <div className="w-px h-8 bg-neutral-300"></div>
+                      <div className="flex-1">
+                        <p className="text-[10px] text-neutral-600 mb-0.5">Floors</p>
+                        <p className="text-xs font-bold text-neutral-900">G + 37 Floors</p>
+                      </div>
+                      <div className="w-px h-8 bg-neutral-300"></div>
+                      <div className="flex-1">
+                        <p className="text-[10px] text-neutral-600 mb-0.5">Possession</p>
+                        <p className="text-xs font-bold text-neutral-900">Dec 2028</p>
+                      </div>
+                    </div>
+                  </div>
+
+                  {/* Dashed border offers box */}
+                  <div className="rounded-lg border-2 border-dashed border-neutral-800 bg-gradient-to-br from-neutral-800 via-neutral-700 to-neutral-800 px-2 py-2 mb-2">
+                    <div className="flex items-center justify-between text-center gap-1">
+                      <p className="text-[10px] font-semibold text-white flex-1">
+                        Spot Booking Offers
+                      </p>
+                      <div className="w-px h-6 bg-white/30"></div>
+                      <p className="text-[10px] font-semibold text-white flex-1">
+                        Early Buy Discounts
+                      </p>
+                      <div className="w-px h-6 bg-white/30"></div>
+                      <p className="text-[10px] font-semibold text-white flex-1">
+                        Flexible Payment Plans
+                      </p>
+                    </div>
+                  </div>
+
+                  {/* Pricing info */}
+                  <div className="text-center mb-2">
+                    <p className="text-[10px] text-neutral-700 mb-0.5">
+                      Luxurious <span className="font-bold">2, 3 & 4 BHK</span> Starts At
+                    </p>
+                    <p className="text-lg font-bold text-neutral-900">
+                      ₹ 1.33 Cr <span className="text-xs font-normal text-neutral-600">Onwards</span>
+                    </p>
+                  </div>
+
+                  {/* Download Brochure button */}
+                  <div className="flex justify-center">
+                    <Link
+                      href="#contact"
+                      onClick={(e) => {
+                        try { e.preventDefault() } catch {}
+                        try { (window as any).anpLead?.open('Download Brochure') } catch {}
+                      }}
+                      className="bg-gradient-to-r from-blue-500 via-blue-400 to-sky-400 hover:from-blue-600 hover:via-blue-500 hover:to-sky-500 text-white font-semibold text-xs px-4 py-1.5 rounded-lg shadow-lg transition-all duration-300 hover:shadow-xl"
+                    >
+                      Download Brochure
+                    </Link>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+      </div>
+
+      {/* Desktop: Original layout with card over image */}
+      <div className="hidden md:block relative h-[82vh] min-h-[580px] w-full overflow-hidden">
         {/* Background slideshow */}
         <div className="absolute inset-0">
           {gallery.map((src, i) => (
@@ -56,105 +188,104 @@ export function Hero() {
           ))}
         </div>
 
-        {/* Blending overlays for legibility and balance */}
-        <div className="absolute inset-0 pointer-events-none">
-          {/* Soft top vignette keeps image visible while lifting text */}
-          <div className="absolute inset-0 bg-gradient-to-t from-white/70 via-blue-50/50 to-transparent" />
-          {/* Gentle base lift so chips/CTA sit clearly on bright areas */}
-          <div className="absolute inset-x-0 bottom-0 h-44 bg-gradient-to-t from-white/80 via-blue-50/60 to-transparent" />
-        </div>
-
-        {/* Foreground: centered, refined glass so background remains prominent */}
+        {/* Foreground: left-aligned card with all project details */}
         <div className="absolute inset-x-0 top-1/2 -translate-y-1/2 px-4 md:px-6">
           <div className="mx-auto max-w-7xl">
-            <div className="mx-auto max-w-xl md:max-w-3xl">
-              <div className="rounded-2xl border border-blue-100/60 bg-gradient-to-br from-white/20 via-blue-50/20 to-white/20 px-5 py-6 md:px-8 md:py-9 shadow-xl shadow-blue-100/40">
-                <h4 className="mt-3 text-center font-normal text-3xl/tight sm:text-4xl/tight md:text-5xl/tight">
-                  <span className={`${ebGaramond.className} block text-black`}>Excellence Meets Comfort !</span>
-                </h4>
-                <p className={`text-center text-sm sm:text-base md:text-lg tracking-[0.35em] text-black ${ebGaramond.className}`}>ROHAN EKAM</p>
-                {/* CTAs side-by-side, centered (standardized button style) */}
-                <div className="mt-6 flex flex-row flex-wrap items-center justify-center gap-3">
-                  <CTAButton asChild>
+            <div className="max-w-[280px] md:max-w-sm">
+              <div className="rounded-3xl bg-white shadow-2xl overflow-hidden">
+                {/* Top banner */}
+                <div className="bg-gradient-to-r from-blue-500 via-blue-400 to-sky-400 px-4 py-2 text-center">
+                  <p className="text-white text-sm md:text-base font-semibold">
+                    Booking Open: Limited Time Only
+                  </p>
+                </div>
+
+                {/* Main content */}
+                <div className="px-3 py-2 md:px-4 md:py-3">
+                  {/* Project name */}
+                  <h1 className="text-2xl md:text-3xl font-bold text-center text-neutral-900 mb-1">
+                    Rohan Ekam
+                  </h1>
+
+                  {/* Location */}
+                  <p className="text-center text-xs md:text-sm text-neutral-700 mb-2">
+                    At Baner, Pune By Rohan Builders
+                  </p>
+
+                  {/* Google rating */}
+                  <div className="flex items-center justify-center gap-1 mb-3">
+                    <div className="flex items-center gap-0.5 bg-white px-2 py-1 rounded-lg shadow-sm border border-neutral-200">
+                      <span className="text-base">G</span>
+                      <div className="flex gap-0.5">
+                        {[...Array(5)].map((_, i) => (
+                          <span key={i} className="text-amber-400 text-sm">
+                            {i < 4 ? '★' : '☆'}
+                          </span>
+                        ))}
+                      </div>
+                      <span className="text-sm font-bold text-neutral-900 ml-0.5">4.7</span>
+                      <span className="text-xs text-neutral-600 ml-0.5">Stars 64 Reviews</span>
+                    </div>
+                  </div>
+
+                  {/* Project details box */}
+                  <div className="bg-neutral-100 rounded-lg px-3 py-2 mb-3">
+                    <div className="grid grid-cols-2 gap-2">
+                      <div>
+                        <p className="text-xs text-neutral-600 mb-0.5">Land Parcel</p>
+                        <p className="text-sm font-bold text-neutral-900">2.70 Acres</p>
+                      </div>
+                      <div>
+                        <p className="text-xs text-neutral-600 mb-0.5">Floors</p>
+                        <p className="text-sm font-bold text-neutral-900">G + 37 Floors</p>
+                      </div>
+                      <div className="col-span-2">
+                        <p className="text-xs text-neutral-600 mb-0.5">Possession</p>
+                        <p className="text-sm font-bold text-neutral-900">Dec 2028</p>
+                      </div>
+                    </div>
+                  </div>
+
+                  {/* Dashed border offers box */}
+                  <div className="rounded-lg border-2 border-dashed border-neutral-800 bg-gradient-to-br from-neutral-800 via-neutral-700 to-neutral-800 px-3 py-3 mb-3">
+                    <div className="space-y-1 text-center">
+                      <p className="text-xs md:text-sm font-semibold text-white">
+                        Spot Booking Offers
+                      </p>
+                      <p className="text-xs md:text-sm font-semibold text-white">
+                        Early Buy Discounts
+                      </p>
+                      <p className="text-xs md:text-sm font-semibold text-white">
+                        Flexible Payment Plans
+                      </p>
+                    </div>
+                  </div>
+
+                  {/* Pricing info */}
+                  <div className="text-center mb-3">
+                    <p className="text-xs md:text-sm text-neutral-700 mb-1">
+                      Luxurious <span className="font-bold">2, 3 & 4 BHK</span> Starts At
+                    </p>
+                    <p className="text-2xl md:text-3xl font-bold text-neutral-900">
+                      ₹ 1.33 Cr <span className="text-base md:text-lg font-normal text-neutral-600">Onwards</span>
+                    </p>
+                  </div>
+
+                  {/* Download Brochure button */}
+                  <div className="flex justify-center">
                     <Link
                       href="#contact"
                       onClick={(e) => {
                         try { e.preventDefault() } catch {}
-                        try { (window as any).anpLead?.open('Private Tour') } catch {}
+                        try { (window as any).anpLead?.open('Download Brochure') } catch {}
                       }}
+                      className="bg-gradient-to-r from-blue-500 via-blue-400 to-sky-400 hover:from-blue-600 hover:via-blue-500 hover:to-sky-500 text-white font-semibold text-sm px-6 py-2 rounded-lg shadow-lg transition-all duration-300 hover:shadow-xl"
                     >
-                      <Calendar className="h-4 w-4 mr-2 text-sky-400" />
-                      <span className="bg-gradient-to-r from-blue-400 via-sky-400 to-blue-300 bg-clip-text text-transparent font-semibold">
-                        Private Tour
-                      </span>
+                      Download Brochure
                     </Link>
-                  </CTAButton>
-                  <CTAButton asChild>
-                    <Link
-                      href="#gallery"
-                      onClick={(e) => {
-                        try { e.preventDefault() } catch {}
-                        try { (window as any).anpLead?.open('Gallery') } catch {}
-                      }}
-                    >
-                      <ImageIcon className="h-4 w-4 mr-2 text-sky-400" />
-                      <span className="bg-gradient-to-r from-blue-400 via-sky-400 to-blue-300 bg-clip-text text-transparent font-semibold">
-                        View Gallery
-                      </span>
-                    </Link>
-                  </CTAButton>
-                </div>
-
-                {/* Status badge */}
-                <div className="mt-5 text-center">
-                  <span className="inline-flex items-center rounded-full bg-gradient-to-r from-blue-50 to-sky-50 px-3 py-1 text-xs font-medium text-blue-600 ring-1 ring-blue-100 shadow-sm">
-                    Bookings Open
-                  </span>
-                </div>
-              </div>
-            </div>
-          </div>
-        </div>
-
-        {/* Feature row: mobile chips + desktop slim bar */}
-        <div className="absolute inset-x-0 bottom-5 md:bottom-8 px-4 md:px-6">
-          <div className="mx-auto max-w-7xl">
-            {/* Mobile chips */}
-            <div
-              className="md:hidden overflow-x-auto [-ms-overflow-style:none] [scrollbar-width:none]"
-              aria-label="Key features"
-            >
-              <div className="flex gap-3 snap-x snap-mandatory pr-1">
-                {features.map(({ label, icon: Icon }) => (
-                  <div
-                    key={label}
-                    className="snap-start min-w-[200px] rounded-xl border border-green-200 bg-gradient-to-br from-green-50 to-emerald-100/50 backdrop-blur-md px-3 py-2 shadow-md"
-                  >
-                    <div className="flex items-center gap-3">
-                      <div className="h-8 w-8 rounded-full bg-gradient-to-br from-green-100 to-emerald-100 ring-1 ring-green-200 flex items-center justify-center shrink-0">
-                        <Icon className="h-4 w-4 text-green-600" />
-                      </div>
-                      <p className="text-xs font-medium text-green-700">{label}</p>
-                    </div>
                   </div>
-                ))}
+                </div>
               </div>
-            </div>
-
-            {/* Desktop slim bar */}
-            <div className="hidden md:block rounded-full border border-green-200 bg-gradient-to-r from-green-50 via-emerald-50/30 to-green-50 backdrop-blur-sm shadow-lg">
-              <ul className="grid grid-cols-4">
-                {features.map(({ label, icon: Icon }, i) => (
-                  <li key={i} className="px-6 py-3">
-                    <div className="flex items-center justify-center gap-3">
-                      <div className="h-8 w-8 rounded-full bg-gradient-to-br from-green-100 to-emerald-100 ring-1 ring-green-200 flex items-center justify-center shrink-0">
-                        <Icon className="h-4 w-4 text-green-600" />
-                      </div>
-                      <span className="text-xs font-medium text-green-700 text-center">{label}</span>
-                    </div>
-                  </li>
-                ))}
-              </ul>
             </div>
           </div>
         </div>

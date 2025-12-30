@@ -196,7 +196,7 @@ export default function ChatWidget() {
         aria-label="Open live chat"
         className={cn(
           "fixed z-50 bottom-20 right-4 md:right-6 inline-flex h-12 w-12 items-center justify-center rounded-full",
-          "bg-gradient-to-tr from-[#8fd3ff] to-[#67b8ff] text-black shadow-lg shadow-black/20 ring-2 ring-white/10",
+          "bg-gradient-to-tr from-blue-500 via-blue-400 to-sky-400 text-white shadow-lg shadow-blue-500/30 ring-2 ring-blue-200",
           "hover:brightness-110 transition"
         )}
       >
@@ -212,12 +212,12 @@ export default function ChatWidget() {
 
       {/* Compact modal/panel */}
       {open && (
-        <div className="fixed z-50 bottom-36 right-4 md:right-6 w-[88vw] max-w-[380px] rounded-2xl overflow-hidden border border-white/10 bg-gradient-to-br from-black via-[#0b0b0b] to-black text-white shadow-[0_25px_60px_-12px_rgba(0,0,0,0.6)]">
-          <div className="flex items-center justify-between px-3 py-2.5 border-b border-white/10 bg-gradient-to-r from-white/0 via-white/5 to-white/0">
+        <div className="fixed z-50 bottom-36 right-4 md:right-6 w-[88vw] max-w-[380px] rounded-2xl overflow-hidden border border-neutral-200 bg-white text-neutral-900 shadow-[0_25px_60px_-12px_rgba(0,0,0,0.3)]">
+          <div className="flex items-center justify-between px-3 py-2.5 border-b border-neutral-200 bg-gradient-to-r from-blue-50 via-sky-50 to-blue-50">
             <div className="flex items-center gap-2">
               {/* single agent avatar */}
               <div className="relative">
-                <div className="h-7 w-7 rounded-full ring-2 ring-[#cfe9ff]/40 overflow-hidden bg-white/10 flex items-center justify-center text-[10px] text-neutral-100">
+                <div className="h-7 w-7 rounded-full ring-2 ring-blue-300 overflow-hidden bg-blue-100 flex items-center justify-center text-[10px] text-blue-700">
                   {!currentImgErr ? (
                     // eslint-disable-next-line @next/next/no-img-element
                     <img src={currentAvatar} alt={currentName} className="h-full w-full object-cover" onError={() => setCurrentImgErr(true)} />
@@ -225,20 +225,20 @@ export default function ChatWidget() {
                     <span>{currentName.charAt(0)}</span>
                   )}
                 </div>
-                <span className="absolute -right-1 -bottom-1 inline-flex h-2.5 w-2.5 rounded-full bg-emerald-500 ring-2 ring-white/30" />
+                <span className="absolute -right-1 -bottom-1 inline-flex h-2.5 w-2.5 rounded-full bg-emerald-500 ring-2 ring-white" />
               </div>
               <div className="leading-tight">
-                <div className="text-[12px] font-semibold text-white">{displayName}</div>
-                <div className="text-[11px] text-emerald-400">Online now</div>
+                <div className="text-[12px] font-semibold text-neutral-900">{displayName}</div>
+                <div className="text-[11px] text-emerald-600">Online now</div>
               </div>
             </div>
             <button
               type="button"
               onClick={() => setOpen(false)}
-              className="inline-flex h-8 w-8 items-center justify-center rounded-md hover:bg-white/10"
+              className="inline-flex h-8 w-8 items-center justify-center rounded-md hover:bg-neutral-100"
               aria-label="Close"
             >
-              <X className="h-4 w-4 text-neutral-300" />
+              <X className="h-4 w-4 text-neutral-600" />
             </button>
           </div>
 
@@ -246,7 +246,7 @@ export default function ChatWidget() {
             <div className="p-3">
               {/* agent bubble */}
               <div className="flex items-start gap-2 mb-3">
-                <div className="h-6 w-6 rounded-full overflow-hidden bg-white/10 ring-1 ring-white/20 flex items-center justify-center text-[10px] text-neutral-100">
+                <div className="h-6 w-6 rounded-full overflow-hidden bg-blue-100 ring-1 ring-blue-300 flex items-center justify-center text-[10px] text-blue-700">
                   {!currentImgErr ? (
                     // eslint-disable-next-line @next/next/no-img-element
                     <img src={currentAvatar} alt={currentName} className="h-full w-full object-cover" />
@@ -254,13 +254,13 @@ export default function ChatWidget() {
                     <span>{currentName.charAt(0)}</span>
                   )}
                 </div>
-                <div className="max-w-[85%] rounded-2xl rounded-tl-sm bg-white/10 border border-white/10 px-3 py-2.5 text-[13px] text-white shadow-sm">
+                <div className="max-w-[85%] rounded-2xl rounded-tl-sm bg-neutral-100 border border-neutral-200 px-3 py-2.5 text-[13px] text-neutral-900 shadow-sm">
                   Hi! This is {displayName} from Rohan Ekam. What would you like to explore?
-                  <div className="mt-1 flex items-center gap-1 text-[10px] text-[#cfe9ff]">
+                  <div className="mt-1 flex items-center gap-1 text-[10px] text-blue-600">
                     <span className="inline-flex gap-0.5">
-                      <span className="inline-block h-1 w-1 rounded-full bg-white/60 animate-bounce [animation-delay:-200ms]"></span>
-                      <span className="inline-block h-1 w-1 rounded-full bg-white/60 animate-bounce"></span>
-                      <span className="inline-block h-1 w-1 rounded-full bg-white/60 animate-bounce [animation-delay:200ms]"></span>
+                      <span className="inline-block h-1 w-1 rounded-full bg-blue-400 animate-bounce [animation-delay:-200ms]"></span>
+                      <span className="inline-block h-1 w-1 rounded-full bg-blue-400 animate-bounce"></span>
+                      <span className="inline-block h-1 w-1 rounded-full bg-blue-400 animate-bounce [animation-delay:200ms]"></span>
                     </span>
                     Typically replies in 2 mins
                   </div>
@@ -278,33 +278,33 @@ export default function ChatWidget() {
                       className={cn(
                         "flex items-center justify-between rounded-lg px-3 h-10 text-sm",
                         isCall
-                          ? "bg-gradient-to-r from-[#8fd3ff] to-[#67b8ff] hover:from-[#9ad8ff] hover:to-[#74bfff] text-black border border-white/10"
-                          : "border border-white/10 bg-white/5 text-white hover:bg-white/10"
+                          ? "bg-gradient-to-r from-blue-500 via-blue-400 to-sky-400 hover:from-blue-600 hover:via-blue-500 hover:to-sky-500 text-white border border-blue-200"
+                          : "border border-neutral-200 bg-neutral-50 text-neutral-900 hover:bg-neutral-100"
                       )}
                     >
                       <span className="flex items-center gap-2">
                         {opt.icon && (
-                          <opt.icon className={cn("h-4 w-4", isCall ? "text-black" : "text-[#cfe9ff]")} />
+                          <opt.icon className={cn("h-4 w-4", isCall ? "text-white" : "text-blue-600")} />
                         )}
                         {opt.label}
                       </span>
-                      <ChevronRight className={cn("h-4 w-4", isCall ? "text-white/80" : "text-neutral-300")} />
+                      <ChevronRight className={cn("h-4 w-4", isCall ? "text-white" : "text-neutral-600")} />
                     </button>
                   )
                 })}
               </div>
-              <div className="mt-3 text-[12px] text-[#cfe9ff]">
+              <div className="mt-3 text-[12px] text-blue-600">
                 Select an option to continue
               </div>
             </div>
           ) : (
             <form onSubmit={handleSubmit} className="p-3">
-              <div className="text-[12px] text-[#cfe9ff] mb-2">
+              <div className="text-[12px] text-blue-700 mb-2">
                 {quickOptions.find((o) => o.key === selected)?.label}
               </div>
               <div className="space-y-2">
                 <div>
-                  <label className="block text-[11px] text-neutral-300 mb-1">Full Name</label>
+                  <label className="block text-[11px] text-neutral-700 mb-1">Full Name</label>
                   <input
                     value={name}
                     onChange={(e) => {
@@ -315,14 +315,14 @@ export default function ChatWidget() {
                     }}
                     required
                     placeholder="Enter your name"
-                    className="w-full rounded-lg border border-white/10 bg-white/5 px-3 py-2.5 text-sm text-white placeholder:text-neutral-400 outline-none focus:ring-2 focus:ring-[#cfe9ff]/30 focus:border-[#cfe9ff]/40"
+                    className="w-full rounded-lg border border-neutral-300 bg-white px-3 py-2.5 text-sm text-neutral-900 placeholder:text-neutral-400 outline-none focus:ring-2 focus:ring-blue-500/30 focus:border-blue-500"
                   />
                   {nameWarn && (
                     <div className="mt-1 text-[11px] text-red-400">{nameWarn}</div>
                   )}
                 </div>
                 <div>
-                  <label className="block text-[11px] text-neutral-300 mb-1">Phone</label>
+                  <label className="block text-[11px] text-neutral-700 mb-1">Phone</label>
                   <input
                     value={phone}
                     onChange={(e) => {
@@ -335,14 +335,14 @@ export default function ChatWidget() {
                     placeholder="Enter your phone"
                     inputMode="numeric"
                     maxLength={10}
-                    className="w-full rounded-lg border border-white/10 bg-white/5 px-3 py-2.5 text-sm text-white placeholder:text-neutral-400 outline-none focus:ring-2 focus:ring-[#cfe9ff]/30 focus:border-[#cfe9ff]/40"
+                    className="w-full rounded-lg border border-neutral-300 bg-white px-3 py-2.5 text-sm text-neutral-900 placeholder:text-neutral-400 outline-none focus:ring-2 focus:ring-blue-500/30 focus:border-blue-500"
                   />
                   {phoneWarn && (
                     <div className="mt-1 text-[11px] text-red-400">{phoneWarn}</div>
                   )}
                 </div>
                 {/* Removed Interest selection per requirement */}
-                <div className="rounded-lg bg-white/5 border border-white/10 px-3 py-2.5 text-[11px] text-[#cfe9ff]">
+                <div className="rounded-lg bg-blue-50 border border-blue-200 px-3 py-2.5 text-[11px] text-blue-700">
                   Crafted for discerning buyers. Residences start in the premium segment with limited inventory.
                 </div>
                 <div className="grid grid-cols-1 gap-2 pt-1">
@@ -351,8 +351,8 @@ export default function ChatWidget() {
                     disabled={!canSubmit || submitting}
                     aria-busy={submitting}
                     className={cn(
-                      "rounded-lg px-3 py-2.5 text-sm text-black bg-gradient-to-r from-[#8fd3ff] to-[#67b8ff] hover:from-[#9ad8ff] hover:to-[#74bfff] inline-flex items-center justify-center",
-                      (!canSubmit || submitting) && "from-neutral-600 to-neutral-600 cursor-not-allowed opacity-60"
+                      "rounded-lg px-3 py-2.5 text-sm text-white bg-gradient-to-r from-blue-500 via-blue-400 to-sky-400 hover:from-blue-600 hover:via-blue-500 hover:to-sky-500 inline-flex items-center justify-center",
+                      (!canSubmit || submitting) && "from-neutral-400 to-neutral-400 cursor-not-allowed opacity-60"
                     )}
                   >
                     {submitting ? (
