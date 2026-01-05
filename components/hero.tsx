@@ -78,7 +78,7 @@ export function Hero() {
 
                   {/* Location */}
                   <p className="text-center text-[10px] text-neutral-700 mb-1.5">
-                    At Baner, Pune By Rohan Builders
+                    At Balewadi, Pune By Rohan Builders
                   </p>
 
                   {/* Google rating */}
@@ -102,17 +102,17 @@ export function Hero() {
                     <div className="flex items-center justify-between text-center">
                       <div className="flex-1">
                         <p className="text-[10px] text-neutral-600 mb-0.5">Land Parcel</p>
-                        <p className="text-xs font-bold text-neutral-900">2.70 Acres</p>
+                        <p className="text-xs font-bold text-neutral-900">12.9 Acres</p>
                       </div>
                       <div className="w-px h-8 bg-neutral-300"></div>
                       <div className="flex-1">
-                        <p className="text-[10px] text-neutral-600 mb-0.5">Floors</p>
-                        <p className="text-xs font-bold text-neutral-900">G + 37 Floors</p>
+                        <p className="text-[10px] text-neutral-600 mb-0.5">Elevation</p>
+                        <p className="text-xs font-bold text-neutral-900">B+G+28 Floors</p>
                       </div>
                       <div className="w-px h-8 bg-neutral-300"></div>
                       <div className="flex-1">
                         <p className="text-[10px] text-neutral-600 mb-0.5">Possession</p>
-                        <p className="text-xs font-bold text-neutral-900">Dec 2028</p>
+                        <p className="text-xs font-bold text-neutral-900">2027-2028</p>
                       </div>
                     </div>
                   </div>
@@ -209,7 +209,7 @@ export function Hero() {
 
                   {/* Location */}
                   <p className="text-center text-xs md:text-sm text-neutral-700 mb-2">
-                    At Baner, Pune By Rohan Builders
+                    At Balewadi, Pune By Rohan Builders
                   </p>
 
                   {/* Google rating */}
@@ -233,15 +233,15 @@ export function Hero() {
                     <div className="grid grid-cols-2 gap-2">
                       <div>
                         <p className="text-xs text-neutral-600 mb-0.5">Land Parcel</p>
-                        <p className="text-sm font-bold text-neutral-900">2.70 Acres</p>
+                        <p className="text-sm font-bold text-neutral-900">12.9 Acres</p>
                       </div>
                       <div>
-                        <p className="text-xs text-neutral-600 mb-0.5">Floors</p>
-                        <p className="text-sm font-bold text-neutral-900">G + 37 Floors</p>
+                        <p className="text-xs text-neutral-600 mb-0.5">Elevation</p>
+                        <p className="text-sm font-bold text-neutral-900">B+G+28 Floors</p>
                       </div>
                       <div className="col-span-2">
                         <p className="text-xs text-neutral-600 mb-0.5">Possession</p>
-                        <p className="text-sm font-bold text-neutral-900">Dec 2028</p>
+                        <p className="text-sm font-bold text-neutral-900">2027-2028</p>
                       </div>
                     </div>
                   </div>

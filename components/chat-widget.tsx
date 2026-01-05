@@ -159,12 +159,12 @@ export default function ChatWidget() {
         initial = window.setTimeout(() => {
           const lead = localStorage.getItem("lead_open") === "1"
           if (!lead) setOpen(true)
-        }, 5000)
+        }, 2500)
         interval = window.setInterval(() => {
           const done = localStorage.getItem("chat_submitted") === "1"
           const lead = localStorage.getItem("lead_open") === "1"
           if (!done && !lead) setOpen((v) => (v ? v : true))
-        }, 8000)
+        }, 4000)
       }
     } catch {}
     return () => {

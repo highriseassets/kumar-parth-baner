@@ -98,7 +98,7 @@ export default function LeadPopup() {
       if (!submitted) {
         initial = window.setTimeout(() => {
           setOpen(true)
-        }, 5000)
+        }, 2000)
         interval = window.setInterval(() => {
           const done = localStorage.getItem("lead_submitted") === "1"
           if (!done) setOpen((v) => (v ? v : true))

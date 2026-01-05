@@ -25,6 +25,14 @@ const units: UnitOption[] = [
     downloadHref: "https://www.w3.org/WAI/ER/tests/xhtml/testfiles/resources/pdf/dummy.pdf?plan=2bhk-type2",
   },
   {
+    title: "3 BHK",
+    carpetArea: "1062 sqft",
+    price: "₹ 1.66 Cr* Onwards",
+    src: "/layout/layout.png",
+    alt: "3 BHK plan",
+    downloadHref: "https://www.w3.org/WAI/ER/tests/xhtml/testfiles/resources/pdf/dummy.pdf?plan=3bhk",
+  },
+  {
     title: "3 BHK Type 1",
     carpetArea: "1306 sqft",
     price: "₹ 1.95 Cr* Onwards",
