@@ -4,9 +4,14 @@ import { GeistMono } from 'geist/font/mono'
 import './globals.css'
 
 export const metadata: Metadata = {
-  title: 'Kumar Parth Balewadi',
+  title: 'Kumar Parth Towers Baner | Luxury Residences in Pune',
   icons: {
-    icon: '/ekamlogo.png',
+    icon: [
+      { url: '/kumarparthlogo.png' },
+      { url: '/kumarparthlogo.png', sizes: '32x32', type: 'image/png' },
+      { url: '/kumarparthlogo.png', sizes: '16x16', type: 'image/png' },
+    ],
+    apple: '/kumarparthlogo.png',
   },
 }
 

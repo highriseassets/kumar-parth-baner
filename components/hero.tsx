@@ -10,13 +10,13 @@ const ebGaramond = EB_Garamond({ subsets: ['latin'] })
 
 export function Hero() {
   const gallery = [
-    "/gallery/Copy of Cam022.jpg",
-    "/gallery/Copy of Cam023.jpg",
-    "/gallery/Copy of Family Zone_25m Lap Pool.jpg",
-    "/gallery/Copy of Family Zone_Cam007.jpg",
-    "/gallery/Copy of cam_013.jpg",
-    "/gallery/Copy of cam_018.jpg",
-    "/gallery/Copy of cam_02.jpg",
+    "/gallery/1.jpeg",
+    "/gallery/2.jpeg",
+    "/gallery/3.jpeg",
+    "/gallery/4.jpeg",
+    "/gallery/5.jpeg",
+    "/gallery/6.jpeg",
+    "/gallery/7.jpeg",
   ]
   const [idx, setIdx] = useState(0)
   useEffect(() => {
@@ -26,10 +26,10 @@ export function Hero() {
     return () => window.clearInterval(id)
   }, [gallery.length])
   const features = [
-    { label: "Premium 3,4 & 5 BHK", icon: Home },
-    { label: "Starting At ₹2.70 Cr*", icon: Banknote },
-    { label: "Pancard Club Road", icon: MapPin },
-    { label: "Get Early Bird Discount Upto 20 L*", icon: Percent },
+    { label: "Premium 2, 3, 4 BHK & Duplex", icon: Home },
+    { label: "Starting At ₹1.05 Cr*", icon: Banknote },
+    { label: "Baner, Mohan Nagar", icon: MapPin },
+    { label: "Possession Starting Dec 2026", icon: Calendar },
   ]
 
   return (
@@ -73,12 +73,12 @@ export function Hero() {
                 <div className="px-2.5 py-2">
                   {/* Project name */}
                   <h1 className="text-xl font-bold text-center text-neutral-900 mb-0.5">
-                    Kumar Parth
+                    Kumar Parth Towers
                   </h1>
 
                   {/* Location */}
                   <p className="text-center text-[10px] text-neutral-700 mb-1.5">
-                    At Balewadi, Pune By Rohan Builders
+                    At Baner, Pune By Kumar World
                   </p>
 
                   {/* Google rating */}
@@ -101,18 +101,22 @@ export function Hero() {
                   <div className="bg-neutral-100 rounded-lg px-2 py-1.5 mb-2">
                     <div className="flex items-center justify-between text-center">
                       <div className="flex-1">
-                        <p className="text-[10px] text-neutral-600 mb-0.5">Land Parcel</p>
-                        <p className="text-xs font-bold text-neutral-900">12.9 Acres</p>
+                        <p className="text-[10px] text-neutral-600 mb-0.5">Towers</p>
+                        <p className="text-xs font-bold text-neutral-900">C1, C2 ,C3 </p>
                       </div>
                       <div className="w-px h-8 bg-neutral-300"></div>
                       <div className="flex-1">
-                        <p className="text-[10px] text-neutral-600 mb-0.5">Elevation</p>
-                        <p className="text-xs font-bold text-neutral-900">B+G+28 Floors</p>
+                        <p className="text-[10px] text-neutral-600 mb-0.5">Configurations</p>
+                        <p className="text-xs font-bold text-neutral-900">2,3 & 4 BHK</p>
                       </div>
                       <div className="w-px h-8 bg-neutral-300"></div>
                       <div className="flex-1">
                         <p className="text-[10px] text-neutral-600 mb-0.5">Possession</p>
-                        <p className="text-xs font-bold text-neutral-900">2027-2028</p>
+                        <p className="text-[9px] font-bold text-neutral-900 leading-tight">
+                          C1 DEC 2027<br />
+                          C2 MAR 2028<br />
+                          C3 MAY 2030
+                        </p>
                       </div>
                     </div>
                   </div>
@@ -137,10 +141,10 @@ export function Hero() {
                   {/* Pricing info */}
                   <div className="text-center mb-2">
                     <p className="text-[10px] text-neutral-700 mb-0.5">
-                      Luxurious <span className="font-bold">2, 3 & 4 BHK</span> Starts At
+                      Luxurious <span className="font-bold">2, 3, 4 BHK & Duplex</span> Starts At
                     </p>
                     <p className="text-lg font-bold text-neutral-900">
-                      ₹ 1.33 Cr <span className="text-xs font-normal text-neutral-600">Onwards</span>
+                      ₹ 1.05 Cr <span className="text-xs font-normal text-neutral-600">Onwards</span>
                     </p>
                   </div>
 
@@ -204,12 +208,12 @@ export function Hero() {
                 <div className="px-3 py-2 md:px-4 md:py-3">
                   {/* Project name */}
                   <h1 className="text-2xl md:text-3xl font-bold text-center text-neutral-900 mb-1">
-                    Kumar Parth
+                    Kumar Parth Towers
                   </h1>
 
                   {/* Location */}
                   <p className="text-center text-xs md:text-sm text-neutral-700 mb-2">
-                    At Balewadi, Pune By Rohan Builders
+                    At Baner, Pune By Kumar World
                   </p>
 
                   {/* Google rating */}
@@ -232,16 +236,20 @@ export function Hero() {
                   <div className="bg-neutral-100 rounded-lg px-3 py-2 mb-3">
                     <div className="grid grid-cols-2 gap-2">
                       <div>
-                        <p className="text-xs text-neutral-600 mb-0.5">Land Parcel</p>
-                        <p className="text-sm font-bold text-neutral-900">12.9 Acres</p>
+                        <p className="text-xs text-neutral-600 mb-0.5">Towers</p>
+                        <p className="text-sm font-bold text-neutral-900">C1, C2, C3</p>
                       </div>
                       <div>
-                        <p className="text-xs text-neutral-600 mb-0.5">Elevation</p>
-                        <p className="text-sm font-bold text-neutral-900">B+G+28 Floors</p>
+                        <p className="text-xs text-neutral-600 mb-0.5">Configurations</p>
+                        <p className="text-sm font-bold text-neutral-900">2,3 & 4 BHK</p>
                       </div>
                       <div className="col-span-2">
                         <p className="text-xs text-neutral-600 mb-0.5">Possession</p>
-                        <p className="text-sm font-bold text-neutral-900">2027-2028</p>
+                        <p className="text-xs font-bold text-neutral-900 leading-tight">
+                          C1 DEC 2027<br />
+                          C2 MAR 2028<br />
+                          C3 MAY 2030
+                        </p>
                       </div>
                     </div>
                   </div>
@@ -264,10 +272,10 @@ export function Hero() {
                   {/* Pricing info */}
                   <div className="text-center mb-3">
                     <p className="text-xs md:text-sm text-neutral-700 mb-1">
-                      Luxurious <span className="font-bold">2, 3 & 4 BHK</span> Starts At
+                      Luxurious <span className="font-bold">2, 3, 4 BHK & Duplex</span> Starts At
                     </p>
                     <p className="text-2xl md:text-3xl font-bold text-neutral-900">
-                      ₹ 1.33 Cr <span className="text-base md:text-lg font-normal text-neutral-600">Onwards</span>
+                      ₹ 1.05 Cr <span className="text-base md:text-lg font-normal text-neutral-600">Onwards</span>
                     </p>
                   </div>
 

@@ -17,60 +17,44 @@ type UnitOption = {
 
 const units: UnitOption[] = [
   {
-    title: "2 BHK Type 2",
-    carpetArea: "890 sqft",
-    price: "₹ 1.33 Cr* Onwards",
+    title: "2 BHK",
+    carpetArea: "774 sqft",
+    price: "₹ 1.05 - 1.12 Cr*",
     src: "/layout/layout.png",
-    alt: "2 BHK Type 2 plan",
-    downloadHref: "https://www.w3.org/WAI/ER/tests/xhtml/testfiles/resources/pdf/dummy.pdf?plan=2bhk-type2",
+    alt: "2 BHK plan",
+    downloadHref: "https://www.w3.org/WAI/ER/tests/xhtml/testfiles/resources/pdf/dummy.pdf?plan=2bhk",
   },
   {
     title: "3 BHK",
-    carpetArea: "1062 sqft",
-    price: "₹ 1.66 Cr* Onwards",
+    carpetArea: "1090 sqft",
+    price: "₹ 1.60 Cr*",
     src: "/layout/layout.png",
     alt: "3 BHK plan",
     downloadHref: "https://www.w3.org/WAI/ER/tests/xhtml/testfiles/resources/pdf/dummy.pdf?plan=3bhk",
   },
   {
-    title: "3 BHK Type 1",
-    carpetArea: "1306 sqft",
-    price: "₹ 1.95 Cr* Onwards",
-    src: "/layout/layout.png",
-    alt: "3 BHK Type 1 plan",
-    downloadHref: "https://www.w3.org/WAI/ER/tests/xhtml/testfiles/resources/pdf/dummy.pdf?plan=3bhk-type1",
-  },
-  {
     title: "3 BHK Type 2",
-    carpetArea: "1386 sqft",
-    price: "₹ 2.07 Cr* Onwards",
+    carpetArea: "1177 sqft",
+    price: "₹ 1.67 Cr*",
     src: "/layout/layout.png",
     alt: "3 BHK Type 2 plan",
     downloadHref: "https://www.w3.org/WAI/ER/tests/xhtml/testfiles/resources/pdf/dummy.pdf?plan=3bhk-type2",
   },
   {
-    title: "3 BHK Type 3",
-    carpetArea: "1391 sqft",
-    price: "₹ 2.12 Cr* Onwards",
+    title: "4 BHK",
+    carpetArea: "1700 sqft",
+    price: "₹ 2.60 - 2.70 Cr*",
     src: "/layout/layout.png",
-    alt: "3 BHK Type 3 plan",
-    downloadHref: "https://www.w3.org/WAI/ER/tests/xhtml/testfiles/resources/pdf/dummy.pdf?plan=3bhk-type3",
+    alt: "4 BHK plan",
+    downloadHref: "https://www.w3.org/WAI/ER/tests/xhtml/testfiles/resources/pdf/dummy.pdf?plan=4bhk",
   },
   {
-    title: "4 BHK Type 1",
-    carpetArea: "1843 sqft",
-    price: "₹ 2.74 Cr* Onwards",
+    title: "2+2 Duplex",
+    carpetArea: "1548 sqft",
+    price: "₹ 2.28 Cr*",
     src: "/layout/layout.png",
-    alt: "4 BHK Type 1 plan",
-    downloadHref: "https://www.w3.org/WAI/ER/tests/xhtml/testfiles/resources/pdf/dummy.pdf?plan=4bhk-type1",
-  },
-  {
-    title: "4 BHK Type 2",
-    carpetArea: "2158 sqft",
-    price: "₹ 3.28 Cr* Onwards",
-    src: "/layout/layout.png",
-    alt: "4 BHK Type 2 plan",
-    downloadHref: "https://www.w3.org/WAI/ER/tests/xhtml/testfiles/resources/pdf/dummy.pdf?plan=4bhk-type2",
+    alt: "2+2 Duplex plan",
+    downloadHref: "https://www.w3.org/WAI/ER/tests/xhtml/testfiles/resources/pdf/dummy.pdf?plan=duplex",
   },
 ]
 
@@ -133,7 +117,7 @@ export function Price() {
         <SectionHeading
           eyebrow="Pricing Overview"
           title="Configurations &  Pricing"
-          subtitle="STARTING FROM ₹1.33CR* ONWARDS - Choose from our 2, 3 and 4 BHK residences. Download detailed plans for each option."
+          subtitle="STARTING FROM ₹1.05CR* ONWARDS - Choose from our 2, 3, 4 BHK & 2+2 Duplex residences. Download detailed plans for each option."
           titleGradient
         />
 

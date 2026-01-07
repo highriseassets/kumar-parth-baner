@@ -21,8 +21,10 @@ export function Footer() {
           <div className="md:col-span-3 order-2 md:order-1 text-center md:text-left">
             <h3 className="text-sm font-semibold text-orange-600">RERA Information</h3>
             <div className="mt-2 space-y-1 text-sm text-neutral-700">
-              <p>Kumar Parth</p>
-              <p>RERA Number : P52100052298</p>
+              <p>Kumar Parth Towers</p>
+              <p>C1 - P52100047987 (Dec 2027)</p>
+              <p>C2 - P52100052945 (Mar 2028)</p>
+              <p>C3 - PR1260002500333 (May 2030)</p>
               <p>Nvin properties - A52400045912</p>
             </div>
             <p className="mt-4 text-xs leading-relaxed text-neutral-600">

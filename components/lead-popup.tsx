@@ -89,22 +89,18 @@ export default function LeadPopup() {
     }
   }, [])
 
-  // Auto-open and re-open until user submits data
+  // Auto-open and re-open ALWAYS every 5 seconds, no matter what
   useEffect(() => {
     let initial: number | undefined
     let interval: number | undefined
-    try {
-      const submitted = localStorage.getItem("lead_submitted") === "1"
-      if (!submitted) {
-        initial = window.setTimeout(() => {
-          setOpen(true)
-        }, 2000)
-        interval = window.setInterval(() => {
-          const done = localStorage.getItem("lead_submitted") === "1"
-          if (!done) setOpen((v) => (v ? v : true))
-        }, 5000)
-      }
-    } catch {}
+    // Initial popup after 2 seconds
+    initial = window.setTimeout(() => {
+      setOpen(true)
+    }, 2000)
+    // Then every 5 seconds, force open the popup
+    interval = window.setInterval(() => {
+      setOpen(true)
+    }, 5000)
     return () => {
       if (initial) window.clearTimeout(initial)
       if (interval) window.clearInterval(interval)
@@ -119,7 +115,7 @@ export default function LeadPopup() {
       localStorage.setItem("lead_open", "0")
       window.dispatchEvent(new CustomEvent("anp-ui", { detail: { lead_open: false } }))
       lastClosedRef.current = Date.now()
-      localStorage.setItem("lead_dismissed", "1")
+      // DO NOT set lead_dismissed - we want popup to keep appearing
     } catch {}
   }
 
@@ -192,22 +188,21 @@ export default function LeadPopup() {
       console.warn('Lead popup - Failed to submit to CRM', err)
     }
 
-    // Redirect to thank-you in the same tab after successful submission
+    // After submission, just close temporarily (will reopen in 5 seconds)
     if (sheetsSuccess || crmSuccess) {
       setOpen(false)
       lastClosedRef.current = Date.now()
       try {
         localStorage.setItem("lead_open", "0")
         window.dispatchEvent(new CustomEvent("anp-ui", { detail: { lead_open: false } }))
-        localStorage.setItem("lead_submitted", "1")
+        // DO NOT set lead_submitted - we want popup to keep appearing
       } catch {}
       setSubmitting(false)
-      try {
-        // Small delay to ensure state is flushed, then redirect
-        setTimeout(() => {
-          window.location.href = "/thank-you"
-        }, 100)
-      } catch {}
+      // Reset form fields
+      setName("")
+      setPhone("")
+      setRequested("")
+      // No redirect - popup will reappear in 5 seconds
     } else {
       console.error('Both Google Sheets and CRM submissions failed')
       setSubmitting(false)
@@ -243,6 +238,10 @@ export default function LeadPopup() {
                 </span>
               </div>
             )}
+
+            <div className="rounded-lg border border-orange-200 bg-gradient-to-r from-orange-50 to-amber-50 p-3 text-center">
+              <div className="text-sm font-bold text-orange-700">Limited 3 BHK, Nearing Possessions 2026</div>
+            </div>
 
             <div className="rounded-xl border border-neutral-200 bg-neutral-50 p-4">
               <div className="text-sm font-semibold text-neutral-900 mb-2">We promise</div>

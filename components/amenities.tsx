@@ -17,19 +17,9 @@ const amenities: Amenity[] = [
     alt: "Wellness club with Technogym equipment",
   },
   {
-    title: "Spa Suites",
-    img: "https://images.unsplash.com/photo-1544161515-4ab6ce6db874?auto=format&fit=crop&w=1600&q=80",
-    alt: "Marble spa suite with steam",
-  },
-  {
-    title: "Private Valet",
-    img: "https://images.pexels.com/photos/33353497/pexels-photo-33353497.jpeg",
-    alt: "Private valet arrival",
-  },
-  {
-    title: "Residents’ Lounge",
+    title: "Residents' Lounge",
     img: "https://images.pexels.com/photos/3124079/pexels-photo-3124079.jpeg",
-    alt: "Residents’ lounge",
+    alt: "Residents' lounge",
   },
   {
     title: "Smart Living",
@@ -50,11 +40,6 @@ const amenities: Amenity[] = [
     title: "Garden",
     img: "https://images.pexels.com/photos/59321/pexels-photo-59321.jpeg",
     alt: "Manicured garden with pathways",
-  },
-  {
-    title: "Golf Cart",
-    img: "https://images.pexels.com/photos/9207192/pexels-photo-9207192.jpeg",
-    alt: "Golf cart for community transit",
   },
 ]
 
@@ -94,10 +79,7 @@ export function Amenities() {
             {(() => {
               const order = [
                 "Garden",
-                "Golf Cart",
-                "Spa Suites",
-                "Private Valet",
-                "Residents’ Lounge",
+                "Residents' Lounge",
                 "Smart Living",
                 "Temperature Controlled Swimming Pool",
                 "Lazy River",

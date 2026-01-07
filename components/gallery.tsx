@@ -10,13 +10,13 @@ import Link from "next/link"
 import { ChevronLeft, ChevronRight, Download } from "lucide-react"
 
 const images = [
-  { src: "/gallery/Copy of Cam022.jpg", alt: "Kumar Parth exterior view" },
-  { src: "/gallery/Copy of Cam023.jpg", alt: "Kumar Parth architecture" },
-  { src: "/gallery/Copy of Family Zone_25m Lap Pool.jpg", alt: "25m lap pool and family zone" },
-  { src: "/gallery/Copy of Family Zone_Cam007.jpg", alt: "Family zone amenities" },
-  { src: "/gallery/Copy of cam_013.jpg", alt: "Premium residence view" },
-  { src: "/gallery/Copy of cam_018.jpg", alt: "Luxury living spaces" },
-  { src: "/gallery/Copy of cam_02.jpg", alt: "Modern architecture detail" },
+  { src: "/gallery/1.jpeg", alt: "Kumar Parth Towers exterior view" },
+  { src: "/gallery/2.jpeg", alt: "Kumar Parth Towers architecture" },
+  { src: "/gallery/3.jpeg", alt: "Kumar Parth Towers premium amenities" },
+  { src: "/gallery/4.jpeg", alt: "Kumar Parth Towers living spaces" },
+  { src: "/gallery/5.jpeg", alt: "Kumar Parth Towers residence view" },
+  { src: "/gallery/6.jpeg", alt: "Kumar Parth Towers luxury interiors" },
+  { src: "/gallery/7.jpeg", alt: "Kumar Parth Towers modern design" },
 ]
 
 export function Gallery() {

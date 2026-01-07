@@ -70,10 +70,10 @@ export function GlassHeader() {
 
       <div className="relative z-10 mx-auto max-w-7xl px-4 md:px-6">
         <div className="h-16 flex items-center justify-between">
-          <Link href="#" className="flex items-center gap-3" aria-label="Kumar Parth - Home">
+          <Link href="#" className="flex items-center gap-3" aria-label="Kumar Parth Towers - Home">
             <Image
-              src="/ekamlogo.png"
-              alt="Kumar Parth logo"
+              src="/kumarparthlogo.png"
+              alt="Kumar Parth Towers logo"
               width={120}
               height={32}
               priority

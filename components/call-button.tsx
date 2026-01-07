@@ -3,8 +3,8 @@ import React from "react"
 export default function CallButton() {
   return (
     <a
-      href="tel:+919226373744"
-      aria-label="Call us at +91 92263 73744"
+      href="tel:+919823143921"
+      aria-label="Call us at +91 98231 43921"
       className="fixed z-50 bottom-6 right-4 md:right-6 inline-flex h-12 w-12 items-center justify-center rounded-full bg-black shadow-lg shadow-black/20 ring-2 ring-white/10 hover:brightness-110 transition"
     >
       {/* Blue gradient phone icon */}

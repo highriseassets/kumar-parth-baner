@@ -130,7 +130,7 @@ export function ContactForm() {
       <div className="mx-auto max-w-7xl px-4 md:px-6">
         <SectionHeading
           eyebrow="Contact"
-          title="Connect with Kumar Parth"
+          title="Connect with Kumar Parth Towers"
           subtitle="Share your details and our advisor will get in touch shortly."
           titleGradient
         />
