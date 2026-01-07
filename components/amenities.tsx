@@ -60,7 +60,7 @@ const amenities: Amenity[] = [
 
 export function Amenities() {
   return (
-    <section id="amenities" aria-label="Amenities" className="py-20 md:py-28 bg-gradient-to-b from-white via-blue-50/30 to-white">
+    <section id="amenities" aria-label="Amenities" className="py-20 md:py-28 bg-gradient-to-b from-white via-orange-50/30 to-white">
       <div className="mx-auto max-w-7xl px-4 md:px-6">
         <SectionHeading
           title="Amenities"
@@ -76,8 +76,8 @@ export function Amenities() {
             data-anp-download="Download Amenities"
           >
             <CTAButton>
-              <Download className="h-4 w-4 mr-2 text-sky-300" />
-              <span className="bg-gradient-to-r from-blue-400 via-sky-400 to-blue-300 bg-clip-text text-transparent font-semibold">Download Amenities</span>
+              <Download className="h-4 w-4 mr-2 text-amber-300" />
+              <span className="bg-gradient-to-r from-orange-400 via-amber-400 to-orange-300 bg-clip-text text-transparent font-semibold">Download Amenities</span>
             </CTAButton>
           </Link>
         </div>
@@ -113,14 +113,14 @@ export function Amenities() {
                 .map((a) => (
               <div
                 key={a.title}
-                className="snap-start relative min-w-[260px] sm:min-w-[320px] aspect-[4/3] overflow-hidden rounded-md border border-blue-100 bg-white shadow-md"
+                className="snap-start relative min-w-[260px] sm:min-w-[320px] aspect-[4/3] overflow-hidden rounded-md border border-orange-100 bg-white shadow-md"
               >
                 <Image src={a.img || "/placeholder.svg"} alt={a.alt} fill className="object-cover" />
                 {/* Bottom gradient for legibility */}
                 <div className="absolute inset-x-0 bottom-0 h-20 bg-gradient-to-t from-white/90 via-white/40 to-transparent" />
                 {/* Left-bottom subtitle overlay */}
                 <div className="absolute left-3 bottom-3">
-                  <span className="inline-flex items-center rounded-md bg-white/95 backdrop-blur-sm px-2.5 py-1 text-xs font-medium text-blue-600 ring-1 ring-blue-100 shadow-sm">
+                  <span className="inline-flex items-center rounded-md bg-white/95 backdrop-blur-sm px-2.5 py-1 text-xs font-medium text-orange-600 ring-1 ring-orange-100 shadow-sm">
                     {a.title}
                   </span>
                 </div>

@@ -31,7 +31,7 @@ export function SectionHeading({
         className={cn(
           "mt-3 text-3xl sm:text-4xl md:text-5xl font-semibold",
           titleGradient
-            ? "bg-gradient-to-r from-blue-400 via-sky-400 to-blue-300 bg-clip-text text-transparent drop-shadow-[0_2px_12px_rgba(96,165,250,0.4)]"
+            ? "bg-gradient-to-r from-orange-400 via-amber-400 to-orange-300 bg-clip-text text-transparent drop-shadow-[0_2px_12px_rgba(251,146,60,0.4)]"
             : inverted
             ? "text-white"
             : "text-neutral-900",

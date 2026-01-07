@@ -8,7 +8,7 @@ import { CTAButton } from "@/components/ui/cta-button"
 
 export function SitePlan() {
   return (
-    <section id="site-plan" aria-label="Site Plan" className="py-16 md:py-24 bg-gradient-to-b from-white via-blue-50/30 to-white">
+    <section id="site-plan" aria-label="Site Plan" className="py-16 md:py-24 bg-gradient-to-b from-white via-orange-50/30 to-white">
       <div className="mx-auto max-w-7xl px-4 md:px-6">
         <SectionHeading
           eyebrow="Site Plan"
@@ -21,7 +21,7 @@ export function SitePlan() {
         <div className="mt-8 grid grid-cols-1 lg:grid-cols-3 gap-6 md:gap-8 items-start">
           {/* Image area */}
           <div className="lg:col-span-2 order-1">
-            <div className="relative aspect-[21/9] overflow-hidden rounded-md border border-blue-100 bg-white shadow-md">
+            <div className="relative aspect-[21/9] overflow-hidden rounded-md border border-orange-100 bg-white shadow-md">
               <Image
                 src="/masterlayout.jpg"
                 alt="Master site plan"
@@ -40,11 +40,11 @@ export function SitePlan() {
               data-anp-download="Download Master Plan"
             >
               <CTAButton>
-                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor" className="size-4 mr-2 text-sky-300">
+                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor" className="size-4 mr-2 text-amber-300">
                   <path d="M12 3a1 1 0 0 1 1 1v8.586l2.293-2.293a1 1 0 1 1 1.414 1.414l-4 4a1 1 0 0 1-1.414 0l-4-4a1 1 0 1 1 1.414-1.414L11 12.586V4a1 1 0 0 1 1-1Z"/>
                   <path d="M5 20a2 2 0 0 1-2-2v-2a1 1 0 1 1 2 0v2h14v-2a1 1 0 1 1 2 0v2a2 2 0 0 1-2 2H5Z"/>
                 </svg>
-                <span className="bg-gradient-to-r from-blue-400 via-sky-400 to-blue-300 bg-clip-text text-transparent font-semibold">
+                <span className="bg-gradient-to-r from-orange-400 via-amber-400 to-orange-300 bg-clip-text text-transparent font-semibold">
                   Download Master Plan
                 </span>
               </CTAButton>

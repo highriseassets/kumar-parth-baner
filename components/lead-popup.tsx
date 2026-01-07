@@ -220,9 +220,9 @@ export default function LeadPopup() {
     <div className="fixed inset-0 z-[60] flex items-end md:items-center justify-center p-3">
       <div className="absolute inset-0 bg-black/50 backdrop-blur-[2px]" onClick={handleClose} />
       <div className="relative w-full max-w-md rounded-2xl overflow-hidden border border-neutral-200 bg-white text-neutral-900 shadow-[0_35px_80px_-15px_rgba(0,0,0,0.3)]">
-        <div className="flex items-center justify-between px-4 py-3 border-b border-neutral-200 bg-gradient-to-r from-blue-50 via-sky-50 to-blue-50">
+        <div className="flex items-center justify-between px-4 py-3 border-b border-neutral-200 bg-gradient-to-r from-orange-50 via-amber-50 to-orange-50">
           <div className="flex items-center gap-2">
-            <div className="h-6 w-6 rounded-full bg-blue-100 ring-1 ring-blue-300 text-blue-700 inline-flex items-center justify-center text-[11px] font-semibold">R</div>
+            <div className="h-6 w-6 rounded-full bg-orange-100 ring-1 ring-orange-300 text-orange-700 inline-flex items-center justify-center text-[11px] font-semibold">K</div>
             <div className="leading-tight">
               <div className="text-[12px] font-semibold text-neutral-900">Private Preview</div>
               <div className="text-[11px] text-neutral-600">Limited inventory • Premium residences</div>
@@ -238,7 +238,7 @@ export default function LeadPopup() {
             {requested && (
               <div className="flex items-center gap-2">
                 <span className="text-[11px] text-neutral-600">Requested:</span>
-                <span className="inline-flex items-center gap-1 rounded-full border border-blue-200 bg-blue-50 px-2 py-1 text-[11px] text-blue-700">
+                <span className="inline-flex items-center gap-1 rounded-full border border-orange-200 bg-orange-50 px-2 py-1 text-[11px] text-orange-700">
                   {requested}
                 </span>
               </div>
@@ -246,10 +246,10 @@ export default function LeadPopup() {
 
             <div className="rounded-xl border border-neutral-200 bg-neutral-50 p-4">
               <div className="text-sm font-semibold text-neutral-900 mb-2">We promise</div>
-              <div className="flex items-center justify-between gap-3 text-sm text-blue-700">
-                <span className="inline-flex items-center gap-2"><PhoneCall className="h-8 w-8 text-blue-600" /> Instant call back</span>
-                <span className="inline-flex items-center gap-2"><MapPin className="h-8 w-8 text-blue-600" /> Free site visit</span>
-                <span className="inline-flex items-center gap-2"><IndianRupee className="h-8 w-8 text-blue-600" /> Unmatched price</span>
+              <div className="flex items-center justify-between gap-3 text-sm text-orange-700">
+                <span className="inline-flex items-center gap-2"><PhoneCall className="h-8 w-8 text-orange-600" /> Instant call back</span>
+                <span className="inline-flex items-center gap-2"><MapPin className="h-8 w-8 text-orange-600" /> Free site visit</span>
+                <span className="inline-flex items-center gap-2"><IndianRupee className="h-8 w-8 text-orange-600" /> Unmatched price</span>
               </div>
             </div>
 
@@ -265,7 +265,7 @@ export default function LeadPopup() {
                 }}
                 required
                 placeholder="Enter your name"
-                className="w-full rounded-lg border border-neutral-300 bg-white px-3 py-2.5 text-sm text-neutral-900 placeholder:text-neutral-400 outline-none focus:ring-2 focus:ring-blue-500/30 focus:border-blue-500"
+                className="w-full rounded-lg border border-neutral-300 bg-white px-3 py-2.5 text-sm text-neutral-900 placeholder:text-neutral-400 outline-none focus:ring-2 focus:ring-orange-500/30 focus:border-orange-500"
               />
               {nameWarn && (
                 <div className="mt-1 text-[11px] text-red-400">{nameWarn}</div>
@@ -285,7 +285,7 @@ export default function LeadPopup() {
                 placeholder="Enter your phone"
                 inputMode="numeric"
                 maxLength={10}
-                className="w-full rounded-lg border border-neutral-300 bg-white px-3 py-2.5 text-sm text-neutral-900 placeholder:text-neutral-400 outline-none focus:ring-2 focus:ring-blue-500/30 focus:border-blue-500"
+                className="w-full rounded-lg border border-neutral-300 bg-white px-3 py-2.5 text-sm text-neutral-900 placeholder:text-neutral-400 outline-none focus:ring-2 focus:ring-orange-500/30 focus:border-orange-500"
               />
               {phoneWarn && (
                 <div className="mt-1 text-[11px] text-red-400">{phoneWarn}</div>
@@ -297,7 +297,7 @@ export default function LeadPopup() {
                 type="submit"
                 disabled={!canSubmit || submitting}
                 className={cn(
-                  "w-full rounded-lg px-3 py-2.5 text-sm text-white bg-gradient-to-r from-blue-500 via-blue-400 to-sky-400 hover:from-blue-600 hover:via-blue-500 hover:to-sky-500",
+                  "w-full rounded-lg px-3 py-2.5 text-sm text-white bg-gradient-to-r from-orange-500 via-orange-400 to-amber-400 hover:from-orange-600 hover:via-orange-500 hover:to-amber-500",
                   (!canSubmit || submitting) && "from-neutral-400 to-neutral-400 cursor-not-allowed opacity-60",
                   submitting && "cursor-wait"
                 )}

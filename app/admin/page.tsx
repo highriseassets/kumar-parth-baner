@@ -67,7 +67,7 @@ export default function AdminPage() {
     <div className="min-h-screen bg-gradient-to-br from-gray-900 via-black to-gray-900 text-white p-6">
       <div className="max-w-4xl mx-auto">
         <div className="flex items-center gap-3 mb-8">
-          <Shield className="h-8 w-8 text-blue-400" />
+          <Shield className="h-8 w-8 text-orange-400" />
           <h1 className="text-3xl font-bold">IP Block Management</h1>
         </div>
 
@@ -88,7 +88,7 @@ export default function AdminPage() {
                 value={newIP}
                 onChange={(e) => setNewIP(e.target.value)}
                 placeholder="e.g., 192.168.1.1"
-                className="w-full px-3 py-2 bg-gray-700 border border-gray-600 rounded-md text-white placeholder-gray-400 focus:outline-none focus:ring-2 focus:ring-blue-500"
+                className="w-full px-3 py-2 bg-gray-700 border border-gray-600 rounded-md text-white placeholder-gray-400 focus:outline-none focus:ring-2 focus:ring-orange-500"
                 required
               />
             </div>
@@ -102,7 +102,7 @@ export default function AdminPage() {
                 value={reason}
                 onChange={(e) => setReason(e.target.value)}
                 placeholder="e.g., Fake lead, Spam, etc."
-                className="w-full px-3 py-2 bg-gray-700 border border-gray-600 rounded-md text-white placeholder-gray-400 focus:outline-none focus:ring-2 focus:ring-blue-500"
+                className="w-full px-3 py-2 bg-gray-700 border border-gray-600 rounded-md text-white placeholder-gray-400 focus:outline-none focus:ring-2 focus:ring-orange-500"
               />
             </div>
             
@@ -134,7 +134,7 @@ export default function AdminPage() {
         {/* Blocked IPs List */}
         <div className="bg-gray-800/50 rounded-lg border border-gray-700 p-6">
           <h2 className="text-xl font-semibold mb-4 flex items-center gap-2">
-            <Shield className="h-5 w-5 text-blue-400" />
+            <Shield className="h-5 w-5 text-orange-400" />
             Currently Blocked IPs ({blockedIPs.total_count})
           </h2>
           

@@ -33,7 +33,7 @@ export function Hero() {
   ]
 
   return (
-    <section aria-label="Rohan Ekam Baner Hills Hero" className="relative">
+    <section aria-label="Kumar Parth Baner Hills Hero" className="relative">
       {/* Mobile: Split layout - Image top 50%, Card bottom 50% */}
       <div className="md:hidden flex flex-col h-screen">
         {/* Top 50% - Image */}
@@ -47,7 +47,7 @@ export function Hero() {
             >
               <Image
                 src={src}
-                alt="Rohan Ekam"
+                alt="Kumar Parth"
                 fill
                 sizes="100vw"
                 priority={i === 0}
@@ -63,7 +63,7 @@ export function Hero() {
             <div className="min-w-full">
               <div className="rounded-2xl bg-white shadow-2xl overflow-hidden border border-neutral-200">
                 {/* Top banner */}
-                <div className="bg-gradient-to-r from-blue-500 via-blue-400 to-sky-400 px-3 py-1.5 text-center">
+                <div className="bg-gradient-to-r from-orange-500 via-orange-400 to-amber-400 px-3 py-1.5 text-center">
                   <p className="text-white text-xs font-semibold">
                     Booking Open: Limited Time Only
                   </p>
@@ -73,7 +73,7 @@ export function Hero() {
                 <div className="px-2.5 py-2">
                   {/* Project name */}
                   <h1 className="text-xl font-bold text-center text-neutral-900 mb-0.5">
-                    Rohan Ekam
+                    Kumar Parth
                   </h1>
 
                   {/* Location */}
@@ -152,7 +152,7 @@ export function Hero() {
                         try { e.preventDefault() } catch {}
                         try { (window as any).anpLead?.open('Download Brochure') } catch {}
                       }}
-                      className="bg-gradient-to-r from-blue-500 via-blue-400 to-sky-400 hover:from-blue-600 hover:via-blue-500 hover:to-sky-500 text-white font-semibold text-xs px-4 py-1.5 rounded-lg shadow-lg transition-all duration-300 hover:shadow-xl"
+                      className="bg-gradient-to-r from-orange-500 via-orange-400 to-amber-400 hover:from-orange-600 hover:via-orange-500 hover:to-amber-500 text-white font-semibold text-xs px-4 py-1.5 rounded-lg shadow-lg transition-all duration-300 hover:shadow-xl"
                     >
                       Download Brochure
                     </Link>
@@ -178,7 +178,7 @@ export function Hero() {
             >
               <Image
                 src={src}
-                alt="Rohan Ekam"
+                alt="Kumar Parth"
                 fill
                 sizes="100vw"
                 priority={i === 0}
@@ -194,7 +194,7 @@ export function Hero() {
             <div className="max-w-[280px] md:max-w-sm">
               <div className="rounded-3xl bg-white shadow-2xl overflow-hidden">
                 {/* Top banner */}
-                <div className="bg-gradient-to-r from-blue-500 via-blue-400 to-sky-400 px-4 py-2 text-center">
+                <div className="bg-gradient-to-r from-orange-500 via-orange-400 to-amber-400 px-4 py-2 text-center">
                   <p className="text-white text-sm md:text-base font-semibold">
                     Booking Open: Limited Time Only
                   </p>
@@ -204,7 +204,7 @@ export function Hero() {
                 <div className="px-3 py-2 md:px-4 md:py-3">
                   {/* Project name */}
                   <h1 className="text-2xl md:text-3xl font-bold text-center text-neutral-900 mb-1">
-                    Rohan Ekam
+                    Kumar Parth
                   </h1>
 
                   {/* Location */}
@@ -279,7 +279,7 @@ export function Hero() {
                         try { e.preventDefault() } catch {}
                         try { (window as any).anpLead?.open('Download Brochure') } catch {}
                       }}
-                      className="bg-gradient-to-r from-blue-500 via-blue-400 to-sky-400 hover:from-blue-600 hover:via-blue-500 hover:to-sky-500 text-white font-semibold text-sm px-6 py-2 rounded-lg shadow-lg transition-all duration-300 hover:shadow-xl"
+                      className="bg-gradient-to-r from-orange-500 via-orange-400 to-amber-400 hover:from-orange-600 hover:via-orange-500 hover:to-amber-500 text-white font-semibold text-sm px-6 py-2 rounded-lg shadow-lg transition-all duration-300 hover:shadow-xl"
                     >
                       Download Brochure
                     </Link>

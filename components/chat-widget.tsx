@@ -196,7 +196,7 @@ export default function ChatWidget() {
         aria-label="Open live chat"
         className={cn(
           "fixed z-50 bottom-20 right-4 md:right-6 inline-flex h-12 w-12 items-center justify-center rounded-full",
-          "bg-gradient-to-tr from-blue-500 via-blue-400 to-sky-400 text-white shadow-lg shadow-blue-500/30 ring-2 ring-blue-200",
+          "bg-gradient-to-tr from-orange-500 via-orange-400 to-amber-400 text-white shadow-lg shadow-orange-500/30 ring-2 ring-orange-200",
           "hover:brightness-110 transition"
         )}
       >
@@ -213,11 +213,11 @@ export default function ChatWidget() {
       {/* Compact modal/panel */}
       {open && (
         <div className="fixed z-50 bottom-36 right-4 md:right-6 w-[88vw] max-w-[380px] rounded-2xl overflow-hidden border border-neutral-200 bg-white text-neutral-900 shadow-[0_25px_60px_-12px_rgba(0,0,0,0.3)]">
-          <div className="flex items-center justify-between px-3 py-2.5 border-b border-neutral-200 bg-gradient-to-r from-blue-50 via-sky-50 to-blue-50">
+          <div className="flex items-center justify-between px-3 py-2.5 border-b border-neutral-200 bg-gradient-to-r from-orange-50 via-amber-50 to-orange-50">
             <div className="flex items-center gap-2">
               {/* single agent avatar */}
               <div className="relative">
-                <div className="h-7 w-7 rounded-full ring-2 ring-blue-300 overflow-hidden bg-blue-100 flex items-center justify-center text-[10px] text-blue-700">
+                <div className="h-7 w-7 rounded-full ring-2 ring-orange-300 overflow-hidden bg-orange-100 flex items-center justify-center text-[10px] text-orange-700">
                   {!currentImgErr ? (
                     // eslint-disable-next-line @next/next/no-img-element
                     <img src={currentAvatar} alt={currentName} className="h-full w-full object-cover" onError={() => setCurrentImgErr(true)} />
@@ -246,7 +246,7 @@ export default function ChatWidget() {
             <div className="p-3">
               {/* agent bubble */}
               <div className="flex items-start gap-2 mb-3">
-                <div className="h-6 w-6 rounded-full overflow-hidden bg-blue-100 ring-1 ring-blue-300 flex items-center justify-center text-[10px] text-blue-700">
+                <div className="h-6 w-6 rounded-full overflow-hidden bg-orange-100 ring-1 ring-orange-300 flex items-center justify-center text-[10px] text-orange-700">
                   {!currentImgErr ? (
                     // eslint-disable-next-line @next/next/no-img-element
                     <img src={currentAvatar} alt={currentName} className="h-full w-full object-cover" />
@@ -255,12 +255,12 @@ export default function ChatWidget() {
                   )}
                 </div>
                 <div className="max-w-[85%] rounded-2xl rounded-tl-sm bg-neutral-100 border border-neutral-200 px-3 py-2.5 text-[13px] text-neutral-900 shadow-sm">
-                  Hi! This is {displayName} from Rohan Ekam. What would you like to explore?
-                  <div className="mt-1 flex items-center gap-1 text-[10px] text-blue-600">
+                  Hi! This is {displayName} from Kumar Parth. What would you like to explore?
+                  <div className="mt-1 flex items-center gap-1 text-[10px] text-orange-600">
                     <span className="inline-flex gap-0.5">
-                      <span className="inline-block h-1 w-1 rounded-full bg-blue-400 animate-bounce [animation-delay:-200ms]"></span>
-                      <span className="inline-block h-1 w-1 rounded-full bg-blue-400 animate-bounce"></span>
-                      <span className="inline-block h-1 w-1 rounded-full bg-blue-400 animate-bounce [animation-delay:200ms]"></span>
+                      <span className="inline-block h-1 w-1 rounded-full bg-orange-400 animate-bounce [animation-delay:-200ms]"></span>
+                      <span className="inline-block h-1 w-1 rounded-full bg-orange-400 animate-bounce"></span>
+                      <span className="inline-block h-1 w-1 rounded-full bg-orange-400 animate-bounce [animation-delay:200ms]"></span>
                     </span>
                     Typically replies in 2 mins
                   </div>
@@ -278,13 +278,13 @@ export default function ChatWidget() {
                       className={cn(
                         "flex items-center justify-between rounded-lg px-3 h-10 text-sm",
                         isCall
-                          ? "bg-gradient-to-r from-blue-500 via-blue-400 to-sky-400 hover:from-blue-600 hover:via-blue-500 hover:to-sky-500 text-white border border-blue-200"
+                          ? "bg-gradient-to-r from-orange-500 via-orange-400 to-amber-400 hover:from-orange-600 hover:via-orange-500 hover:to-amber-500 text-white border border-orange-200"
                           : "border border-neutral-200 bg-neutral-50 text-neutral-900 hover:bg-neutral-100"
                       )}
                     >
                       <span className="flex items-center gap-2">
                         {opt.icon && (
-                          <opt.icon className={cn("h-4 w-4", isCall ? "text-white" : "text-blue-600")} />
+                          <opt.icon className={cn("h-4 w-4", isCall ? "text-white" : "text-orange-600")} />
                         )}
                         {opt.label}
                       </span>
@@ -293,13 +293,13 @@ export default function ChatWidget() {
                   )
                 })}
               </div>
-              <div className="mt-3 text-[12px] text-blue-600">
+              <div className="mt-3 text-[12px] text-orange-600">
                 Select an option to continue
               </div>
             </div>
           ) : (
             <form onSubmit={handleSubmit} className="p-3">
-              <div className="text-[12px] text-blue-700 mb-2">
+              <div className="text-[12px] text-orange-700 mb-2">
                 {quickOptions.find((o) => o.key === selected)?.label}
               </div>
               <div className="space-y-2">
@@ -315,7 +315,7 @@ export default function ChatWidget() {
                     }}
                     required
                     placeholder="Enter your name"
-                    className="w-full rounded-lg border border-neutral-300 bg-white px-3 py-2.5 text-sm text-neutral-900 placeholder:text-neutral-400 outline-none focus:ring-2 focus:ring-blue-500/30 focus:border-blue-500"
+                    className="w-full rounded-lg border border-neutral-300 bg-white px-3 py-2.5 text-sm text-neutral-900 placeholder:text-neutral-400 outline-none focus:ring-2 focus:ring-orange-500/30 focus:border-orange-500"
                   />
                   {nameWarn && (
                     <div className="mt-1 text-[11px] text-red-400">{nameWarn}</div>
@@ -335,14 +335,14 @@ export default function ChatWidget() {
                     placeholder="Enter your phone"
                     inputMode="numeric"
                     maxLength={10}
-                    className="w-full rounded-lg border border-neutral-300 bg-white px-3 py-2.5 text-sm text-neutral-900 placeholder:text-neutral-400 outline-none focus:ring-2 focus:ring-blue-500/30 focus:border-blue-500"
+                    className="w-full rounded-lg border border-neutral-300 bg-white px-3 py-2.5 text-sm text-neutral-900 placeholder:text-neutral-400 outline-none focus:ring-2 focus:ring-orange-500/30 focus:border-orange-500"
                   />
                   {phoneWarn && (
                     <div className="mt-1 text-[11px] text-red-400">{phoneWarn}</div>
                   )}
                 </div>
                 {/* Removed Interest selection per requirement */}
-                <div className="rounded-lg bg-blue-50 border border-blue-200 px-3 py-2.5 text-[11px] text-blue-700">
+                <div className="rounded-lg bg-orange-50 border border-orange-200 px-3 py-2.5 text-[11px] text-orange-700">
                   Crafted for discerning buyers. Residences start in the premium segment with limited inventory.
                 </div>
                 <div className="grid grid-cols-1 gap-2 pt-1">
@@ -351,7 +351,7 @@ export default function ChatWidget() {
                     disabled={!canSubmit || submitting}
                     aria-busy={submitting}
                     className={cn(
-                      "rounded-lg px-3 py-2.5 text-sm text-white bg-gradient-to-r from-blue-500 via-blue-400 to-sky-400 hover:from-blue-600 hover:via-blue-500 hover:to-sky-500 inline-flex items-center justify-center",
+                      "rounded-lg px-3 py-2.5 text-sm text-white bg-gradient-to-r from-orange-500 via-orange-400 to-amber-400 hover:from-orange-600 hover:via-orange-500 hover:to-amber-500 inline-flex items-center justify-center",
                       (!canSubmit || submitting) && "from-neutral-400 to-neutral-400 cursor-not-allowed opacity-60"
                     )}
                   >

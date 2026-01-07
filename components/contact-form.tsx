@@ -126,11 +126,11 @@ export function ContactForm() {
   }
 
   return (
-    <section id="contact" aria-label="Private Inquiry" className="py-16 md:py-24 bg-gradient-to-b from-white via-blue-50/30 to-white">
+    <section id="contact" aria-label="Private Inquiry" className="py-16 md:py-24 bg-gradient-to-b from-white via-orange-50/30 to-white">
       <div className="mx-auto max-w-7xl px-4 md:px-6">
         <SectionHeading
           eyebrow="Contact"
-          title="Connect with Rohan Ekam"
+          title="Connect with Kumar Parth"
           subtitle="Share your details and our advisor will get in touch shortly."
           titleGradient
         />
@@ -139,7 +139,7 @@ export function ContactForm() {
 
           {/* Form */}
           <div className="md:col-span-3 md:col-start-2">
-            <div className="rounded-2xl border border-blue-100 bg-gradient-to-br from-white via-blue-50/20 to-white backdrop-blur-sm p-4 md:p-6 max-w-xl mx-auto shadow-xl">
+            <div className="rounded-2xl border border-orange-100 bg-gradient-to-br from-white via-orange-50/20 to-white backdrop-blur-sm p-4 md:p-6 max-w-xl mx-auto shadow-xl">
               <form onSubmit={onSubmit} className="grid grid-cols-1 md:grid-cols-2 gap-4 md:gap-5">
                 <div className="space-y-2">
                   <label htmlFor="name" className="text-sm text-neutral-700 font-medium">Full Name</label>
@@ -154,7 +154,7 @@ export function ContactForm() {
                       setForm((f) => ({ ...f, name: sanitized }))
                       setNameWarn(raw !== sanitized ? "Only letters and spaces are allowed" : "")
                     }}
-                    className="bg-white border-blue-100 text-neutral-900 placeholder:text-neutral-400 focus:border-blue-300 focus:ring-blue-300"
+                    className="bg-white border-orange-100 text-neutral-900 placeholder:text-neutral-400 focus:border-orange-300 focus:ring-orange-300"
                   />
                   {nameWarn && (
                     <div className="text-xs text-red-500">{nameWarn}</div>
@@ -163,7 +163,7 @@ export function ContactForm() {
                 <div className="space-y-2">
                   <label htmlFor="phone" className="text-sm text-neutral-700 font-medium">Phone</label>
                   <div className="relative">
-                    <Phone className="absolute left-3 top-1/2 -translate-y-1/2 h-4 w-4 text-blue-400" />
+                    <Phone className="absolute left-3 top-1/2 -translate-y-1/2 h-4 w-4 text-orange-400" />
                     <Input
                       id="phone"
                       type="tel"
@@ -177,7 +177,7 @@ export function ContactForm() {
                         setForm((f) => ({ ...f, phone: sanitized }))
                         setPhoneWarn(raw !== sanitized ? "Digits only" : "")
                       }}
-                      className="pl-9 bg-white border-blue-100 text-neutral-900 placeholder:text-neutral-400 focus:border-blue-300 focus:ring-blue-300"
+                      className="pl-9 bg-white border-orange-100 text-neutral-900 placeholder:text-neutral-400 focus:border-orange-300 focus:ring-orange-300"
                     />
                     {phoneWarn && (
                       <div className="mt-1 pl-9 text-xs text-red-500">{phoneWarn}</div>
@@ -187,8 +187,8 @@ export function ContactForm() {
                 <div className="md:col-span-2 flex flex-col gap-3">
                   <div className="flex flex-col md:flex-row items-center md:justify-center gap-2 md:gap-3">
                     <CTAButton type="submit" disabled={pending} className="w-full md:w-auto">
-                      <Send className="h-4 w-4 mr-2 text-sky-300" />
-                      <span className="bg-gradient-to-r from-blue-400 via-sky-400 to-blue-300 bg-clip-text text-transparent font-semibold">
+                      <Send className="h-4 w-4 mr-2 text-amber-300" />
+                      <span className="bg-gradient-to-r from-orange-400 via-amber-400 to-orange-300 bg-clip-text text-transparent font-semibold">
                         {pending ? "Sending..." : "Send Inquiry"}
                       </span>
                     </CTAButton>

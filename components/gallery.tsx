@@ -10,8 +10,8 @@ import Link from "next/link"
 import { ChevronLeft, ChevronRight, Download } from "lucide-react"
 
 const images = [
-  { src: "/gallery/Copy of Cam022.jpg", alt: "Rohan Ekam exterior view" },
-  { src: "/gallery/Copy of Cam023.jpg", alt: "Rohan Ekam architecture" },
+  { src: "/gallery/Copy of Cam022.jpg", alt: "Kumar Parth exterior view" },
+  { src: "/gallery/Copy of Cam023.jpg", alt: "Kumar Parth architecture" },
   { src: "/gallery/Copy of Family Zone_25m Lap Pool.jpg", alt: "25m lap pool and family zone" },
   { src: "/gallery/Copy of Family Zone_Cam007.jpg", alt: "Family zone amenities" },
   { src: "/gallery/Copy of cam_013.jpg", alt: "Premium residence view" },
@@ -37,11 +37,11 @@ export function Gallery() {
   }, [open, prev, next])
 
   return (
-    <section id="gallery" aria-label="Gallery" className="py-20 md:py-28 bg-gradient-to-b from-blue-50/30 via-white to-blue-50/30">
+    <section id="gallery" aria-label="Gallery" className="py-20 md:py-28 bg-gradient-to-b from-orange-50/30 via-white to-orange-50/30">
       <div className="mx-auto max-w-7xl px-4 md:px-6">
         <SectionHeading
           title="Gallery"
-          subtitle="A glimpse into serene, light-filled spaces crafted in white and ice blue."
+          subtitle="A glimpse into serene, light-filled spaces crafted in white and warm gold."
           titleGradient
         />
         {/* CTA: Download Gallery Brochure */}
@@ -53,8 +53,8 @@ export function Gallery() {
             data-anp-download="Download Gallery"
           >
             <CTAButton>
-              <Download className="h-4 w-4 mr-2 text-sky-300" />
-              <span className="bg-gradient-to-r from-blue-400 via-sky-400 to-blue-300 bg-clip-text text-transparent font-semibold">Download Gallery</span>
+              <Download className="h-4 w-4 mr-2 text-amber-300" />
+              <span className="bg-gradient-to-r from-orange-400 via-amber-400 to-orange-300 bg-clip-text text-transparent font-semibold">Download Gallery</span>
             </CTAButton>
           </Link>
         </div>
@@ -68,7 +68,7 @@ export function Gallery() {
                 setActive(i)
                 setOpen(true)
               }}
-              className="group relative aspect-[4/3] overflow-hidden rounded-md border border-blue-100 focus:outline-none focus-visible:ring-2 focus-visible:ring-blue-300/40 shadow-md"
+              className="group relative aspect-[4/3] overflow-hidden rounded-md border border-orange-100 focus:outline-none focus-visible:ring-2 focus-visible:ring-orange-300/40 shadow-md"
               aria-label={"Open image " + (i + 1)}
             >
               <Image
@@ -82,7 +82,7 @@ export function Gallery() {
         </div>
 
         <Dialog open={open} onOpenChange={setOpen}>
-          <DialogContent className="max-w-5xl p-0 overflow-hidden bg-white border border-blue-100">
+          <DialogContent className="max-w-5xl p-0 overflow-hidden bg-white border border-orange-100">
             <div className="relative w-full aspect-[16/10]">
               <Image
                 src={images[active].src || "/placeholder.svg"}
@@ -94,7 +94,7 @@ export function Gallery() {
                 <Button
                   size="icon"
                   variant="outline"
-                  className="rounded-full bg-white/95 text-blue-600 backdrop-blur-md border-blue-100 hover:bg-white shadow-md"
+                  className="rounded-full bg-white/95 text-orange-600 backdrop-blur-md border-orange-100 hover:bg-white shadow-md"
                   onClick={prev}
                   aria-label="Previous"
                 >
@@ -105,7 +105,7 @@ export function Gallery() {
                 <Button
                   size="icon"
                   variant="outline"
-                  className="rounded-full bg-white/95 text-blue-600 backdrop-blur-md border-blue-100 hover:bg-white shadow-md"
+                  className="rounded-full bg-white/95 text-orange-600 backdrop-blur-md border-orange-100 hover:bg-white shadow-md"
                   onClick={next}
                   aria-label="Next"
                 >
