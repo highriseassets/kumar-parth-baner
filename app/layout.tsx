@@ -40,7 +40,7 @@ html {
   --font-mono: ${GeistMono.variable};
 }
         `}</style>
-        <script src='//forms.cdn.sell.do/t/685a6e705d8def7410424485.js'></script>
+        <script src='//forms.cdn.sell.do/t/695b859c735daf8932729751.js'></script>
         <script dangerouslySetInnerHTML={{
           __html: `
             window.sell_do_form_successfully_submitted = function() {
